@@ -1,0 +1,221 @@
+﻿using UnityEngine;
+using UnityEngine.AI;
+using Loki.Player.Combat;
+using Loki.Player.Stats;
+
+namespace Loki.Enemies.Types
+{
+    [RequireComponent(typeof(NavMeshAgent))]
+    public abstract class BaseEnemy : MonoBehaviour, IDamageable
+    {
+        [Header("Enemy Data")]
+        [SerializeField]
+        [Tooltip("Donnees de configuration de cet ennemi")]
+        protected EnemyData enemyData;
+
+        [Header("References")]
+        [SerializeField]
+        [Tooltip("Transform du joueur (cible)")]
+        protected Transform playerTarget;
+
+        protected NavMeshAgent navAgent;
+        protected Animator animator;
+        
+        protected float currentHealth;
+        protected bool isDead = false;
+        
+        protected float lastAttackTime = -999f;
+        
+        public bool IsDead => isDead;
+        public float CurrentHealth => currentHealth;
+        public float MaxHealth => enemyData != null ? enemyData.MaxHealth : 100f;
+        public Transform PlayerTarget => playerTarget;
+        public NavMeshAgent NavAgent => navAgent;
+
+        protected virtual void Awake()
+        {
+            navAgent = GetComponent<NavMeshAgent>();
+            animator = GetComponentInChildren<Animator>();
+
+            InitializeEnemy();
+        }
+
+        protected virtual void Start()
+        {
+            FindPlayer();
+        }
+
+        protected virtual void InitializeEnemy()
+        {
+            if (enemyData == null)
+            {
+                Debug.LogError($"EnemyData non assigne sur {gameObject.name}");
+                return;
+            }
+
+            currentHealth = enemyData.MaxHealth;
+            
+            if (navAgent != null)
+            {
+                navAgent.speed = enemyData.MoveSpeed;
+            }
+        }
+
+        protected virtual void FindPlayer()
+        {
+            if (playerTarget == null)
+            {
+                GameObject player = GameObject.FindGameObjectWithTag("Player");
+                if (player != null)
+                {
+                    playerTarget = player.transform;
+                }
+                else
+                {
+                    Debug.LogWarning("Joueur non trouve pour l'ennemi");
+                }
+            }
+        }
+
+        public virtual void TakeDamage(float damage)
+        {
+            if (isDead) return;
+
+            float finalDamage = DamageCalculator.ApplyDefense(damage, enemyData.Defense);
+            currentHealth -= finalDamage;
+
+            Debug.Log($"{enemyData.EnemyName} prend {finalDamage:F1} degats (reste: {currentHealth:F1} PV)");
+
+            PlayHitAnimation();
+
+            if (currentHealth <= 0)
+            {
+                Die();
+            }
+        }
+        
+        public virtual void Die()
+        {
+            if (isDead) return;
+
+            isDead = true;
+
+            Debug.Log($"{enemyData.EnemyName} est mort");
+            
+            PlayDeathAnimation();
+            
+            if (navAgent != null)
+            {
+                navAgent.enabled = false;
+            }
+
+            DropGold();
+            
+            Destroy(gameObject, 2f);
+        }
+
+        public virtual void AttackPlayer()
+        {
+            if (isDead || playerTarget == null) return;
+            
+            if (Time.time < lastAttackTime + enemyData.AttackCooldown)
+            {
+                return;
+            }
+            
+            float distanceToPlayer = Vector3.Distance(transform.position, playerTarget.position);
+            if (distanceToPlayer > enemyData.AttackRange)
+            {
+                return;
+            }
+            
+            PerformAttack();
+
+            lastAttackTime = Time.time;
+        }
+
+        protected abstract void PerformAttack();
+
+        public virtual void MoveToPlayer()
+        {
+            if (isDead || playerTarget == null || navAgent == null) return;
+
+            navAgent.SetDestination(playerTarget.position);
+        }
+
+        public virtual void StopMovement()
+        {
+            if (navAgent != null && navAgent.enabled)
+            {
+                navAgent.ResetPath();
+            }
+        }
+
+        protected virtual void DropGold()
+        {
+            if (enemyData == null || enemyData.GoldDropPrefab == null) return;
+            
+            GameObject goldDrop = Instantiate(
+                enemyData.GoldDropPrefab,
+                transform.position + Vector3.up * 0.5f,
+                Quaternion.identity
+            ) as GameObject;
+            
+            var goldPickup = goldDrop.GetComponent<Loki.Progression.Currency.GoldPickup>();
+            if (goldPickup != null)
+            {
+                goldPickup.SetGoldAmount(enemyData.GoldDropAmount);
+            }
+        }
+
+        protected virtual void PlayHitAnimation()
+        {
+            if (animator != null)
+            {
+                animator.SetTrigger("Hit");
+            }
+        }
+
+        protected virtual void PlayDeathAnimation()
+        {
+            if (animator != null)
+            {
+                animator.SetTrigger("Death");
+            }
+        }
+
+        protected virtual void PlayAttackAnimation()
+        {
+            if (animator != null)
+            {
+                animator.SetTrigger("Attack");
+            }
+        }
+        
+        public virtual bool IsPlayerInRange(float range)
+        {
+            if (playerTarget == null) return false;
+
+            float distance = Vector3.Distance(transform.position, playerTarget.position);
+            return distance <= range;
+        }
+
+        public virtual Vector3 GetDirectionToPlayer()
+        {
+            if (playerTarget == null) return Vector3.forward;
+
+            return (playerTarget.position - transform.position).normalized;
+        }
+
+        protected virtual void OnDrawGizmosSelected()
+        {
+            if (enemyData == null) return;
+            
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, enemyData.AttackRange);
+            
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, enemyData.DetectionRange);
+        }
+    }
+}
