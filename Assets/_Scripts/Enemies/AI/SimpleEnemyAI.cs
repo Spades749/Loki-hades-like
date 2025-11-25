@@ -2,11 +2,6 @@
 
 namespace Loki.Enemies.AI
 {
-    /// <summary>
-    /// Controleur d'IA simple pour les ennemis.
-    /// Gere la detection, la poursuite et l'attaque.
-    /// Version simplifiee avant l'implementation du Behavior Tree Unity.
-    /// </summary>
     public class SimpleEnemyAI : MonoBehaviour
     {
         [Header("References")]
@@ -19,15 +14,19 @@ namespace Loki.Enemies.AI
         [Tooltip("Etat actuel de l'IA (pour debug)")]
         private AIState currentState = AIState.Idle;
 
+        [Header("Debug")]
+        [SerializeField]
+        [Tooltip("Active les logs de debug")]
+        private bool debugMode = true;
+
         private Transform playerTransform;
         private float stateTimer = 0f;
-
-        // Etats possibles de l'IA
+        
         public enum AIState
         {
-            Idle,       // Attente
-            Chasing,    // Poursuite du joueur
-            Attacking   // Attaque
+            Idle,
+            Chasing,
+            Attacking
         }
 
         private void Awake()
@@ -36,20 +35,40 @@ namespace Loki.Enemies.AI
             {
                 enemy = GetComponent<Types.BaseEnemy>();
             }
+
+            if (enemy == null)
+            {
+                Debug.LogError($"BaseEnemy non trouve sur {gameObject.name}");
+                enabled = false;
+            }
         }
 
         private void Start()
         {
-            playerTransform = enemy.PlayerTarget;
+            FindPlayer();
+
+            if (playerTransform == null)
+            {
+                Debug.LogError($"{gameObject.name}: Joueur non trouve, AI desactivee");
+                enabled = false;
+                return;
+            }
+
+            if (debugMode)
+            {
+                Debug.Log($"{gameObject.name}: AI initialisee, cible = {playerTransform.name}");
+            }
         }
 
         private void Update()
         {
-            if (enemy.IsDead || playerTransform == null) return;
+            if (enemy.IsDead || playerTransform == null)
+            {
+                return;
+            }
 
             stateTimer += Time.deltaTime;
-
-            // Machine a etats simple
+            
             switch (currentState)
             {
                 case AIState.Idle:
@@ -65,80 +84,99 @@ namespace Loki.Enemies.AI
                     break;
             }
         }
-
-        /// <summary>
-        /// Etat d'attente
-        /// </summary>
+        
+        private void FindPlayer()
+        {
+            playerTransform = enemy.PlayerTarget;
+            
+            if (playerTransform == null)
+            {
+                GameObject player = GameObject.FindGameObjectWithTag("Player");
+                if (player != null)
+                {
+                    playerTransform = player.transform;
+                    Debug.Log($"{gameObject.name}: Joueur trouve via tag");
+                }
+            }
+        }
+        
         private void UpdateIdleState()
         {
-            // Detecte le joueur
-            if (enemy.IsPlayerInRange(enemy.NavAgent.stoppingDistance + 15f))
+            float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
+            
+            if (distanceToPlayer <= 15f)
             {
                 ChangeState(AIState.Chasing);
             }
+            
+            if (debugMode && stateTimer > 1f)
+            {
+                Debug.Log($"{gameObject.name}: Idle - Distance to player: {distanceToPlayer:F1}");
+                stateTimer = 0f;
+            }
         }
-
-        /// <summary>
-        /// Etat de poursuite
-        /// </summary>
+        
         private void UpdateChasingState()
         {
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
-            // Si a portee d'attaque, passe en mode attaque
             if (distanceToPlayer <= enemy.NavAgent.stoppingDistance + 0.5f)
             {
                 ChangeState(AIState.Attacking);
                 return;
             }
 
-            // Sinon continue de poursuivre
             enemy.MoveToPlayer();
-
-            // Si le joueur s'eloigne trop, retourne en idle
-            if (distanceToPlayer > enemy.NavAgent.stoppingDistance + 20f)
+            
+            if (distanceToPlayer > 20f)
             {
                 ChangeState(AIState.Idle);
             }
+            
+            if (debugMode && stateTimer > 1f)
+            {
+                Debug.Log($"{gameObject.name}: Chasing - Distance: {distanceToPlayer:F1}, NavAgent speed: {enemy.NavAgent.speed}");
+                stateTimer = 0f;
+            }
         }
-
-        /// <summary>
-        /// Etat d'attaque
-        /// </summary>
+        
         private void UpdateAttackingState()
         {
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
-
-            // Arrete le mouvement pour attaquer
+            
             enemy.StopMovement();
-
-            // Attaque le joueur
             enemy.AttackPlayer();
-
-            // Si le joueur s'eloigne, retourne en poursuite
+            
             if (distanceToPlayer > enemy.NavAgent.stoppingDistance + 1.5f)
             {
                 ChangeState(AIState.Chasing);
             }
+            
+            if (debugMode && stateTimer > 1f)
+            {
+                Debug.Log($"{gameObject.name}: Attacking - Distance: {distanceToPlayer:F1}");
+                stateTimer = 0f;
+            }
         }
-
-        /// <summary>
-        /// Change l'etat de l'IA
-        /// </summary>
+        
         private void ChangeState(AIState newState)
         {
             if (currentState == newState) return;
-            
+
             ExitState(currentState);
-            
+
+            AIState oldState = currentState;
             currentState = newState;
             stateTimer = 0f;
 
-            Debug.Log($"{enemy.name} change d'etat: {newState}");
-            
+            if (debugMode)
+            {
+                Debug.Log($"{enemy.name} change d'etat: {oldState} -> {newState}");
+            }
+
             EnterState(newState);
         }
-        
+
         private void EnterState(AIState state)
         {
             switch (state)
@@ -148,6 +186,10 @@ namespace Loki.Enemies.AI
                     break;
 
                 case AIState.Chasing:
+                    if (enemy.NavAgent != null && !enemy.NavAgent.enabled)
+                    {
+                        enemy.NavAgent.enabled = true;
+                    }
                     break;
 
                 case AIState.Attacking:
@@ -155,24 +197,41 @@ namespace Loki.Enemies.AI
                     break;
             }
         }
-        
+
         private void ExitState(AIState state)
         {
-            
+
         }
-        
+
         public void ForceState(AIState state)
         {
             ChangeState(state);
         }
-        
+
         public void SetAIEnabled(bool enabled)
         {
             this.enabled = enabled;
-            
+
             if (!enabled)
             {
                 enemy.StopMovement();
+            }
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (playerTransform == null) return;
+            
+            Gizmos.color = currentState == AIState.Chasing ? Color.yellow : Color.gray;
+            Gizmos.DrawLine(transform.position, playerTransform.position);
+            
+            Gizmos.color = new Color(1f, 1f, 0f, 0.2f);
+            Gizmos.DrawWireSphere(transform.position, 15f);
+            
+            if (enemy != null && enemy.NavAgent != null)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawWireSphere(transform.position, enemy.NavAgent.stoppingDistance + 0.5f);
             }
         }
     }

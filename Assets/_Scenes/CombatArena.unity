@@ -845,15 +845,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
-      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1651304021}
+    - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnMove
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Loki.Player.Controllers.PlayerInputHandler, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8392997460015877697, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -865,6 +881,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7793835862081853049, guid: 57839cf7155cebf4294783715486b78b, type: 3}
   m_PrefabInstance: {fileID: 1651304012}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1651304021 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3732203463971873762, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+  m_PrefabInstance: {fileID: 1651304012}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc2e4e6fabc1451a9d1a7ca714482f2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1718225505
 GameObject:
   m_ObjectHideFlags: 0
@@ -1266,7 +1293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3198056552484524921, guid: b3e3c3fa3d5cb0b43974af36d82d5611, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 1.73
       objectReference: {fileID: 0}
     - target: {fileID: 3198056552484524921, guid: b3e3c3fa3d5cb0b43974af36d82d5611, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1302,12 +1329,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4230373803396471745, guid: b3e3c3fa3d5cb0b43974af36d82d5611, type: 3}
       propertyPath: currentState
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6094157012070190116, guid: b3e3c3fa3d5cb0b43974af36d82d5611, type: 3}
       propertyPath: m_Name
       value: MeleeEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 6583495069355828500, guid: b3e3c3fa3d5cb0b43974af36d82d5611, type: 3}
+      propertyPath: playerTarget
+      value: 
+      objectReference: {fileID: 1651304013}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
