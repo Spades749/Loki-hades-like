@@ -62,23 +62,23 @@ namespace Loki.Player.Movement
         {
             Vector3 spherePosition = transform.position - new Vector3(0, characterController.height / 2f, 0);
             isGrounded = Physics.CheckSphere(spherePosition, groundCheckDistance, groundLayer);
-            
+
             if (isGrounded && velocity.y < 0)
             {
                 velocity.y = -2f;
             }
         }
-        
+
         private void HandleMovement()
         {
             PlayerInputData inputData = inputHandler.InputData;
-            
+
             Vector3 moveDirection = new Vector3(inputData.moveInput.x, 0f, inputData.moveInput.y);
             moveDirection.Normalize();
 
             Vector3 horizontalVelocity = moveDirection * moveSpeed;
             Vector3 finalVelocity = new Vector3(horizontalVelocity.x, velocity.y, horizontalVelocity.z);
-            
+
             characterController.Move(finalVelocity * Time.deltaTime);
             
             velocity = finalVelocity;
@@ -98,7 +98,7 @@ namespace Loki.Player.Movement
                 );
             }
         }
-
+        
         private void ApplyGravity()
         {
             if (!isGrounded)
@@ -134,6 +134,16 @@ namespace Loki.Player.Movement
             Gizmos.color = isGrounded ? Color.green : Color.red;
             Vector3 spherePosition = transform.position - new Vector3(0, characterController.height / 2f, 0);
             Gizmos.DrawWireSphere(spherePosition, groundCheckDistance);
+        }
+        
+        public void SetVerticalVelocity(float verticalVelocity)
+        {
+            velocity.y = verticalVelocity;
+        }
+        
+        public void AddForce(Vector3 force)
+        {
+            velocity += force;
         }
     }
 }

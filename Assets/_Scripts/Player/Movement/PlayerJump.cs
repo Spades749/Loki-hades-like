@@ -1,6 +1,6 @@
-﻿using Loki.Audio.SFX;
-using UnityEngine;
+﻿using UnityEngine;
 using Loki.Player.Controllers;
+using Loki.Audio.SFX;
 
 namespace Loki.Player.Movement
 {
@@ -8,6 +8,15 @@ namespace Loki.Player.Movement
     [RequireComponent(typeof(PlayerInputHandler))]
     public class PlayerJump : MonoBehaviour
     {
+        [Header("References")]
+        [SerializeField]
+        [Tooltip("Reference au PlayerMovement")]
+        private PlayerMovement playerMovement;
+
+        [SerializeField]
+        [Tooltip("Reference au PlayerInputHandler")]
+        private PlayerInputHandler inputHandler;
+
         [Header("Jump Settings")]
         [SerializeField]
         [Tooltip("Force du saut")]
@@ -30,20 +39,24 @@ namespace Loki.Player.Movement
         [Tooltip("Son du saut")]
         private AudioClip jumpSound;
 
-        private PlayerMovement playerMovement;
-        private PlayerInputHandler inputHandler;
-
         private int currentJumpCount;
         private float lastGroundedTime;
         private float lastJumpPressTime;
-        
+
         public bool CanJump => currentJumpCount < maxJumpCount;
         public int CurrentJumpCount => currentJumpCount;
 
         private void Awake()
         {
-            playerMovement = GetComponent<PlayerMovement>();
-            inputHandler = GetComponent<PlayerInputHandler>();
+            if (playerMovement == null)
+            {
+                playerMovement = GetComponent<PlayerMovement>();
+            }
+
+            if (inputHandler == null)
+            {
+                inputHandler = GetComponent<PlayerInputHandler>();
+            }
         }
 
         private void Update()
@@ -52,7 +65,7 @@ namespace Loki.Player.Movement
             HandleJumpInput();
             ResetJumpCountOnGround();
         }
-        
+
         private void UpdateTimers()
         {
             if (playerMovement.IsGrounded)
@@ -60,7 +73,7 @@ namespace Loki.Player.Movement
                 lastGroundedTime = Time.time;
             }
         }
-        
+
         private void HandleJumpInput()
         {
             PlayerInputData inputData = inputHandler.InputData;
@@ -69,10 +82,10 @@ namespace Loki.Player.Movement
             {
                 lastJumpPressTime = Time.time;
             }
-            
+
             bool withinCoyoteTime = Time.time - lastGroundedTime <= coyoteTime;
             bool withinJumpBuffer = Time.time - lastJumpPressTime <= jumpBufferTime;
-
+            
             if (withinJumpBuffer && (withinCoyoteTime || CanJump))
             {
                 PerformJump();
@@ -82,20 +95,15 @@ namespace Loki.Player.Movement
         
         private void PerformJump()
         {
-            Vector3 currentVelocity = playerMovement.Velocity;
-            currentVelocity.y = jumpForce;
-            
-            typeof(PlayerMovement)
-                .GetField("velocity", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                ?.SetValue(playerMovement, currentVelocity);
+            playerMovement.SetVerticalVelocity(jumpForce);
 
             currentJumpCount++;
 
-            Debug.Log($"Saut effectue (saut {currentJumpCount}/{maxJumpCount})");
-            
+            Debug.Log($"Saut effectue ({currentJumpCount}/{maxJumpCount})");
+
             PlayJumpSound();
         }
-
+        
         private void ResetJumpCountOnGround()
         {
             if (playerMovement.IsGrounded && currentJumpCount > 0)
@@ -103,20 +111,20 @@ namespace Loki.Player.Movement
                 currentJumpCount = 0;
             }
         }
-
+        
         private void PlayJumpSound()
         {
-            if (jumpSound != null)
+            if (jumpSound != null && SFXManager.Instance != null)
             {
-                SFXManager.Instance?.PlaySound(jumpSound, transform.position);
+                SFXManager.Instance.PlaySound(jumpSound, transform.position);
             }
         }
-
+        
         public void SetJumpEnabled(bool enabled)
         {
             this.enabled = enabled;
         }
-
+        
         public void ResetJumpCount()
         {
             currentJumpCount = 0;

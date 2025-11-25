@@ -36,7 +36,7 @@ namespace Loki.Hub.Interactables
         {
             if (merchantUI == null)
             {
-                merchantUI = FindObjectOfType<MerchantUI>();
+                merchantUI = FindFirstObjectByType<MerchantUI>();
             }
 
             if (merchantUI != null)

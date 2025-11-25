@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f00765109a204217a7d5bd5481127c9c, type: 3}
+  m_Name: DefaultCameraSettings
+  m_EditorClassIdentifier: 
+  cameraDistance: 15
+  cameraAngle: 45
+  cameraHeight: 10
+  maxCursorOffset: 3
+  offsetSmoothSpeed: 5
+  cursorInfluence: 0.5
+  damping: {x: 1, y: 1, z: 1}
+  fieldOfView: 60
+  useBounds: 0
+  boundsSize: {x: 50, y: 0, z: 50}

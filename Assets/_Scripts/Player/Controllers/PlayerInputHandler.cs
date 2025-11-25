@@ -40,11 +40,11 @@ namespace Loki.Player.Controllers
 
             if (mainCamera == null)
             {
-                mainCamera = Camera.main;
+                mainCamera = UnityEngine.Camera.main;
                 
                 if (mainCamera == null)
                 {
-                    mainCamera = FindObjectOfType<UnityEngine.Camera>();
+                    mainCamera = FindFirstObjectByType<UnityEngine.Camera>();
                 }
                 
                 if (mainCamera == null)
