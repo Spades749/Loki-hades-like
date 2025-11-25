@@ -871,6 +871,18 @@ PrefabInstance:
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8687932964696905429, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: inputHandler
+      value: 
+      objectReference: {fileID: 1651304021}
+    - target: {fileID: 8687932964696905429, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: debugGroundCheck
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8687932964696905429, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 4294967295
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
