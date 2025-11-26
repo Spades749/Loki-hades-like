@@ -38,7 +38,7 @@ namespace Loki.Enemies.Spawning
             }
         }
 
-        public GameObject SpawnEnemy(EnemyData enemyData)
+        public GameObject SpawnEnemy(EnemyData enemyData, float difficultyMultiplier = 1f)
         {
             if (enemyData == null)
             {
@@ -47,10 +47,10 @@ namespace Loki.Enemies.Spawning
             }
 
             Vector3 spawnPosition = GetRandomSpawnPosition();
-            return SpawnEnemyAt(enemyData, spawnPosition);
+            return SpawnEnemyAt(enemyData, spawnPosition, difficultyMultiplier);
         }
 
-        public GameObject SpawnEnemyAt(EnemyData enemyData, Vector3 position)
+        public GameObject SpawnEnemyAt(EnemyData enemyData, Vector3 position, float difficultyMultiplier = 1f)
         {
             if (enemyData == null || enemyData.Prefab == null)
             {
@@ -64,23 +64,29 @@ namespace Loki.Enemies.Spawning
 
             if (enemy != null)
             {
+                BaseEnemy baseEnemy = enemy.GetComponent<BaseEnemy>();
+                if (baseEnemy != null && difficultyMultiplier != 1f)
+                {
+                    baseEnemy.ApplyDifficultyScaling(difficultyMultiplier);
+                }
+
                 activeEnemies.Add(enemy);
                 
                 SpawnVFX(position);
 
-                Debug.Log($"Ennemi {enemyData.EnemyName} spawn a {position}");
+                Debug.Log($"Ennemi {enemyData.EnemyName} spawn a {position} (difficulte x{difficultyMultiplier:F2})");
             }
 
             return enemy;
         }
 
-        public List<GameObject> SpawnEnemies(EnemyData enemyData, int count)
+        public List<GameObject> SpawnEnemies(EnemyData enemyData, int count, float difficultyMultiplier = 1f)
         {
             List<GameObject> spawnedEnemies = new List<GameObject>();
 
             for (int i = 0; i < count; i++)
             {
-                GameObject enemy = SpawnEnemy(enemyData);
+                GameObject enemy = SpawnEnemy(enemyData, difficultyMultiplier);
                 if (enemy != null)
                 {
                     spawnedEnemies.Add(enemy);
@@ -96,7 +102,7 @@ namespace Loki.Enemies.Spawning
 
             foreach (var info in enemyInfos)
             {
-                List<GameObject> enemies = SpawnEnemies(info.enemyData, info.count);
+                List<GameObject> enemies = SpawnEnemies(info.enemyData, info.count, info.difficultyMultiplier);
                 spawnedEnemies.AddRange(enemies);
             }
 
@@ -169,5 +175,6 @@ namespace Loki.Enemies.Spawning
     {
         public EnemyData enemyData;
         public int count;
+        public float difficultyMultiplier = 1f;
     }
 }

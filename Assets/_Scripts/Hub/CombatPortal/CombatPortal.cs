@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 using Loki.Core.SceneManagement;
 using Loki.Core.GameState;
 
@@ -19,6 +20,17 @@ namespace Loki.Hub.Interactables
         [SerializeField]
         [Tooltip("Scene de combat a charger")]
         private SceneName combatScene = SceneName.CombatArena;
+
+        [SerializeField]
+        [Tooltip("Cooldown entre utilisations")]
+        private float cooldown = 2f;
+
+        [SerializeField]
+        [Tooltip("Temps max d'attente pour SceneLoader (secondes)")]
+        private float maxWaitTime = 5f;
+
+        private float lastUseTime = -999f;
+        private bool isAttemptingLoad = false;
         
         public void Interact()
         {
@@ -29,29 +41,92 @@ namespace Loki.Hub.Interactables
         
         public string GetInteractionPrompt()
         {
+            if (isAttemptingLoad)
+            {
+                return "Chargement...";
+            }
+
+            if (Time.time < lastUseTime + cooldown)
+            {
+                float remaining = cooldown - (Time.time - lastUseTime);
+                return $"Portail (disponible dans {Mathf.CeilToInt(remaining)}s)";
+            }
+
             return "Entrer en combat";
         }
         
         public bool CanInteract()
         {
-            return SceneLoader.Instance != null;
+            if (isAttemptingLoad) return false;
+            
+            return Time.time >= lastUseTime + cooldown;
         }
         
         private void EnterCombat()
         {
-            Debug.Log("Entree en combat");
+            lastUseTime = Time.time;
+            isAttemptingLoad = true;
+
+            Debug.Log("Entree en combat - Preparation du chargement");
             
             PlayPortalEffect();
             PlayPortalSound();
-            
+
+            // Lance la coroutine qui attend que SceneLoader soit pret
+            StartCoroutine(WaitAndLoadScene());
+        }
+
+        private IEnumerator WaitAndLoadScene()
+        {
+            // Petit delai pour les effets
+            yield return new WaitForSeconds(0.3f);
+
             if (SceneLoader.Instance != null)
             {
-                SceneLoader.Instance.LoadScene(combatScene, GameStateType.Combat);
+                Debug.Log("Attente que SceneLoader soit pret...");
+
+                float waitTime = 0f;
+
+                // Attend que SceneLoader.IsLoading soit false
+                while (SceneLoader.Instance.IsLoading && waitTime < maxWaitTime)
+                {
+                    yield return new WaitForSeconds(0.1f);
+                    waitTime += 0.1f;
+                }
+
+                if (waitTime >= maxWaitTime)
+                {
+                    Debug.LogWarning($"Timeout de {maxWaitTime}s atteint - Utilisation du fallback");
+                    LoadWithUnity();
+                }
+                else
+                {
+                    Debug.Log("SceneLoader pret - Chargement de CombatArena");
+                    try
+                    {
+                        SceneLoader.Instance.LoadScene(combatScene, GameStateType.Combat);
+                    }
+                    catch (System.Exception e)
+                    {
+                        Debug.LogError($"Erreur SceneLoader: {e.Message}");
+                        LoadWithUnity();
+                    }
+                }
             }
             else
             {
-                Debug.LogError("SceneLoader non initialise");
+                Debug.LogWarning("SceneLoader non disponible - Fallback Unity");
+                LoadWithUnity();
             }
+
+            isAttemptingLoad = false;
+        }
+
+        private void LoadWithUnity()
+        {
+            string sceneName = combatScene.ToString();
+            Debug.Log($"Chargement direct avec Unity: {sceneName}");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
         }
         
         private void PlayPortalEffect()
@@ -74,6 +149,11 @@ namespace Loki.Hub.Interactables
         {
             Gizmos.color = Color.magenta;
             Gizmos.DrawWireSphere(transform.position, 2f);
+        }
+
+        private void OnDestroy()
+        {
+            StopAllCoroutines();
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using Loki.Player.Stats;
 using Loki.Progression.Currency;
+using Loki.Progression.NightCycle;
 
 namespace Loki.UI.HUD
 {
@@ -18,6 +19,10 @@ namespace Loki.UI.HUD
         [SerializeField]
         [Tooltip("Afficheur de stats")]
         private StatsDisplay statsDisplay;
+
+        [SerializeField]
+        [Tooltip("Afficheur de vague")]
+        private WaveDisplay waveDisplay;
 
         [Header("Player Data")]
         [SerializeField]
@@ -48,6 +53,11 @@ namespace Loki.UI.HUD
                 statsDisplay = GetComponentInChildren<StatsDisplay>();
             }
 
+            if (waveDisplay == null)
+            {
+                waveDisplay = GetComponentInChildren<WaveDisplay>();
+            }
+
             Debug.Log("HUD initialise");
         }
         
@@ -58,6 +68,11 @@ namespace Loki.UI.HUD
                 playerStats.OnHealthChanged += OnHealthChanged;
                 playerStats.OnStatChanged += OnStatChanged;
             }
+            
+            if (NightCycleManager.Instance != null)
+            {
+                NightCycleManager.Instance.OnNightChanged += OnWaveChanged;
+            }
         }
         
         private void OnDestroy()
@@ -67,6 +82,11 @@ namespace Loki.UI.HUD
                 playerStats.OnHealthChanged -= OnHealthChanged;
                 playerStats.OnStatChanged -= OnStatChanged;
             }
+            
+            if (NightCycleManager.Instance != null)
+            {
+                NightCycleManager.Instance.OnNightChanged -= OnWaveChanged;
+            }
         }
         
         private void UpdateAllDisplays()
@@ -74,6 +94,7 @@ namespace Loki.UI.HUD
             UpdateHealthDisplay();
             UpdateGoldDisplay();
             UpdateStatsDisplay();
+            UpdateWaveDisplay();
         }
         
         private void UpdateHealthDisplay()
@@ -100,6 +121,14 @@ namespace Loki.UI.HUD
             }
         }
 
+        private void UpdateWaveDisplay()
+        {
+            if (waveDisplay != null && NightCycleManager.Instance != null)
+            {
+                waveDisplay.UpdateWave(NightCycleManager.Instance.CurrentNight);
+            }
+        }
+
         #region Event Callbacks
         
         private void OnHealthChanged(float oldHealth, float newHealth)
@@ -110,6 +139,11 @@ namespace Loki.UI.HUD
         private void OnStatChanged(StatType statType, float amount)
         {
             UpdateStatsDisplay();
+        }
+
+        private void OnWaveChanged(int newWave)
+        {
+            UpdateWaveDisplay();
         }
 
         #endregion
@@ -130,6 +164,7 @@ namespace Loki.UI.HUD
 
         private void Update()
         {
+            // Met a jour l'or en temps reel
             if (goldDisplay != null && GoldManager.Instance != null)
             {
                 goldDisplay.UpdateGold(GoldManager.Instance.CurrentGold);

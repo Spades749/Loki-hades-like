@@ -50,7 +50,7 @@ namespace Loki.UI.HUD
         {
             if (physicalAttackText != null)
             {
-                physicalAttackText.text = FormatStatText("ATK Phys", value);
+                physicalAttackText.text = FormatStatText("ATK Phys ", value);
             }
         }
         
@@ -58,7 +58,7 @@ namespace Loki.UI.HUD
         {
             if (magicalAttackText != null)
             {
-                magicalAttackText.text = FormatStatText("ATK Mag", value);
+                magicalAttackText.text = FormatStatText("ATK Mag ", value);
             }
         }
         
@@ -74,7 +74,7 @@ namespace Loki.UI.HUD
                 }
                 else
                 {
-                    defenseText.text = $"DEF: {string.Format(numberFormat, value)} (-{reduction * 100f:F1}%)";
+                    defenseText.text = $"DEF : {string.Format(numberFormat, value)} (-{reduction * 100f:F1}%)";
                 }
             }
         }
@@ -89,7 +89,7 @@ namespace Loki.UI.HUD
                 }
                 else
                 {
-                    luckText.text = $"LUCK: {string.Format(numberFormat, value)} (+{value:F0}% or)";
+                    luckText.text = $"LUCK : {string.Format(numberFormat, value)} (+{value:F0}% or)";
                 }
             }
         }

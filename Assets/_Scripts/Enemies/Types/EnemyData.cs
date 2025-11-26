@@ -2,6 +2,10 @@
 
 namespace Loki.Enemies.Types
 {
+    /// <summary>
+    /// ScriptableObject contenant toutes les donnees de configuration d'un type d'ennemi.
+    /// Permet de creer facilement de nouveaux types d'ennemis sans modifier le code.
+    /// </summary>
     [CreateAssetMenu(fileName = "NewEnemyData", menuName = "Loki/Enemies/Enemy Data")]
     public class EnemyData : ScriptableObject
     {
@@ -57,7 +61,8 @@ namespace Loki.Enemies.Types
         [SerializeField]
         [Tooltip("Couleur de l'ennemi (pour differentiation)")]
         private Color enemyColor = Color.red;
-        
+
+        // Proprietes publiques en lecture seule
         public string EnemyName => enemyName;
         public GameObject Prefab => prefab;
         public float MaxHealth => maxHealth;
@@ -71,6 +76,9 @@ namespace Loki.Enemies.Types
         public GameObject GoldDropPrefab => goldDropPrefab;
         public Color EnemyColor => enemyColor;
 
+        /// <summary>
+        /// Cree une instance de l'ennemi a une position
+        /// </summary>
         public GameObject SpawnEnemy(Vector3 position, Quaternion rotation)
         {
             if (prefab == null)
@@ -85,18 +93,33 @@ namespace Loki.Enemies.Types
             return enemy;
         }
 
+        /// <summary>
+        /// Applique un multiplicateur de difficulte aux stats
+        /// </summary>
         public EnemyData CreateScaledVersion(float difficultyMultiplier)
         {
-            EnemyData scaled = Instantiate(this);
-            scaled.maxHealth *= difficultyMultiplier;
-            scaled.attackDamage *= difficultyMultiplier;
-            scaled.defense *= difficultyMultiplier;
+            EnemyData scaled = CreateInstance<EnemyData>();
+            
+            // Copie toutes les valeurs
+            scaled.enemyName = enemyName;
+            scaled.prefab = prefab;
+            scaled.maxHealth = maxHealth * difficultyMultiplier;
+            scaled.attackDamage = attackDamage * difficultyMultiplier;
+            scaled.defense = defense * difficultyMultiplier;
+            scaled.moveSpeed = moveSpeed;
+            scaled.attackCooldown = attackCooldown;
+            scaled.attackRange = attackRange;
+            scaled.detectionRange = detectionRange;
+            scaled.goldDropAmount = Mathf.RoundToInt(goldDropAmount * difficultyMultiplier);
+            scaled.goldDropPrefab = goldDropPrefab;
+            scaled.enemyColor = enemyColor;
 
             return scaled;
         }
 
         private void OnValidate()
         {
+            // Validation des valeurs
             maxHealth = Mathf.Max(1f, maxHealth);
             attackDamage = Mathf.Max(0f, attackDamage);
             defense = Mathf.Max(0f, defense);

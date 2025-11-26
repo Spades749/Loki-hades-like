@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MeleeEnemyBasic
   m_EditorClassIdentifier: 
   enemyName: Warrior Skeleton
-  prefab: {fileID: 0}
+  prefab: {fileID: 6094157012070190116, guid: b3e3c3fa3d5cb0b43974af36d82d5611, type: 3}
   maxHealth: 50
   attackDamage: 10
   defense: 5
@@ -22,5 +22,5 @@ MonoBehaviour:
   attackRange: 1.5
   detectionRange: 10
   goldDropAmount: 5
-  goldDropPrefab: {fileID: 0}
+  goldDropPrefab: {fileID: 1498403948531744, guid: d891d4155dae8704f96047b05ca450fa, type: 3}
   enemyColor: {r: 1, g: 0, b: 0, a: 1}

@@ -96,7 +96,6 @@ namespace Loki.Enemies.Waves
             }
             
             int enemyCount = waveConfig.CalculateEnemyCount(waveNumber);
-            
             float difficultyMultiplier = waveConfig.CalculateDifficultyMultiplier(waveNumber);
 
             WaveData waveData = new WaveData
@@ -106,13 +105,14 @@ namespace Loki.Enemies.Waves
                 difficultyMultiplier = difficultyMultiplier,
                 enemySpawns = new List<EnemySpawnInfo>()
             };
-
+            
             foreach (var enemyType in waveConfig.EnemyTypes)
             {
                 waveData.enemySpawns.Add(new EnemySpawnInfo
                 {
-                    enemyData = enemyType.CreateScaledVersion(difficultyMultiplier),
-                    count = Mathf.CeilToInt(enemyCount / (float)waveConfig.EnemyTypes.Count)
+                    enemyData = enemyType,
+                    count = Mathf.CeilToInt(enemyCount / (float)waveConfig.EnemyTypes.Count),
+                    difficultyMultiplier = difficultyMultiplier
                 });
             }
 

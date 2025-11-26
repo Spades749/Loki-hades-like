@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using Loki.Core.Events;
 
 namespace Loki.Progression.NightCycle
@@ -19,6 +20,8 @@ namespace Loki.Progression.NightCycle
         private int currentNight = 1;
         
         public int CurrentNight => currentNight;
+        
+        public event Action<int> OnNightChanged;
 
         private void Awake()
         {
@@ -43,12 +46,14 @@ namespace Loki.Progression.NightCycle
             Debug.Log($"Nuit {currentNight} commence");
 
             onNightStarted?.Raise(currentNight);
+            OnNightChanged?.Invoke(currentNight);
         }
         
         public void SetNight(int nightNumber)
         {
             currentNight = Mathf.Max(1, nightNumber);
             Debug.Log($"Nuit definie a {currentNight}");
+            OnNightChanged?.Invoke(currentNight);
         }
         
         public void ResetCycle()
