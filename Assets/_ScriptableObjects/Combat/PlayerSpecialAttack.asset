@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: PlayerSpecialAttack
   m_EditorClassIdentifier: 
   attackName: Special Attack
-  attackType: 1
-  damageMultiplier: 1
+  type: 0
+  damageMultiplier: 1.5
   cooldown: 1
-  range: 3
-  attackAngle: 90
+  shape: 0
+  range: 10
+  attackAngle: 45
+  rectangleLength: 8
+  rectangleWidth: 2
   animationTrigger: SpecialAttack
   animationDuration: 0.5
   vfxPrefab: {fileID: 0}

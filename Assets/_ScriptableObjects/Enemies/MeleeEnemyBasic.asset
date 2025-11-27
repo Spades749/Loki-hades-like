@@ -19,7 +19,7 @@ MonoBehaviour:
   defense: 5
   moveSpeed: 3.5
   attackCooldown: 1
-  attackRange: 1.5
+  attackRange: 2.5
   detectionRange: 10
   goldDropAmount: 5
   goldDropPrefab: {fileID: 1498403948531744, guid: d891d4155dae8704f96047b05ca450fa, type: 3}
