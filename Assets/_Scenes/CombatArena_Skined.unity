@@ -11892,6 +11892,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1628773732}
     - target: {fileID: 7628530462352761024, guid: 23a5d14d77d74664d9f22ff9a59adb6c, type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 1628773732}
+    - target: {fileID: 7628530462352761024, guid: 23a5d14d77d74664d9f22ff9a59adb6c, type: 3}
       propertyPath: attackVisualizer
       value: 
       objectReference: {fileID: 1862030951}

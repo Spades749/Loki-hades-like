@@ -84,6 +84,10 @@ namespace Loki.Player.Combat
         public bool IsAttacking => isAttacking;
         public bool CanNormalAttack => Time.time >= lastNormalAttackTime + normalAttack.Cooldown && !isAttacking;
         public bool CanSpecialAttack => Time.time >= lastSpecialAttackTime + specialAttack.Cooldown && !isAttacking;
+        
+        [SerializeField]
+        [Tooltip("Animator")]
+        private Animator playerAnimator;
 
         private void Awake()
         {
@@ -119,11 +123,13 @@ namespace Loki.Player.Combat
             if (inputData.normalAttackPressed && CanNormalAttack)
             {
                 PerformAttack(normalAttack, playerStats.PhysicalAttack, normalAttackParticlesPrefab, false);
+                playerAnimator.SetTrigger("normalAttack");
             }
             
             if (inputData.specialAttackPressed && CanSpecialAttack)
             {
                 PerformAttack(specialAttack, playerStats.MagicalAttack, specialAttackParticlesPrefab, true);
+                playerAnimator.SetTrigger("MagicAttack");
             }
         }
         
