@@ -45,7 +45,7 @@ namespace Loki.Core.SceneManagement
         {
             if (IsLoading)
             {
-                Debug.LogWarning("Un chargement est deja en cours");
+                Debug.LogWarning($"Un chargement est deja en cours. Nouvelle demande ignoree: {sceneName}");
                 return;
             }
 
@@ -63,6 +63,15 @@ namespace Loki.Core.SceneManagement
             float startTime = Time.realtimeSinceStartup;
             
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName.ToString());
+            
+            if (asyncLoad == null)
+            {
+                Debug.LogError($"Impossible de charger la scene: {sceneName}");
+                IsLoading = false;
+                LoadingProgress = 0f;
+                yield break;
+            }
+
             asyncLoad.allowSceneActivation = false;
             
             while (!asyncLoad.isDone)
@@ -86,12 +95,12 @@ namespace Loki.Core.SceneManagement
             
             onSceneLoadComplete?.Raise();
             
-            onComplete?.Invoke();
-
             IsLoading = false;
             LoadingProgress = 0f;
 
             Debug.Log($"Scene {sceneName} chargee avec succes");
+            
+            onComplete?.Invoke();
         }
         
         public void ReloadCurrentScene()
@@ -106,6 +115,13 @@ namespace Loki.Core.SceneManagement
             {
                 Debug.LogError($"Impossible de recharger la scene: {currentSceneName}");
             }
+        }
+
+        public void ForceResetLoadingState()
+        {
+            Debug.LogWarning("Reset force de IsLoading");
+            IsLoading = false;
+            LoadingProgress = 0f;
         }
     }
 }

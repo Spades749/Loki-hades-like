@@ -16,8 +16,8 @@ MonoBehaviour:
   type: 0
   damageMultiplier: 1.5
   cooldown: 1
-  shape: 0
-  range: 10
+  shape: 1
+  range: 20
   attackAngle: 45
   rectangleLength: 8
   rectangleWidth: 2

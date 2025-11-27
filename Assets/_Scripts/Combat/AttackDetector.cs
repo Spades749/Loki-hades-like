@@ -26,6 +26,10 @@ namespace Loki.Combat.Hitbox
         private Vector3 lastAttackDirection;
         private float debugDisplayTime = 0.5f;
         private float lastAttackTime;
+        
+        private bool lastAttackWasRectangle = false;
+        private float lastRectangleLength;
+        private float lastRectangleWidth;
 
         private void Awake()
         {
@@ -41,6 +45,7 @@ namespace Loki.Combat.Hitbox
             lastAttackAngle = angle;
             lastAttackDirection = attackDirection.normalized;
             lastAttackTime = Time.time;
+            lastAttackWasRectangle = false;
             
             Collider[] hitColliders = Physics.OverlapSphere(attackerPosition, range, targetLayers);
 
@@ -65,6 +70,34 @@ namespace Loki.Combat.Hitbox
                             detectedTargets.Add(hitCollider.gameObject);
                         }
                     }
+                }
+            }
+
+            return detectedTargets;
+        }
+        
+        public List<GameObject> DetectTargetsRectangular(Vector3 attackerPosition, Vector3 attackDirection, float length, float width)
+        {
+            detectedTargets.Clear();
+
+            lastAttackPosition = attackerPosition;
+            lastAttackDirection = attackDirection.normalized;
+            lastAttackTime = Time.time;
+            lastAttackWasRectangle = true;
+            lastRectangleLength = length;
+            lastRectangleWidth = width;
+
+            Vector3 center = attackerPosition + attackDirection.normalized * (length / 2f);
+            Vector3 halfExtents = new Vector3(width / 2f, 1f, length / 2f);
+            Quaternion orientation = Quaternion.LookRotation(attackDirection);
+
+            Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, orientation, targetLayers);
+
+            foreach (Collider hitCollider in hitColliders)
+            {
+                if (!detectedTargets.Contains(hitCollider.gameObject))
+                {
+                    detectedTargets.Add(hitCollider.gameObject);
                 }
             }
 
@@ -116,22 +149,47 @@ namespace Loki.Combat.Hitbox
             
             if (Time.time - lastAttackTime < debugDisplayTime)
             {
-                Gizmos.color = attackZoneColor;
-                Gizmos.DrawWireSphere(lastAttackPosition, lastAttackRange);
-                
-                if (lastAttackAngle < 360f)
+                if (lastAttackWasRectangle)
                 {
-                    Gizmos.color = Color.red;
+                    DrawRectangleGizmo(lastAttackPosition, lastAttackDirection, lastRectangleLength, lastRectangleWidth);
+                }
+                else
+                {
+                    Gizmos.color = attackZoneColor;
+                    Gizmos.DrawWireSphere(lastAttackPosition, lastAttackRange);
                     
-                    Gizmos.DrawRay(lastAttackPosition, lastAttackDirection * lastAttackRange);
-                    
-                    Vector3 leftBound = Quaternion.Euler(0, -lastAttackAngle / 2f, 0) * lastAttackDirection;
-                    Vector3 rightBound = Quaternion.Euler(0, lastAttackAngle / 2f, 0) * lastAttackDirection;
+                    if (lastAttackAngle < 360f)
+                    {
+                        Gizmos.color = Color.red;
+                        
+                        Gizmos.DrawRay(lastAttackPosition, lastAttackDirection * lastAttackRange);
+                        
+                        Vector3 leftBound = Quaternion.Euler(0, -lastAttackAngle / 2f, 0) * lastAttackDirection;
+                        Vector3 rightBound = Quaternion.Euler(0, lastAttackAngle / 2f, 0) * lastAttackDirection;
 
-                    Gizmos.DrawRay(lastAttackPosition, leftBound * lastAttackRange);
-                    Gizmos.DrawRay(lastAttackPosition, rightBound * lastAttackRange);
+                        Gizmos.DrawRay(lastAttackPosition, leftBound * lastAttackRange);
+                        Gizmos.DrawRay(lastAttackPosition, rightBound * lastAttackRange);
+                    }
                 }
             }
+        }
+
+        private void DrawRectangleGizmo(Vector3 origin, Vector3 direction, float length, float width)
+        {
+            Gizmos.color = new Color(0f, 0.5f, 1f, 0.5f);
+
+            Vector3 forward = direction.normalized;
+            Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+
+            Vector3 frontLeft = origin + forward * length - right * (width / 2f);
+            Vector3 frontRight = origin + forward * length + right * (width / 2f);
+            Vector3 backLeft = origin - right * (width / 2f);
+            Vector3 backRight = origin + right * (width / 2f);
+            
+            Gizmos.DrawLine(backLeft, frontLeft);
+            Gizmos.DrawLine(backRight, frontRight);
+            Gizmos.DrawLine(frontLeft, frontRight);
+            Gizmos.DrawLine(backLeft, backRight);
         }
 
         private void OnDrawGizmosSelected()
@@ -141,39 +199,5 @@ namespace Loki.Combat.Hitbox
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, 5f);
         }
-        
-        public List<GameObject> DetectTargetsRectangular(
-            Vector3 attackerPosition,
-            Vector3 attackDirection,
-            float length,
-            float width)
-        {
-            detectedTargets.Clear();
-
-            lastAttackPosition = attackerPosition;
-            lastAttackDirection = attackDirection.normalized;
-            lastAttackRange = length;
-            lastAttackAngle = 0f;
-            lastAttackTime = Time.time;
-            
-            Vector3 center = attackerPosition + attackDirection.normalized * (length * 0.5f);
-            
-            Quaternion rotation = Quaternion.LookRotation(attackDirection);
-            
-            Vector3 halfExtents = new Vector3(width / 2f, 1f, length / 2f);
-
-            Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, rotation, targetLayers);
-
-            foreach (Collider hit in hitColliders)
-            {
-                if (!detectedTargets.Contains(hit.gameObject))
-                {
-                    detectedTargets.Add(hit.gameObject);
-                }
-            }
-
-            return detectedTargets;
-        }
-
     }
 }

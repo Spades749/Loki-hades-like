@@ -166,6 +166,15 @@ namespace Loki.Enemies.Waves
             Debug.Log("Toutes les vagues sont terminees - Victoire !");
 
             onAllWavesCompleted?.Raise();
+            
+            if (Loki.Core.GameManagement.GameOverManager.Instance != null)
+            {
+                Loki.Core.GameManagement.GameOverManager.Instance.TriggerVictory();
+            }
+            else
+            {
+                Debug.LogError("GameOverManager.Instance est null - Victoire non declenchee !");
+            }
         }
         
         public void StopWaves()
