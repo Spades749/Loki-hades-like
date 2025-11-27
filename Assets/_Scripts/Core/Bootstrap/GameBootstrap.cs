@@ -121,7 +121,9 @@ namespace Loki.Core.Bootstrap
                 SceneName.MainMenu => GameStateType.MainMenu,
                 SceneName.Hub_Midgard => GameStateType.Hub,
                 SceneName.CombatArena => GameStateType.Combat,
+                SceneName.Hub_Midgard_Skined => GameStateType.Hub,
                 _ => GameStateType.MainMenu
+               
             };
 
             if (SceneLoader.Instance != null)

@@ -563,6 +563,8 @@ MonoBehaviour:
   portalEffect: {fileID: 0}
   portalSound: {fileID: 0}
   combatScene: 3
+  cooldown: 2
+  maxWaitTime: 5
 --- !u!65 &1648300423
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1105,6 +1107,10 @@ PrefabInstance:
     - target: {fileID: 7793835862081853049, guid: 57839cf7155cebf4294783715486b78b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8687932964696905429, guid: 57839cf7155cebf4294783715486b78b, type: 3}
+      propertyPath: inputHandler
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

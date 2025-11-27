@@ -50,6 +50,7 @@ namespace Loki.Player.Movement
 
         public bool CanJump => currentJumpCount < maxJumpCount;
         public int CurrentJumpCount => currentJumpCount;
+        public Animator playerAnimator;
 
         private void Awake()
         {
@@ -81,6 +82,7 @@ namespace Loki.Player.Movement
                 if (!wasGroundedLastFrame && currentJumpCount > 0)
                 {
                     currentJumpCount = 0;
+                    playerAnimator.SetBool("jumpInAir", false);
                     if (debugMode) Debug.Log("Jump count reset (atterrissage)");
                 }
             }
@@ -127,6 +129,8 @@ namespace Loki.Player.Movement
 
         private void PerformJump()
         {
+            playerAnimator.SetTrigger("jump");
+            playerAnimator.SetBool("jumpInAir", true);
             playerMovement.SetVerticalVelocity(jumpForce);
 
             currentJumpCount++;

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Loki.Player.Stats;
+using UnityEngine;
 using Loki.UI.Shop;
 
 namespace Loki.Hub.Interactables
@@ -14,6 +15,10 @@ namespace Loki.Hub.Interactables
         [SerializeField]
         [Tooltip("Nom du marchand")]
         private string merchantName = "Brok le Forgeron";
+        
+        [Header("Player Stats Reference")]
+        [SerializeField]
+        private PlayerStatsData playerStatsData;
         
         public void Interact()
         {
@@ -54,6 +59,88 @@ namespace Loki.Hub.Interactables
         {
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, 2f);
+        }
+
+        public void AddPhisicalAttack()
+        {
+            if (playerStatsData == null)
+            {
+                playerStatsData = FindObjectOfType<PlayerStatsData>();
+            }
+
+            if (playerStatsData != null)
+            {
+                playerStatsData.IncreaseStat(StatType.PhysicalAttack, 5f);
+            }
+            else
+            {
+                Debug.LogError("PlayerStatsData introuvable : assigner dans l'inspecteur ou s'assurer qu'il existe dans la scène.");
+            }
+        }
+        public void AddMagicalAttack()
+        {
+            if (playerStatsData == null)
+            {
+                playerStatsData = FindObjectOfType<PlayerStatsData>();
+            }
+
+            if (playerStatsData != null)
+            {
+                playerStatsData.IncreaseStat(StatType.MagicalAttack, 5f);
+            }
+            else
+            {
+                Debug.LogError("PlayerStatsData introuvable : assigner dans l'inspecteur ou s'assurer qu'il existe dans la scène.");
+            }
+        }
+        public void AddDefence()
+        {
+            if (playerStatsData == null)
+            {
+                playerStatsData = FindObjectOfType<PlayerStatsData>();
+            }
+
+            if (playerStatsData != null)
+            {
+                playerStatsData.IncreaseStat(StatType.Defense, 5f);
+            }
+            else
+            {
+                Debug.LogError("PlayerStatsData introuvable : assigner dans l'inspecteur ou s'assurer qu'il existe dans la scène.");
+            }
+        }
+        public void AddLuck()
+        {
+            if (playerStatsData == null)
+            {
+                playerStatsData = FindObjectOfType<PlayerStatsData>();
+            }
+
+            if (playerStatsData != null)
+            {
+                playerStatsData.IncreaseStat(StatType.Luck, 5f);
+            }
+            else
+            {
+                Debug.LogError("PlayerStatsData introuvable : assigner dans l'inspecteur ou s'assurer qu'il existe dans la scène.");
+            }
+        }
+        public void AddHealth()
+        {
+            if (playerStatsData == null)
+            {
+                playerStatsData = FindObjectOfType<PlayerStatsData>();
+            }
+
+            if (playerStatsData != null)
+            {
+                playerStatsData.IncreaseStat(StatType.MaxHealth, 10f);
+            }
+            else
+            {
+                Debug.LogError("PlayerStatsData introuvable : assigner dans l'inspecteur ou s'assurer qu'il existe dans la scène."); 
+            }
+            
         }
     }
 }

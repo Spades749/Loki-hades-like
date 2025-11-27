@@ -7,6 +7,9 @@ namespace Loki.Player.Movement
     [RequireComponent(typeof(PlayerInputHandler))]
     public class PlayerMovement : MonoBehaviour
     {
+        public Animator playerAnimator; 
+        
+        
         [Header("References")]
         [SerializeField]
         [Tooltip("Reference au PlayerInputHandler")]
@@ -42,7 +45,6 @@ namespace Loki.Player.Movement
         public bool IsMoving => velocity.magnitude > 0.1f;
         public Vector3 Velocity => velocity;
         public float MoveSpeed => moveSpeed;
-
         private void Awake()
         {
             characterController = GetComponent<CharacterController>();
@@ -65,6 +67,9 @@ namespace Loki.Player.Movement
 
         private void Update()
         {
+            
+            playerAnimator.SetFloat("speed", velocity.sqrMagnitude);
+            
             HandleMovement();
             HandleRotation();
             ApplyGravity();

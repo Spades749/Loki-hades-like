@@ -196,9 +196,14 @@ namespace Loki.UI.Shop
 
         private void UpdateCostText(TextMeshProUGUI costText, UpgradeData upgrade)
         {
-            if (costText == null || upgrade == null) return;
-
+            if (costText == null || upgrade == null)
+            {
+                Debug.Log ("Coût ou upgrade null");
+                return;
+            }
+            Debug.Log ("passage 1");
             int cost = UpgradeManager.Instance.GetNextUpgradeCost(upgrade);
+            Debug.Log ("passage 2");
             costText.text = $"Cout: {cost} or";
         }
 
@@ -229,7 +234,7 @@ namespace Loki.UI.Shop
             }
         }
         
-        private void PurchaseUpgrade(UpgradeData upgrade)
+        public void PurchaseUpgrade(UpgradeData upgrade)
         {
             if (upgrade == null || UpgradeManager.Instance == null) return;
 
