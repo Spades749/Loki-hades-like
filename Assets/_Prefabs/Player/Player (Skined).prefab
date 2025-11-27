@@ -474,7 +474,7 @@ MonoBehaviour:
   jumpBufferTime: 0.1
   jumpSound: {fileID: 0}
   debugMode: 1
-  playerAnimator: {fileID: 0}
+  playerAnimator: {fileID: 3034776072869572893}
 --- !u!114 &6516905287521127345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,6 +536,7 @@ MonoBehaviour:
   enableScreenShake: 1
   shakeDuration: 0.05
   shakeMagnitude: 0.1
+  playerAnimator: {fileID: 0}
 --- !u!114 &402766660940153910
 MonoBehaviour:
   m_ObjectHideFlags: 0
