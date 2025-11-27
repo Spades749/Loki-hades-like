@@ -26,7 +26,7 @@ namespace Loki.Progression.Currency
         [Tooltip("Declenche quand le montant total d'or change")]
         private IntGameEvent onGoldChanged;
 
-        private int currentGold = 1000000;
+        private int currentGold = 0;
         
         public int CurrentGold => currentGold;
 

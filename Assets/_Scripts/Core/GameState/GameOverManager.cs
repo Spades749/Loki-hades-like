@@ -25,7 +25,7 @@ namespace Loki.Core.GameManagement
 
         [SerializeField]
         [Tooltip("Nom de la scene du Hub")]
-        private SceneName hubScene = SceneName.Hub_Midgard;
+        private SceneName hubScene = SceneName.Hub_Midgard_Skined;
 
         [Header("Gold Reward")]
         [SerializeField]

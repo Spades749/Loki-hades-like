@@ -5,6 +5,10 @@ using Loki.Core.SceneManagement;
 
 namespace Loki.Core.Bootstrap
 {
+    /// <summary>
+    /// Point d'entree du jeu. Initialise tous les systemes essentiels.
+    /// Doit etre dans une scene Bootstrap qui se charge en premier.
+    /// </summary>
     public class GameBootstrap : MonoBehaviour
     {
         [Header("Settings")]
@@ -16,41 +20,68 @@ namespace Loki.Core.Bootstrap
         [Tooltip("Active les logs de debug detailles")]
         private bool verboseLogging = true;
 
-        private bool isDestroyed = false;
-
         private void Awake()
         {
+            // Configuration de base
             ConfigureApplication();
+
+            // Initialisation des managers essentiels
             InitializeCoreSystems();
         }
 
         private void Start()
         {
+            // Charge la premiere scene
             LoadFirstScene();
         }
-        
+
+        /// <summary>
+        /// Configure les parametres de base de l'application
+        /// </summary>
         private void ConfigureApplication()
         {
-            Application.targetFrameRate = 240;
+            // Framerate cible
+            Application.targetFrameRate = 60;
+
+            // Ne pas mettre en veille
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
-            QualitySettings.vSyncCount = 1;
+
+            // Configuration de la qualite
+            QualitySettings.vSyncCount = 1; // VSync active
 
             Log("Application configuree");
         }
-        
+
+        /// <summary>
+        /// Initialise tous les systemes core du jeu
+        /// </summary>
         private void InitializeCoreSystems()
         {
             Log("Debut de l'initialisation des systemes...");
-            
+
+            // 1. Game State Manager
             InitializeGameStateManager();
+
+            // 2. Scene Loader
             InitializeSceneLoader();
+
+            // 3. Audio Manager
             InitializeAudioManager();
+
+            // 4. Save Manager
             InitializeSaveManager();
+
+            // 5. Progression Managers
             InitializeProgressionManagers();
+
+            // 6. Input Manager (deja gere par Unity Input System)
 
             Log("Tous les systemes sont initialises");
         }
-        
+
+        /// <summary>
+        /// Initialise le GameStateManager
+        /// </summary>
         private void InitializeGameStateManager()
         {
             GameObject gameStateObj = new GameObject("GameStateManager");
@@ -62,6 +93,9 @@ namespace Loki.Core.Bootstrap
             Log("GameStateManager initialise");
         }
 
+        /// <summary>
+        /// Initialise le SceneLoader
+        /// </summary>
         private void InitializeSceneLoader()
         {
             GameObject sceneLoaderObj = new GameObject("SceneLoader");
@@ -70,7 +104,10 @@ namespace Loki.Core.Bootstrap
 
             Log("SceneLoader initialise");
         }
-        
+
+        /// <summary>
+        /// Initialise le systeme audio
+        /// </summary>
         private void InitializeAudioManager()
         {
             GameObject audioManagerObj = new GameObject("AudioManager");
@@ -88,6 +125,9 @@ namespace Loki.Core.Bootstrap
             Log("Systeme audio initialise");
         }
 
+        /// <summary>
+        /// Initialise le systeme de sauvegarde
+        /// </summary>
         private void InitializeSaveManager()
         {
             GameObject saveManagerObj = new GameObject("SaveManager");
@@ -96,7 +136,10 @@ namespace Loki.Core.Bootstrap
 
             Log("Systeme de sauvegarde initialise");
         }
-        
+
+        /// <summary>
+        /// Initialise les managers de progression
+        /// </summary>
         private void InitializeProgressionManagers()
         {
             GameObject goldManagerObj = new GameObject("GoldManager");
@@ -113,7 +156,10 @@ namespace Loki.Core.Bootstrap
 
             Log("Managers de progression initialises");
         }
-        
+
+        /// <summary>
+        /// Charge la premiere scene du jeu
+        /// </summary>
         private void LoadFirstScene()
         {
             Log($"Chargement de la scene: {firstSceneToLoad}");
@@ -121,11 +167,9 @@ namespace Loki.Core.Bootstrap
             GameStateType targetState = firstSceneToLoad switch
             {
                 SceneName.MainMenu => GameStateType.MainMenu,
-                SceneName.Hub_Midgard => GameStateType.Hub,
-                SceneName.CombatArena => GameStateType.Combat,
                 SceneName.Hub_Midgard_Skined => GameStateType.Hub,
+                SceneName.CombatArena_Skined => GameStateType.Combat,
                 _ => GameStateType.MainMenu
-               
             };
 
             if (SceneLoader.Instance != null)
@@ -137,25 +181,28 @@ namespace Loki.Core.Bootstrap
                 Debug.LogError("SceneLoader non initialise");
             }
         }
-        
+
+        /// <summary>
+        /// Callback quand la premiere scene est chargee
+        /// </summary>
         private void OnFirstSceneLoaded()
         {
-            // Verifie que le Bootstrap n'a pas deja ete detruit
-            if (isDestroyed || this == null)
-            {
-                return;
-            }
-
+            // Logs AVANT de toucher a gameObject
             if (verboseLogging)
             {
                 Debug.Log("[Bootstrap] Premiere scene chargee avec succes");
-                Debug.Log("[Bootstrap] Bootstrap nettoye");
             }
 
-            isDestroyed = true;
-            Destroy(gameObject);
+            // Detruit le GameObject Bootstrap car il n'est plus necessaire
+            if (this != null && gameObject != null)
+            {
+                Destroy(gameObject);
+            }
         }
-        
+
+        /// <summary>
+        /// Log conditionnel base sur verboseLogging
+        /// </summary>
         private void Log(string message)
         {
             if (verboseLogging)
@@ -163,10 +210,14 @@ namespace Loki.Core.Bootstrap
                 Debug.Log($"[Bootstrap] {message}");
             }
         }
-        
+
+        /// <summary>
+        /// Verifie si le Bootstrap a deja ete execute
+        /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void CheckBootstrap()
         {
+            // Verifie si on est dans la scene Bootstrap
             Scene activeScene = SceneManager.GetActiveScene();
             
             if (activeScene.name != SceneName.Bootstrap.ToString())

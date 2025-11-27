@@ -1,10 +1,13 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using Loki.Core.SceneManagement;
 using Loki.Core.GameState;
 
 namespace Loki.Hub.Interactables
 {
+    /// <summary>
+    /// Portail vers l'arene de combat dans le Hub.
+    /// Charge la scene de combat quand le joueur interagit.
+    /// </summary>
     public class CombatPortal : MonoBehaviour, Interactions.IInteractable
     {
         [Header("Visual")]
@@ -19,116 +22,60 @@ namespace Loki.Hub.Interactables
         [Header("Settings")]
         [SerializeField]
         [Tooltip("Scene de combat a charger")]
-        private SceneName combatScene = SceneName.CombatArena;
+        private SceneName combatScene = SceneName.CombatArena_Skined;
 
-        [SerializeField]
-        [Tooltip("Cooldown entre utilisations")]
-        private float cooldown = 2f;
-
-        [SerializeField]
-        [Tooltip("Temps max d'attente pour SceneLoader (secondes)")]
-        private float maxWaitTime = 5f;
-
-        private float lastUseTime = -999f;
-        private bool isAttemptingLoad = false;
-        
+        /// <summary>
+        /// Interact implementation
+        /// </summary>
         public void Interact()
         {
             if (!CanInteract()) return;
 
             EnterCombat();
         }
-        
+
+        /// <summary>
+        /// GetInteractionPrompt implementation
+        /// </summary>
         public string GetInteractionPrompt()
         {
-            if (isAttemptingLoad)
-            {
-                return "Chargement...";
-            }
-
-            if (Time.time < lastUseTime + cooldown)
-            {
-                float remaining = cooldown - (Time.time - lastUseTime);
-                return $"Portail (disponible dans {Mathf.CeilToInt(remaining)}s)";
-            }
-
             return "Entrer en combat";
         }
-        
+
+        /// <summary>
+        /// CanInteract implementation
+        /// </summary>
         public bool CanInteract()
         {
-            if (isAttemptingLoad) return false;
-            
-            return Time.time >= lastUseTime + cooldown;
+            // Verifie que le systeme de scene loading est pret
+            return SceneLoader.Instance != null;
         }
-        
+
+        /// <summary>
+        /// Charge la scene de combat
+        /// </summary>
         private void EnterCombat()
         {
-            lastUseTime = Time.time;
-            isAttemptingLoad = true;
+            Debug.Log("Entree en combat");
 
-            Debug.Log("Entree en combat - Preparation du chargement");
-            
+            // Joue les effets
             PlayPortalEffect();
             PlayPortalSound();
 
-            // Lance la coroutine qui attend que SceneLoader soit pret
-            StartCoroutine(WaitAndLoadScene());
-        }
-
-        private IEnumerator WaitAndLoadScene()
-        {
-            // Petit delai pour les effets
-            yield return new WaitForSeconds(0.3f);
-
+            // Charge la scene de combat
             if (SceneLoader.Instance != null)
             {
-                Debug.Log("Attente que SceneLoader soit pret...");
-
-                float waitTime = 0f;
-
-                // Attend que SceneLoader.IsLoading soit false
-                while (SceneLoader.Instance.IsLoading && waitTime < maxWaitTime)
-                {
-                    yield return new WaitForSeconds(0.1f);
-                    waitTime += 0.1f;
-                }
-
-                if (waitTime >= maxWaitTime)
-                {
-                    Debug.LogWarning($"Timeout de {maxWaitTime}s atteint - Utilisation du fallback");
-                    LoadWithUnity();
-                }
-                else
-                {
-                    Debug.Log("SceneLoader pret - Chargement de CombatArena");
-                    try
-                    {
-                        SceneLoader.Instance.LoadScene(combatScene, GameStateType.Combat);
-                    }
-                    catch (System.Exception e)
-                    {
-                        Debug.LogError($"Erreur SceneLoader: {e.Message}");
-                        LoadWithUnity();
-                    }
-                }
+                SceneLoader.Instance.LoadScene(combatScene, GameStateType.Combat);
             }
             else
             {
-                Debug.LogWarning("SceneLoader non disponible - Fallback Unity");
-                LoadWithUnity();
+                Debug.LogError("SceneLoader non initialise");
             }
-
-            isAttemptingLoad = false;
         }
 
-        private void LoadWithUnity()
-        {
-            string sceneName = combatScene.ToString();
-            Debug.Log($"Chargement direct avec Unity: {sceneName}");
-            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
-        }
-        
+        /// <summary>
+        /// Joue l'effet visuel du portail
+        /// </summary>
         private void PlayPortalEffect()
         {
             if (portalEffect != null)
@@ -136,7 +83,10 @@ namespace Loki.Hub.Interactables
                 portalEffect.Play();
             }
         }
-        
+
+        /// <summary>
+        /// Joue le son du portail
+        /// </summary>
         private void PlayPortalSound()
         {
             if (portalSound != null && Audio.SFX.SFXManager.Instance != null)
@@ -149,11 +99,6 @@ namespace Loki.Hub.Interactables
         {
             Gizmos.color = Color.magenta;
             Gizmos.DrawWireSphere(transform.position, 2f);
-        }
-
-        private void OnDestroy()
-        {
-            StopAllCoroutines();
         }
     }
 }

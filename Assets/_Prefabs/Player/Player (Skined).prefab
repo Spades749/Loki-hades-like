@@ -289,7 +289,6 @@ GameObject:
   - component: {fileID: 6516905287521127345}
   - component: {fileID: 8811348330344091139}
   - component: {fileID: 7628530462352761024}
-  - component: {fileID: 1526547978971345916}
   - component: {fileID: 402766660940153910}
   m_Layer: 6
   m_Name: Player (Skined)
@@ -448,14 +447,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75eac0145f2948809920f741f19bf10b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerAnimator: {fileID: 0}
+  inputHandler: {fileID: 0}
   moveSpeed: 5
   rotationSpeed: 720
   gravity: -20
   maxFallSpeed: -40
-  groundCheckDistance: 0.2
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  debugGroundCheck: 0
 --- !u!114 &6418547516911674246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,6 +473,8 @@ MonoBehaviour:
   coyoteTime: 0.1
   jumpBufferTime: 0.1
   jumpSound: {fileID: 0}
+  debugMode: 1
+  playerAnimator: {fileID: 0}
 --- !u!114 &6516905287521127345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -507,8 +507,8 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 0
-  rayCount: 5
-  showDebugRays: 1
+  showDebugGizmos: 1
+  attackZoneColor: {r: 1, g: 0, b: 0, a: 0.3}
 --- !u!114 &7628530462352761024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,28 +522,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerStats: {fileID: 11400000, guid: 8b1521d374300bb4bb7a883eb149a298, type: 2}
+  attackVisualizer: {fileID: 0}
   normalAttack: {fileID: 11400000, guid: 7b8581c6c58cb5643bcc0f403e624c5c, type: 2}
   specialAttack: {fileID: 11400000, guid: ff184925e182ee0439466ffdc06b5c78, type: 2}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
---- !u!114 &1526547978971345916
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1771712316478964060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34cd1a74f5a243abaf9f875b9d9d6444, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  rayCount: 5
-  showDebugRays: 1
+  normalAttackParticlesPrefab: {fileID: 0}
+  specialAttackParticlesPrefab: {fileID: 0}
+  particlesSpawnDistance: 1.5
+  particlesHeight: 1
+  particlesLifetime: 2
+  enableScreenShake: 1
+  shakeDuration: 0.05
+  shakeMagnitude: 0.1
 --- !u!114 &402766660940153910
 MonoBehaviour:
   m_ObjectHideFlags: 0
