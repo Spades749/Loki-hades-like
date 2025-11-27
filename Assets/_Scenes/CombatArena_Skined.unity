@@ -20893,7 +20893,7 @@ MonoBehaviour:
   victoryUI: {fileID: 618459168}
   defeatUI: {fileID: 1171734232}
   returnToHubDelay: 3
-  hubScene: 3
+  hubScene: 2
   victoryGoldReward: 500
 --- !u!4 &1708268721
 Transform:
