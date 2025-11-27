@@ -70,7 +70,7 @@ namespace Loki.Enemies.Types
 
             Debug.Log($"{gameObject.name}: Stats scalees x{multiplier:F2} (HP: {currentHealth:F0})");
         }
-        
+
         protected virtual void FindPlayer()
         {
             if (playerTarget == null)
@@ -113,7 +113,7 @@ namespace Loki.Enemies.Types
             Debug.Log($"{enemyData.EnemyName} est mort");
             
             PlayDeathAnimation();
-
+            
             if (navAgent != null)
             {
                 navAgent.enabled = false;
@@ -121,7 +121,7 @@ namespace Loki.Enemies.Types
             
             DropGold();
             
-            Destroy(gameObject, 2f);
+            Destroy(gameObject);
         }
         
         public virtual void AttackPlayer()
@@ -138,14 +138,14 @@ namespace Loki.Enemies.Types
             {
                 return;
             }
-
+            
             PerformAttack();
 
             lastAttackTime = Time.time;
         }
         
         protected abstract void PerformAttack();
-        
+
         public virtual void MoveToPlayer()
         {
             if (isDead || playerTarget == null || navAgent == null) return;
@@ -170,14 +170,14 @@ namespace Loki.Enemies.Types
                 transform.position + Vector3.up * 0.5f,
                 Quaternion.identity
             );
-            
+
             var goldPickup = goldDrop.GetComponent<Loki.Progression.Currency.GoldPickup>();
             if (goldPickup != null)
             {
                 goldPickup.SetGoldAmount(enemyData.GoldDropAmount);
             }
         }
-
+        
         protected virtual void PlayHitAnimation()
         {
             if (animator != null)
@@ -185,7 +185,7 @@ namespace Loki.Enemies.Types
                 animator.SetTrigger("Hit");
             }
         }
-
+        
         protected virtual void PlayDeathAnimation()
         {
             if (animator != null)

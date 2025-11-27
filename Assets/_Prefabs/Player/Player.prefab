@@ -104,7 +104,6 @@ GameObject:
   - component: {fileID: 6516905287521127345}
   - component: {fileID: 8811348330344091139}
   - component: {fileID: 7628530462352761024}
-  - component: {fileID: 1526547978971345916}
   - component: {fileID: 402766660940153910}
   m_Layer: 6
   m_Name: Player
@@ -352,11 +351,7 @@ MonoBehaviour:
   rotationSpeed: 720
   gravity: -20
   maxFallSpeed: -40
-  groundCheckDistance: 0.2
-  groundCheckRadius: 0.3
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 256
+  debugGroundCheck: 0
 --- !u!114 &6418547516911674246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -376,6 +371,7 @@ MonoBehaviour:
   coyoteTime: 0.1
   jumpBufferTime: 0.1
   jumpSound: {fileID: 0}
+  debugMode: 1
 --- !u!114 &6516905287521127345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -428,23 +424,6 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
---- !u!114 &1526547978971345916
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1771712316478964060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34cd1a74f5a243abaf9f875b9d9d6444, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  rayCount: 5
-  showDebugRays: 1
 --- !u!114 &402766660940153910
 MonoBehaviour:
   m_ObjectHideFlags: 0
