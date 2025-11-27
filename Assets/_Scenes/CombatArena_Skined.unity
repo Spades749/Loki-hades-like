@@ -7025,6 +7025,7 @@ GameObject:
   m_Component:
   - component: {fileID: 583787027}
   - component: {fileID: 583787028}
+  - component: {fileID: 583787029}
   m_Layer: 5
   m_Name: Crosshair
   m_TagString: Untagged
@@ -7070,6 +7071,22 @@ MonoBehaviour:
   crosshairColor: {r: 0, g: 1, b: 0, a: 1}
   gamepadCrosshairDistance: 50
   smoothSpeed: 15
+--- !u!114 &583787029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583787026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91bf557154b44d698753525af3de1352, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hiddenInScenes:
+  - Hub_Midgard_Skined
+  - MainMenu
+  crosshairObject: {fileID: 583787026}
 --- !u!1 &587966372
 GameObject:
   m_ObjectHideFlags: 0
