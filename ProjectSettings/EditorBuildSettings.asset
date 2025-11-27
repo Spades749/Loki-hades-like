@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/_Scenes/MainMenu.unity
     guid: 8078b4e7b9de1694785dda7bed3415ed
   - enabled: 1
-    path: Assets/_Scenes/Hub_Midgard_Skined.unity
+    path: Assets/_Scenes/Hub_Midgard_skined.unity
     guid: 34dd852e6ce919547843a1ae0d14cf79
   - enabled: 1
     path: Assets/_Scenes/CombatArena_Skined.unity
