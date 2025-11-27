@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.AI;
 
 namespace Loki.Enemies.AI
 {
@@ -14,6 +15,15 @@ namespace Loki.Enemies.AI
         [Tooltip("Etat actuel de l'IA (pour debug)")]
         private AIState currentState = AIState.Idle;
 
+        
+        [Header("Animation")]
+        [SerializeField]
+        
+        private Animator enemieAnimator;
+        
+       
+        
+        
         [Header("Debug")]
         [SerializeField]
         [Tooltip("Active les logs de debug")]
@@ -69,6 +79,7 @@ namespace Loki.Enemies.AI
 
             stateTimer += Time.deltaTime;
             
+            
             switch (currentState)
             {
                 case AIState.Idle:
@@ -118,6 +129,7 @@ namespace Loki.Enemies.AI
         
         private void UpdateChasingState()
         {
+            
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
             if (distanceToPlayer <= enemy.NavAgent.stoppingDistance + 0.5f)
@@ -144,8 +156,10 @@ namespace Loki.Enemies.AI
         {
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
             
+            
             enemy.StopMovement();
             enemy.AttackPlayer();
+            
             
             if (distanceToPlayer > enemy.NavAgent.stoppingDistance + 1.5f)
             {
@@ -168,6 +182,16 @@ namespace Loki.Enemies.AI
             AIState oldState = currentState;
             currentState = newState;
             stateTimer = 0f;
+            if (newState == AIState.Chasing)
+            {
+                enemieAnimator.SetTrigger("Chaising");
+                
+            }
+            else if (newState == AIState.Attacking)
+            {
+                enemieAnimator.SetTrigger("Attack");
+            }
+
 
             if (debugMode)
             {
