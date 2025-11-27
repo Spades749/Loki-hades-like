@@ -16,6 +16,8 @@ namespace Loki.Core.Bootstrap
         [Tooltip("Active les logs de debug detailles")]
         private bool verboseLogging = true;
 
+        private bool isDestroyed = false;
+
         private void Awake()
         {
             ConfigureApplication();
@@ -138,7 +140,19 @@ namespace Loki.Core.Bootstrap
         
         private void OnFirstSceneLoaded()
         {
-            Log("Premiere scene chargee avec succes");
+            // Verifie que le Bootstrap n'a pas deja ete detruit
+            if (isDestroyed || this == null)
+            {
+                return;
+            }
+
+            if (verboseLogging)
+            {
+                Debug.Log("[Bootstrap] Premiere scene chargee avec succes");
+                Debug.Log("[Bootstrap] Bootstrap nettoye");
+            }
+
+            isDestroyed = true;
             Destroy(gameObject);
         }
         

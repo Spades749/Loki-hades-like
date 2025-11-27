@@ -120,6 +120,15 @@ namespace Loki.Player.Health
             Debug.Log("Joueur mort");
             
             onPlayerDeath?.Raise();
+            
+            if (Loki.Core.GameManagement.GameOverManager.Instance != null)
+            {
+                Loki.Core.GameManagement.GameOverManager.Instance.TriggerDefeat();
+            }
+            else
+            {
+                Debug.LogError("GameOverManager.Instance est null - Defaite non declenchee !");
+            }
         }
         
         public void Respawn()

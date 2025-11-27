@@ -86,7 +86,6 @@ namespace Loki.Player.Stats
                     break;
                 case StatType.MaxHealth:
                     currentMaxHealth += amount;
-                    // Augmente aussi la vie actuelle proportionnellement
                     currentHealth = Mathf.Min(currentHealth + amount, currentMaxHealth);
                     break;
             }

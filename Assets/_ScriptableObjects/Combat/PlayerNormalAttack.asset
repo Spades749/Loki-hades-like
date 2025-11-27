@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: PlayerNormalAttack
   m_EditorClassIdentifier: 
   attackName: Normal Attack
-  attackType: 0
-  damageMultiplier: 1
+  type: 0
+  damageMultiplier: 1.2
   cooldown: 0.5
-  range: 2
-  attackAngle: 60
+  shape: 0
+  range: 4
+  attackAngle: 120
+  rectangleLength: 8
+  rectangleWidth: 2
   animationTrigger: Attack
   animationDuration: 0.3
   vfxPrefab: {fileID: 0}
