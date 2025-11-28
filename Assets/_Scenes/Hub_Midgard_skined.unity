@@ -975,12 +975,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1980466089}
-        m_TargetAssemblyTypeName: Loki.UI.Shop.MerchantUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _Scripts.UI.ShopUI.MerchantUI, Assembly-CSharp
         m_MethodName: PurchaseUpgrade
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 603aeb64d994567409f0e0493679c9aa, type: 2}
-          m_ObjectArgumentAssemblyTypeName: Loki.Progression.Upgrades.UpgradeData,
+          m_ObjectArgumentAssemblyTypeName: _Scripts.Progression.Upgrades.UpgradeData,
             Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -15314,12 +15314,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1980466089}
-        m_TargetAssemblyTypeName: Loki.UI.Shop.MerchantUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _Scripts.UI.ShopUI.MerchantUI, Assembly-CSharp
         m_MethodName: PurchaseUpgrade
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: e3fb190dbca90124e9c38d2bb7a84dad, type: 2}
-          m_ObjectArgumentAssemblyTypeName: Loki.Progression.Upgrades.UpgradeData,
+          m_ObjectArgumentAssemblyTypeName: _Scripts.Progression.Upgrades.UpgradeData,
             Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -18230,12 +18230,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1980466089}
-        m_TargetAssemblyTypeName: Loki.UI.Shop.MerchantUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _Scripts.UI.ShopUI.MerchantUI, Assembly-CSharp
         m_MethodName: PurchaseUpgrade
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 501e8eae6836a91458cd2137670a15a6, type: 2}
-          m_ObjectArgumentAssemblyTypeName: Loki.Progression.Upgrades.UpgradeData,
+          m_ObjectArgumentAssemblyTypeName: _Scripts.Progression.Upgrades.UpgradeData,
             Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -29283,12 +29283,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1980466089}
-        m_TargetAssemblyTypeName: Loki.UI.Shop.MerchantUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _Scripts.UI.ShopUI.MerchantUI, Assembly-CSharp
         m_MethodName: PurchaseUpgrade
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 9f9f1b6206ec40b46bdb875ca1e0a7df, type: 2}
-          m_ObjectArgumentAssemblyTypeName: Loki.Progression.Upgrades.UpgradeData,
+          m_ObjectArgumentAssemblyTypeName: _Scripts.Progression.Upgrades.UpgradeData,
             Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
@@ -52016,12 +52016,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1980466089}
-        m_TargetAssemblyTypeName: Loki.UI.Shop.MerchantUI, Assembly-CSharp
+        m_TargetAssemblyTypeName: _Scripts.UI.ShopUI.MerchantUI, Assembly-CSharp
         m_MethodName: PurchaseUpgrade
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 14c5dad761add81418281bc8180ff9ab, type: 2}
-          m_ObjectArgumentAssemblyTypeName: Loki.Progression.Upgrades.UpgradeData,
+          m_ObjectArgumentAssemblyTypeName: _Scripts.Progression.Upgrades.UpgradeData,
             Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
