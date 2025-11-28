@@ -108,15 +108,15 @@ namespace _Scripts.Enemies.Waves
 
             WaveData waveData = new WaveData
             {
-                waveNumber = waveNumber,
-                enemyCount = enemyCount,
-                difficultyMultiplier = difficultyMultiplier,
-                enemySpawns = new List<EnemySpawnInfo>()
+                WaveNumber = waveNumber,
+                EnemyCount = enemyCount,
+                DifficultyMultiplier = difficultyMultiplier,
+                EnemySpawns = new List<EnemySpawnInfo>()
             };
             
             foreach (var enemyType in waveConfig.EnemyTypes)
             {
-                waveData.enemySpawns.Add(new EnemySpawnInfo
+                waveData.EnemySpawns.Add(new EnemySpawnInfo
                 {
                     enemyData = enemyType,
                     count = Mathf.CeilToInt(enemyCount / (float)waveConfig.EnemyTypes.Count),
@@ -131,10 +131,10 @@ namespace _Scripts.Enemies.Waves
         {
             if (enemySpawner == null || waveData == null) return;
 
-            enemySpawner.SpawnEnemyGroup(waveData.enemySpawns);
+            enemySpawner.SpawnEnemyGroup(waveData.EnemySpawns);
 
-            Debug.Log($"Vague {waveData.waveNumber}: {waveData.enemyCount} ennemis spawnes " +
-                      $"(difficulte x{waveData.difficultyMultiplier:F2})");
+            Debug.Log($"Vague {waveData.WaveNumber}: {waveData.EnemyCount} ennemis spawnes " +
+                      $"(difficulte x{waveData.DifficultyMultiplier:F2})");
         }
 
         private void Update()
@@ -210,9 +210,9 @@ namespace _Scripts.Enemies.Waves
     
     public class WaveData
     {
-        public int waveNumber;
-        public int enemyCount;
-        public float difficultyMultiplier;
-        public List<EnemySpawnInfo> enemySpawns;
+        public int WaveNumber { get; set; }
+        public int EnemyCount { get; set; }
+        public float DifficultyMultiplier { get; set; }
+        public List<EnemySpawnInfo> EnemySpawns { get; set; }
     }
 }

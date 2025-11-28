@@ -50,7 +50,10 @@ namespace _Scripts.Player.Movement
 
         public bool CanJump => currentJumpCount < maxJumpCount;
         public int CurrentJumpCount => currentJumpCount;
-        public Animator playerAnimator;
+        
+        [SerializeField]
+        [Tooltip("Reference a l'Animator du joueur")]
+        private Animator playerAnimator;
 
         private void Awake()
         {

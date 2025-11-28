@@ -7,16 +7,13 @@ namespace _Scripts.Combat
     {
         [Header("Detection Settings")]
         [SerializeField]
-        [Tooltip("Layers pouvant etre touches par les attaques")]
         private LayerMask targetLayers;
 
         [Header("Debug")]
         [SerializeField]
-        [Tooltip("Affiche les zones de detection")]
         private bool showDebugGizmos = true;
 
         [SerializeField]
-        [Tooltip("Couleur de la zone d'attaque")]
         private Color attackZoneColor = new Color(1f, 0f, 0f, 0.3f);
 
         private List<GameObject> detectedTargets;

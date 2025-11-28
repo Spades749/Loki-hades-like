@@ -7,33 +7,26 @@ namespace _Scripts.Combat
     {
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Active la visualisation des attaques")]
         private bool showAttackZones = true;
 
         [SerializeField]
-        [Tooltip("Duree d'affichage de la zone")]
         private float displayDuration = 0.3f;
 
         [SerializeField]
-        [Tooltip("Nombre de segments pour l'arc")]
         private int arcSegments = 30;
 
         [SerializeField]
-        [Tooltip("Largeur des lignes")]
         private float lineWidth = 0.05f;
 
         [Header("Colors")]
         [SerializeField]
-        [Tooltip("Couleur de l'attaque normale")]
         private Color normalAttackColor = new Color(1f, 0f, 0f, 0.8f);
 
         [SerializeField]
-        [Tooltip("Couleur de l'attaque speciale")]
         private Color specialAttackColor = new Color(0f, 0.5f, 1f, 0.8f);
 
         [Header("Material")]
         [SerializeField]
-        [Tooltip("Material pour les LineRenderers (utilise Sprites-Default si null)")]
         private Material lineMaterial;
 
         private GameObject visualContainer;

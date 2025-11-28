@@ -12,25 +12,20 @@ namespace _Scripts.Core.GameState
 
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("UI de victoire")]
         private GameObject victoryUI;
 
         [SerializeField]
-        [Tooltip("UI de defaite")]
         private GameObject defeatUI;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Delai avant retour au Hub")]
         private float returnToHubDelay = 3f;
 
         [SerializeField]
-        [Tooltip("Nom de la scene du Hub")]
         private SceneName hubScene = SceneName.Hub_Midgard_Skined;
 
         [Header("Gold Reward")]
         [SerializeField]
-        [Tooltip("Or gagne en cas de victoire")]
         private int victoryGoldReward = 50;
 
         private bool isGameOver = false;

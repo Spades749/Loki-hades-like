@@ -14,11 +14,9 @@ namespace _Scripts.Core.Bootstrap
     {
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Scene a charger apres l'initialisation")]
         private SceneName firstSceneToLoad = SceneName.MainMenu;
 
         [SerializeField]
-        [Tooltip("Active les logs de debug detailles")]
         private bool verboseLogging = true;
 
         private void Awake()

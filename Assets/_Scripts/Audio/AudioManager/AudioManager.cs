@@ -9,24 +9,19 @@ namespace _Scripts.Audio.AudioManager
 
         [Header("Audio Mixer")]
         [SerializeField]
-        [Tooltip("Audio Mixer principal")]
         private AudioMixer mainMixer;
 
         [Header("Mixer Groups")]
         [SerializeField]
-        [Tooltip("Groupe Master")]
         private string masterVolumeParameter = "MasterVolume";
 
         [SerializeField]
-        [Tooltip("Groupe Music")]
         private string musicVolumeParameter = "MusicVolume";
 
         [SerializeField]
-        [Tooltip("Groupe SFX")]
         private string sfxVolumeParameter = "SFXVolume";
 
         [SerializeField]
-        [Tooltip("Groupe Ambience")]
         private string ambienceVolumeParameter = "AmbienceVolume";
 
         [Header("Default Volumes")]
@@ -96,8 +91,6 @@ namespace _Scripts.Audio.AudioManager
             PlayerPrefs.Save();
         }
 
-        #region Volume Controls
-        
         public void SetMasterVolume(float volume)
         {
             float dbValue = VolumeToDecibels(volume);
@@ -146,10 +139,6 @@ namespace _Scripts.Audio.AudioManager
             return PlayerPrefs.GetFloat(AMBIENCE_VOLUME_KEY, defaultAmbienceVolume);
         }
 
-        #endregion
-
-        #region Utility Methods
-
         private float VolumeToDecibels(float volume)
         {
             volume = Mathf.Clamp(volume, 0.0001f, 1f);
@@ -176,8 +165,6 @@ namespace _Scripts.Audio.AudioManager
 
             Debug.Log("Volumes reinitialises aux valeurs par defaut");
         }
-
-        #endregion
 
         private void OnApplicationQuit()
         {

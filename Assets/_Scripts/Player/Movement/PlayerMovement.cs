@@ -10,7 +10,7 @@ namespace _Scripts.Player.Movement
         [Header("Animation")]
         [SerializeField]
         [Tooltip("Reference a l'Animator du joueur")]
-        public Animator playerAnimator; 
+        private Animator playerAnimator; 
         
         [Header("References")]
         [SerializeField]

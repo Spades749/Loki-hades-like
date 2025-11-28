@@ -9,11 +9,11 @@ namespace _Scripts.Core.GameState
 
         [Header("Debug")]
         [SerializeField]
-        [Tooltip("Affiche l'etat actuel dans l'inspecteur")]
         private GameStateType currentStateType;
 
         private GameState currentState;
         private Dictionary<GameStateType, GameState> states;
+        private GameStateType previousState;
 
         public GameStateType CurrentStateType => currentStateType;
 
@@ -60,8 +60,6 @@ namespace _Scripts.Core.GameState
             
             currentState?.Enter();
         }
-        
-        private GameStateType previousState;
 
         public void PauseGame()
         {

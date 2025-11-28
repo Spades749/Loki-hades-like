@@ -34,7 +34,6 @@ namespace _Scripts.Core.GameState
             Debug.Log("Entree dans le Hub (Midgard)");
             Time.timeScale = 1f;
             
-            // Ne sauvegarde que si une partie est active
             if (SaveManager.Instance != null && SaveManager.Instance.HasActiveSave)
             {
                 SaveManager.Instance.SaveGame();

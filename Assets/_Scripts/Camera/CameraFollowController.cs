@@ -7,29 +7,23 @@ namespace _Scripts.Camera
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Transform du joueur a suivre")]
         private Transform playerTarget;
 
         [SerializeField]
-        [Tooltip("Camera Cinemachine (optionnel, pour debug)")]
         private UnityEngine.Camera cinemachineCamera;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("ScriptableObject des settings de camera")]
         private CameraSettings cameraSettings;
 
         [Header("Offset Settings")]
         [SerializeField]
-        [Tooltip("Distance maximale de l'offset depuis le joueur")]
         private float maxOffsetDistance = 3f;
 
         [SerializeField]
-        [Tooltip("Vitesse de lissage de l'offset")]
         private float offsetSmoothSpeed = 5f;
 
         [SerializeField]
-        [Tooltip("Influence du curseur sur l'offset (0 = aucune, 1 = totale)")]
         [Range(0f, 1f)]
         private float cursorInfluence = 0.5f;
 

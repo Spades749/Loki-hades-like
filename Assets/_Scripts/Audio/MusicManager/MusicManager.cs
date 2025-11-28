@@ -9,12 +9,10 @@ namespace _Scripts.Audio.MusicManager
 
         [Header("Audio Source")]
         [SerializeField]
-        [Tooltip("AudioSource pour la musique")]
         private AudioSource musicSource;
 
         [Header("Fade Settings")]
         [SerializeField]
-        [Tooltip("Duree du fade in/out (secondes)")]
         private float fadeDuration = 1f;
 
         private Coroutine fadeCoroutine;
@@ -138,8 +136,6 @@ namespace _Scripts.Audio.MusicManager
             }
         }
 
-        #region Fade Coroutines
-        
         private IEnumerator FadeInCoroutine(AudioClip clip, bool loop, float duration)
         {
             musicSource.clip = clip;
@@ -198,8 +194,6 @@ namespace _Scripts.Audio.MusicManager
             Debug.Log($"Crossfade complete vers: {newClip.name}");
         }
 
-        #endregion
-        
         private void StopCurrentFade()
         {
             if (fadeCoroutine != null)

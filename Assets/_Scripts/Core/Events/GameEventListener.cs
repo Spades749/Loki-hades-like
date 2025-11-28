@@ -7,12 +7,10 @@ namespace _Scripts.Core.Events
     {
         [Header("Event Configuration")]
         [SerializeField]
-        [Tooltip("L'evenement a ecouter")]
         private GameEvent gameEvent;
 
         [Header("Response")]
         [SerializeField]
-        [Tooltip("Reponse a executer quand l'evenement est declenche")]
         private UnityEvent response;
 
         private void OnEnable()

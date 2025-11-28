@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace _Scripts.Audio.SFXManager
@@ -9,11 +10,9 @@ namespace _Scripts.Audio.SFXManager
 
         [Header("Pool Settings")]
         [SerializeField]
-        [Tooltip("Nombre initial d'AudioSources dans le pool")]
         private int initialPoolSize = 10;
 
         [SerializeField]
-        [Tooltip("Prefab d'AudioSource (optionnel)")]
         private GameObject audioSourcePrefab;
 
         private Queue<AudioSource> audioSourcePool;
@@ -120,7 +119,7 @@ namespace _Scripts.Audio.SFXManager
             source.clip = clip;
             source.volume = volume;
             source.pitch = pitch;
-            source.spatialBlend = 1f; // Son 3D
+            source.spatialBlend = 1f;
             source.Play();
             
             StartCoroutine(ReturnAfterDelay(source, clip.length / pitch));
@@ -138,7 +137,7 @@ namespace _Scripts.Audio.SFXManager
             source.clip = clip;
             source.volume = volume;
             source.pitch = pitch;
-            source.spatialBlend = 0f; // Son 2D
+            source.spatialBlend = 0f;
             source.Play();
             
             StartCoroutine(ReturnAfterDelay(source, clip.length / pitch));
@@ -156,14 +155,13 @@ namespace _Scripts.Audio.SFXManager
             PlaySound(randomClip, position, volume, pitch);
         }
         
-        public void PlaySoundWithRandomPitch(AudioClip clip, Vector3 position, float volume = 1f, 
-                                             float minPitch = 0.9f, float maxPitch = 1.1f)
+        public void PlaySoundWithRandomPitch(AudioClip clip, Vector3 position, float volume = 1f, float minPitch = 0.9f, float maxPitch = 1.1f)
         {
             float randomPitch = Random.Range(minPitch, maxPitch);
             PlaySound(clip, position, volume, randomPitch);
         }
         
-        private System.Collections.IEnumerator ReturnAfterDelay(AudioSource source, float delay)
+        private IEnumerator ReturnAfterDelay(AudioSource source, float delay)
         {
             yield return new WaitForSeconds(delay);
             ReturnAudioSource(source);

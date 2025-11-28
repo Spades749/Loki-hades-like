@@ -19,67 +19,53 @@ namespace _Scripts.Combat
     {
         [Header("Basic Info")]
         [SerializeField]
-        [Tooltip("Nom de l'attaque")]
         private string attackName = "New Attack";
 
         [SerializeField]
-        [Tooltip("Type d'attaque (physique ou magique)")]
         private AttackType type = AttackType.Physical;
 
         [Header("Damage")]
         [SerializeField]
-        [Tooltip("Multiplicateur de degats (base = stat d'attaque)")]
         private float damageMultiplier = 1f;
 
         [Header("Cooldown")]
         [SerializeField]
-        [Tooltip("Temps de recharge entre deux attaques")]
         private float cooldown = 1f;
 
         [Header("Attack Shape")]
         [SerializeField]
-        [Tooltip("Forme de la zone d'attaque")]
         private AttackShape shape = AttackShape.Cone;
 
         [Header("Range - Cone")]
         [SerializeField]
-        [Tooltip("Portee de l'attaque (pour cone)")]
         private float range = 3f;
 
         [SerializeField]
-        [Tooltip("Angle du cone d'attaque (pour cone)")]
         private float attackAngle = 90f;
 
         [Header("Range - Rectangle")]
         [SerializeField]
-        [Tooltip("Longueur du rectangle (pour rayon)")]
         private float rectangleLength = 8f;
 
         [SerializeField]
-        [Tooltip("Largeur du rectangle (pour rayon)")]
         private float rectangleWidth = 2f;
 
         [Header("Animation")]
         [SerializeField]
-        [Tooltip("Nom du trigger d'animation")]
         private string animationTrigger = "Attack";
 
         [SerializeField]
-        [Tooltip("Duree de l'animation")]
         private float animationDuration = 0.3f;
 
         [Header("Visual Effects")]
         [SerializeField]
-        [Tooltip("Prefab de VFX a instancier")]
         private GameObject vfxPrefab;
 
         [SerializeField]
-        [Tooltip("Offset du VFX par rapport a l'attaquant")]
         private Vector3 vfxOffset = Vector3.zero;
 
         [Header("Audio")]
         [SerializeField]
-        [Tooltip("Son de l'attaque")]
         private AudioClip attackSound;
         
         public string AttackName => attackName;

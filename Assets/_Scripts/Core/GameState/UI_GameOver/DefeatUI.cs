@@ -7,11 +7,9 @@ namespace _Scripts.Core.GameState.UI_GameOver
     {
         [Header("UI Elements")]
         [SerializeField]
-        [Tooltip("Texte de defaite")]
         private TextMeshProUGUI defeatText;
 
         [SerializeField]
-        [Tooltip("Texte d'information")]
         private TextMeshProUGUI infoText;
         
         public void ShowDefeat()
@@ -23,7 +21,7 @@ namespace _Scripts.Core.GameState.UI_GameOver
 
             if (infoText != null)
             {
-                infoText.text = "Vous avez ete vaincu...\nRetour au Hub...";
+                infoText.text = "Vous avez ete vaincu...\n Retour au Hub...";
             }
 
             gameObject.SetActive(true);
