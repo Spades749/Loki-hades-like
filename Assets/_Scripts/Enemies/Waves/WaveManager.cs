@@ -2,6 +2,7 @@
 using UnityEngine;
 using Loki.Enemies.Spawning;
 using Loki.Core.Events;
+using TMPro;
 
 namespace Loki.Enemies.Waves
 {
@@ -32,6 +33,12 @@ namespace Loki.Enemies.Waves
         [Tooltip("Declenche quand toutes les vagues sont terminees")]
         private GameEvent onAllWavesCompleted;
 
+        
+        [Header("Events")]
+        [SerializeField]
+        [Tooltip("Declenche quand une vague commence")]
+        private TextMeshProUGUI waveIndicatorText;
+        
         private int currentWaveNumber = 0;
         private bool isWaveActive = false;
         private bool allWavesCompleted = false;
@@ -132,6 +139,8 @@ namespace Loki.Enemies.Waves
         private void Update()
         {
             if (!isWaveActive) return;
+            
+            waveIndicatorText.text = $"{currentWaveNumber}/{waveConfig.MaxWaves}";
             
             if (!enemySpawner.HasActiveEnemies())
             {
