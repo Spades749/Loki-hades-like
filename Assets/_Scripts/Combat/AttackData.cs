@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Combat.Attacks
+namespace _Scripts.Combat
 {
     public enum AttackType
     {

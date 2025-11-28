@@ -1,10 +1,11 @@
-﻿using Loki.Player.Stats;
+﻿using _Scripts.Player.Interaction;
+using _Scripts.Player.Stats;
+using _Scripts.UI.ShopUI;
 using UnityEngine;
-using Loki.UI.Shop;
 
-namespace Loki.Hub.Interactables
+namespace _Scripts.Hub.NPCs.Merchant
 {
-    public class MerchantNPC : MonoBehaviour, Interactions.IInteractable
+    public class MerchantNPC : MonoBehaviour, IInteractable
     {
         [Header("UI Reference")]
         [SerializeField]

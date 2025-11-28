@@ -1,9 +1,9 @@
-﻿using UnityEngine;
+﻿using _Scripts.Core.GameState;
+using _Scripts.Core.SceneManagement;
+using UnityEngine;
 using UnityEngine.UI;
-using Loki.Core.GameState;
-using Loki.Core.SceneManagement;
 
-namespace Loki.UI.Menus
+namespace _Scripts.UI.Menus
 {
     /// <summary>
     /// Menu de pause du jeu.

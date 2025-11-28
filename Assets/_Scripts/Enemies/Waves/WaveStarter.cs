@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
-using Loki.Enemies.Waves;
 
-namespace Loki.Combat
+namespace _Scripts.Enemies.Waves
 {
     public class WaveStarter : MonoBehaviour
     {

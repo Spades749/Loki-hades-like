@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections;
+using _Scripts.Core.Events;
+using _Scripts.Core.GameState;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Loki.Core.Events;
-using Loki.Core.GameState;
 
-namespace Loki.Core.SceneManagement
+namespace _Scripts.Core.SceneManagement
 {
     public class SceneLoader : MonoBehaviour
     {

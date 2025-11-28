@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Camera
+namespace _Scripts.Camera
 {
     [CreateAssetMenu(fileName = "CameraSettings", menuName = "Loki/Camera/Camera Settings")]
     public class CameraSettings : ScriptableObject

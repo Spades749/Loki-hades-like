@@ -1,11 +1,10 @@
+using _Scripts.Core.SceneManagement;
+using _Scripts.SaveSystem.SaveData;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Loki.SaveSystem.SaveManager;
-using Loki.SaveSystem.SaveData;
-using Loki.Core.SceneManagement;
 
-namespace Loki.UI.SaveSystem
+namespace _Scripts.SaveSystem.SaveSlots
 {
     public class SaveSlotMenuUI : MonoBehaviour
     {
@@ -76,7 +75,7 @@ namespace Loki.UI.SaveSystem
         
         public void RefreshSlots()
         {
-            if (SaveManager.Instance == null)
+            if (SaveManager.SaveManager.Instance == null)
             {
                 Debug.LogError("SaveManager non initialise");
                 return;
@@ -84,7 +83,7 @@ namespace Loki.UI.SaveSystem
 
             ClearSlots();
 
-            SaveSlotInfo[] allSlots = SaveManager.Instance.GetAllSlots();
+            SaveSlotInfo[] allSlots = SaveManager.SaveManager.Instance.GetAllSlots();
 
             for (int i = 0; i < allSlots.Length; i++)
             {
@@ -126,13 +125,13 @@ namespace Loki.UI.SaveSystem
 
         private void OnSlotSelected(int slotIndex)
         {
-            if (SaveManager.Instance == null)
+            if (SaveManager.SaveManager.Instance == null)
             {
                 Debug.LogError("SaveManager non initialise");
                 return;
             }
 
-            bool hasExistingSave = SaveManager.Instance.HasSaveInSlot(slotIndex);
+            bool hasExistingSave = SaveManager.SaveManager.Instance.HasSaveInSlot(slotIndex);
 
             if (hasExistingSave)
             {
@@ -148,7 +147,7 @@ namespace Loki.UI.SaveSystem
         {
             Debug.Log($"Chargement de la sauvegarde du slot {slotIndex}");
 
-            if (SaveManager.Instance.LoadGame(slotIndex))
+            if (SaveManager.SaveManager.Instance.LoadGame(slotIndex))
             {
                 LoadGameScene();
             }
@@ -162,7 +161,7 @@ namespace Loki.UI.SaveSystem
         {
             Debug.Log($"Creation d'une nouvelle partie dans le slot {slotIndex}");
 
-            SaveManager.Instance.NewGame(slotIndex);
+            SaveManager.SaveManager.Instance.NewGame(slotIndex);
             LoadGameScene();
         }
 
@@ -195,9 +194,9 @@ namespace Loki.UI.SaveSystem
 
         private void ConfirmDelete()
         {
-            if (slotToDelete >= 0 && SaveManager.Instance != null)
+            if (slotToDelete >= 0 && SaveManager.SaveManager.Instance != null)
             {
-                SaveManager.Instance.DeleteSave(slotToDelete);
+                SaveManager.SaveManager.Instance.DeleteSave(slotToDelete);
                 Debug.Log($"Sauvegarde du slot {slotToDelete} supprimee");
 
                 slotToDelete = -1;

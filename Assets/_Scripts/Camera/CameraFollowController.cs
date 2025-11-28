@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using Loki.Player.Controllers;
+﻿using _Scripts.Player.Controllers;
+using UnityEngine;
 
-namespace Loki.Camera
+namespace _Scripts.Camera
 {
     public class CameraFollowController : MonoBehaviour
     {

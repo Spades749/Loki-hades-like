@@ -1,11 +1,11 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+﻿using _Scripts.Player.Stats;
+using _Scripts.Progression.Currency;
+using _Scripts.Progression.Upgrades;
 using TMPro;
-using Loki.Progression.Upgrades;
-using Loki.Progression.Currency;
-using Loki.Player.Stats;
+using UnityEngine;
+using UnityEngine.UI;
 
-namespace Loki.UI.Shop
+namespace _Scripts.UI.ShopUI
 {
     public class MerchantUI : MonoBehaviour
     {

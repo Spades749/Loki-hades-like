@@ -1,8 +1,8 @@
-﻿using UnityEngine;
-using Loki.Player.Controllers;
-using Loki.Audio.SFX;
+﻿using _Scripts.Audio.SFXManager;
+using _Scripts.Player.Controllers;
+using UnityEngine;
 
-namespace Loki.Player.Movement
+namespace _Scripts.Player.Movement
 {
     [RequireComponent(typeof(PlayerMovement))]
     [RequireComponent(typeof(PlayerInputHandler))]

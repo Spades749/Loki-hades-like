@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 
-namespace Loki.Core.Events
+namespace _Scripts.Core.Events
 {
     public class GameEventListener : MonoBehaviour, IGameEventListener
     {

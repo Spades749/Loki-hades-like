@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace Loki.Combat.Visual
+namespace _Scripts.Combat
 {
     public class AttackVisualizer : MonoBehaviour
     {

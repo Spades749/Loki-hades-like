@@ -1,11 +1,14 @@
-﻿using UnityEngine;
+﻿using _Scripts.Audio.AudioManager;
+using _Scripts.Audio.MusicManager;
+using _Scripts.Audio.SFXManager;
+using _Scripts.Core.GameState;
+using _Scripts.Core.SceneManagement;
+using _Scripts.Player.Stats;
+using _Scripts.Progression.Upgrades;
+using UnityEngine;
 using UnityEngine.SceneManagement;
-using Loki.Core.GameState;
-using Loki.Core.SceneManagement;
-using Loki.Player.Stats;
-using Loki.Progression.Upgrades;
 
-namespace Loki.Core.Bootstrap
+namespace _Scripts.Core.Bootstrap
 {
     public class GameBootstrap : MonoBehaviour
     {
@@ -74,15 +77,15 @@ namespace Loki.Core.Bootstrap
         private void InitializeAudioManager()
         {
             GameObject audioManagerObj = new GameObject("AudioManager");
-            audioManagerObj.AddComponent<Audio.Manager.AudioManager>();
+            audioManagerObj.AddComponent<AudioManager>();
             DontDestroyOnLoad(audioManagerObj);
 
             GameObject musicManagerObj = new GameObject("MusicManager");
-            musicManagerObj.AddComponent<Audio.Music.MusicManager>();
+            musicManagerObj.AddComponent<MusicManager>();
             DontDestroyOnLoad(musicManagerObj);
 
             GameObject sfxManagerObj = new GameObject("SFXManager");
-            sfxManagerObj.AddComponent<Audio.SFX.SFXManager>();
+            sfxManagerObj.AddComponent<SFXManager>();
             DontDestroyOnLoad(sfxManagerObj);
 
             Log("Systeme audio initialise");

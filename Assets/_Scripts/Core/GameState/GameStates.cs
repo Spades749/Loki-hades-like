@@ -1,8 +1,8 @@
-﻿using Loki.Enemies.Waves;
-using Loki.SaveSystem.SaveManager;
+﻿using _Scripts.Enemies.Waves;
+using _Scripts.SaveSystem.SaveManager;
 using UnityEngine;
 
-namespace Loki.Core.GameState
+namespace _Scripts.Core.GameState
 {
     public class BootstrapState : GameState
     {

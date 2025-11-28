@@ -1,15 +1,12 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Loki.Audio.SFX;
+using _Scripts.Audio.SFXManager;
+using _Scripts.Combat;
+using _Scripts.Player.Controllers;
+using _Scripts.Player.Stats;
 using UnityEngine;
-using Loki.Player.Controllers;
-using Loki.Player.Stats;
-using Loki.Combat.Attacks;
-using Loki.Combat.Hitbox;
-using Loki.Combat.Visual;
-using static Loki.Combat.Attacks.AttackData;
 
-namespace Loki.Player.Combat
+namespace _Scripts.Player.Combat
 {
     [RequireComponent(typeof(PlayerInputHandler))]
     [RequireComponent(typeof(AttackDetector))]

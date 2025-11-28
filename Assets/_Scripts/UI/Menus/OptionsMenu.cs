@@ -1,10 +1,9 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+﻿using _Scripts.Audio.AudioManager;
 using TMPro;
-using Loki.Audio.Manager;
-using Loki.UI.MainMenu;
+using UnityEngine;
+using UnityEngine.UI;
 
-namespace Loki.UI.Menus
+namespace _Scripts.UI.Menus
 {
     public class OptionsMenu : MonoBehaviour
     {

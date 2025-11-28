@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using TMPro;
+﻿using TMPro;
+using UnityEngine;
 
-namespace Loki.Core.GameManagement
+namespace _Scripts.Core.GameState.UI_GameOver
 {
     public class VictoryUI : MonoBehaviour
     {

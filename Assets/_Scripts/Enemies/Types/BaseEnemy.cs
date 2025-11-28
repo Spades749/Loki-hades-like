@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+﻿using _Scripts.Player.Combat;
+using _Scripts.Player.Stats;
+using _Scripts.Progression.Currency;
+using UnityEngine;
 using UnityEngine.AI;
-using Loki.Player.Combat;
-using Loki.Player.Stats;
 
-namespace Loki.Enemies.Types
+namespace _Scripts.Enemies.Types
 {
     [RequireComponent(typeof(NavMeshAgent))]
     public abstract class BaseEnemy : MonoBehaviour, IDamageable
@@ -171,7 +172,7 @@ namespace Loki.Enemies.Types
                 Quaternion.identity
             );
 
-            var goldPickup = goldDrop.GetComponent<Loki.Progression.Currency.GoldPickup>();
+            var goldPickup = goldDrop.GetComponent<GoldPickup>();
             if (goldPickup != null)
             {
                 goldPickup.SetGoldAmount(enemyData.GoldDropAmount);

@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
+using _Scripts.Core.Events;
+using _Scripts.Player.Stats;
+using _Scripts.Progression.Currency;
 using UnityEngine;
-using Loki.Player.Stats;
-using Loki.Progression.Currency;
-using Loki.Core.Events;
 
-namespace Loki.Progression.Upgrades
+namespace _Scripts.Progression.Upgrades
 {
     public class UpgradeManager : MonoBehaviour
     {

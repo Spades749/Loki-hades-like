@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-using Loki.Player.Stats;
-using Loki.Progression.Currency;
-using Loki.Progression.NightCycle;
+﻿using _Scripts.Player.Stats;
+using _Scripts.Progression.Currency;
+using _Scripts.Progression.NightCycle;
+using UnityEngine;
 
-namespace Loki.UI.HUD
+namespace _Scripts.UI.HUD
 {
     public class HUDManager : MonoBehaviour
     {

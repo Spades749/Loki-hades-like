@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Loki.Combat.Hitbox
+namespace _Scripts.Combat
 {
     public class AttackDetector : MonoBehaviour
     {

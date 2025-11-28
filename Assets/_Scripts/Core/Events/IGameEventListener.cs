@@ -1,4 +1,4 @@
-﻿namespace Loki.Core.Events
+﻿namespace _Scripts.Core.Events
 {
     public interface IGameEventListener
     {

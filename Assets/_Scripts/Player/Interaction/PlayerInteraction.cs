@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using Loki.Player.Controllers;
+﻿using _Scripts.Player.Controllers;
+using UnityEngine;
 
-namespace Loki.Interactions
+namespace _Scripts.Player.Interaction
 {
     public class PlayerInteraction : MonoBehaviour
     {

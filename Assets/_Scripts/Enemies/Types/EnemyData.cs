@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Enemies.Types
+namespace _Scripts.Enemies.Types
 {
     /// <summary>
     /// ScriptableObject contenant toutes les donnees de configuration d'un type d'ennemi.

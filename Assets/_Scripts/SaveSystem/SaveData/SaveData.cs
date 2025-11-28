@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using _Scripts.Player.Stats;
 using UnityEngine;
-using Loki.Player.Stats;
 
-namespace Loki.SaveSystem.SaveData
+namespace _Scripts.SaveSystem.SaveData
 {
     [System.Serializable]
     public class SaveData
@@ -107,8 +106,8 @@ namespace Loki.SaveSystem.SaveData
             int totalUpgrades = GetTotalUpgradesPurchased();
             
             return $"Nuit {currentNight} - {timeFormatted}\n" +
-                   $"Or: {gold} | Ameliorations: {totalUpgrades}\n" +
-                   $"Derniere sauvegarde: {saveDate:dd/MM/yyyy HH:mm}";
+                   $"Or : {gold} | Ameliorations : {totalUpgrades}\n" +
+                   $"Derniere sauvegarde : {saveDate:dd/MM/yyyy HH:mm}";
         }
         
         public string ToJson()

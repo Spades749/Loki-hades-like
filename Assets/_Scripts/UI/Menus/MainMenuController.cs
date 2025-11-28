@@ -1,9 +1,9 @@
-﻿using UnityEngine;
+﻿using _Scripts.Core.GameState;
+using _Scripts.Core.SceneManagement;
+using UnityEngine;
 using UnityEngine.UI;
-using Loki.Core.SceneManagement;
-using Loki.Core.GameState;
 
-namespace Loki.UI.MainMenu
+namespace _Scripts.UI.Menus
 {
     public class MainMenuController : MonoBehaviour
     {

@@ -1,8 +1,8 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
-using Loki.Player.Stats;
+﻿using System.Collections.Generic;
+using _Scripts.Player.Stats;
+using UnityEngine;
 
-namespace Loki.Progression.Upgrades
+namespace _Scripts.Progression.Upgrades
 {
     [CreateAssetMenu(fileName = "UpgradeDataCollection", menuName = "Loki/Progression/Upgrade Data Collection")]
     public class UpgradeDataCollection : ScriptableObject

@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
-using Loki.Enemies.Spawning;
-using Loki.Core.Events;
+using _Scripts.Core.Events;
+using _Scripts.Core.GameState;
+using _Scripts.Enemies.Spawning;
 using TMPro;
+using UnityEngine;
 
-namespace Loki.Enemies.Waves
+namespace _Scripts.Enemies.Waves
 {
     public class WaveManager : MonoBehaviour
     {
@@ -176,9 +177,9 @@ namespace Loki.Enemies.Waves
 
             onAllWavesCompleted?.Raise();
             
-            if (Loki.Core.GameManagement.GameOverManager.Instance != null)
+            if (GameOverManager.Instance != null)
             {
-                Loki.Core.GameManagement.GameOverManager.Instance.TriggerVictory();
+                GameOverManager.Instance.TriggerVictory();
             }
             else
             {

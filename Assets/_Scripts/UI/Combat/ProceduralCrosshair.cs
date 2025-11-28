@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+﻿using _Scripts.Player.Controllers;
+using UnityEngine;
 using UnityEngine.InputSystem;
-using Loki.Player.Controllers;
+using UnityEngine.UI;
 
-namespace Loki.UI.Combat
+namespace _Scripts.UI.Combat
 {
     public class ProceduralCrosshair : MonoBehaviour
     {

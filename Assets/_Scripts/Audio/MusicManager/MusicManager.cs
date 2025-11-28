@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-namespace Loki.Audio.Music
+namespace _Scripts.Audio.MusicManager
 {
     public class MusicManager : MonoBehaviour
     {

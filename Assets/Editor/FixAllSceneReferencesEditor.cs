@@ -1,7 +1,9 @@
+using _Scripts.Core.GameState;
+using _Scripts.Core.SceneManagement;
+using _Scripts.Hub.CombatPortal;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using Loki.Core.SceneManagement;
 
 /// <summary>
 /// Script Editor pour corriger toutes les references SceneName dans le projet
@@ -35,7 +37,7 @@ public class FixAllSceneReferencesEditor : EditorWindow
     {
         int fixedCount = 0;
 
-        Object[] portals = FindObjectsOfType(typeof(Loki.Hub.Interactables.CombatPortal));
+        Object[] portals = FindObjectsOfType(typeof(CombatPortal));
 
         foreach (Object obj in portals)
         {
@@ -64,7 +66,7 @@ public class FixAllSceneReferencesEditor : EditorWindow
     {
         int fixedCount = 0;
 
-        Object[] managers = FindObjectsOfType(typeof(Loki.Core.GameManagement.GameOverManager));
+        Object[] managers = FindObjectsOfType(typeof(GameOverManager));
 
         foreach (Object obj in managers)
         {
@@ -95,7 +97,7 @@ public class FixAllSceneReferencesEditor : EditorWindow
         Debug.Log("=== DEBUG SCENE REFERENCES ===");
 
         // Debug CombatPortals
-        Object[] portals = FindObjectsOfType(typeof(Loki.Hub.Interactables.CombatPortal));
+        Object[] portals = FindObjectsOfType(typeof(CombatPortal));
         Debug.Log("CombatPortals trouves: " + portals.Length);
         foreach (Object obj in portals)
         {
@@ -109,7 +111,7 @@ public class FixAllSceneReferencesEditor : EditorWindow
         }
 
         // Debug GameOverManagers
-        Object[] managers = FindObjectsOfType(typeof(Loki.Core.GameManagement.GameOverManager));
+        Object[] managers = FindObjectsOfType(typeof(GameOverManager));
         Debug.Log("GameOverManagers trouves: " + managers.Length);
         foreach (Object obj in managers)
         {

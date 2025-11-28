@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Loki.Player.Stats
+namespace _Scripts.Player.Stats
 {
     [CreateAssetMenu(fileName = "PlayerStats", menuName = "Loki/Stats/Player Stats")]
     public class PlayerStatsData : ScriptableObject

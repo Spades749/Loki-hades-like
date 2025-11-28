@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-using Loki.Player.Stats;
-using Loki.Core.Events;
-using Loki.Progression.Upgrades;
+﻿using _Scripts.Core.Events;
+using _Scripts.Player.Stats;
+using _Scripts.Progression.Upgrades;
+using UnityEngine;
 
-namespace Loki.SaveSystem.SaveManager
+namespace _Scripts.SaveSystem.SaveManager
 {
     public class SaveManager : MonoBehaviour
     {
@@ -70,7 +70,7 @@ namespace Loki.SaveSystem.SaveManager
                 SaveGame();
             }
         }
-        
+
         public bool LoadGame(int slotIndex)
         {
             if (!IsValidSlotIndex(slotIndex))

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Utilities.Extensions
+namespace _Scripts.Utilities.Extensions
 {
     public static class TransformExtensions
     {

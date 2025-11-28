@@ -1,4 +1,4 @@
-﻿namespace Loki.Core.SceneManagement
+﻿namespace _Scripts.Core.SceneManagement
 {
     public enum SceneName
     {

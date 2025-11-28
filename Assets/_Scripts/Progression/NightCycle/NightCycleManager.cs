@@ -1,8 +1,8 @@
 ﻿using System;
+using _Scripts.Core.Events;
 using UnityEngine;
-using Loki.Core.Events;
 
-namespace Loki.Progression.NightCycle
+namespace _Scripts.Progression.NightCycle
 {
     public class NightCycleManager : MonoBehaviour
     {

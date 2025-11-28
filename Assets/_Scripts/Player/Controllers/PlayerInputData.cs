@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Player.Controllers
+namespace _Scripts.Player.Controllers
 {
     public struct PlayerInputData
     {

@@ -1,4 +1,4 @@
-﻿namespace Loki.Interactions
+﻿namespace _Scripts.Player.Interaction
 {
     public interface IInteractable
     {

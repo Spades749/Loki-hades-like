@@ -1,9 +1,10 @@
 ﻿using System.Collections;
+using _Scripts.Core.GameState.UI_GameOver;
+using _Scripts.Core.SceneManagement;
+using _Scripts.Progression.Currency;
 using UnityEngine;
-using Loki.Core.SceneManagement;
-using Loki.Progression.Currency;
 
-namespace Loki.Core.GameManagement
+namespace _Scripts.Core.GameState
 {
     public class GameOverManager : MonoBehaviour
     {
@@ -150,7 +151,7 @@ namespace Loki.Core.GameManagement
                     SceneLoader.Instance.ForceResetLoadingState();
                 }
                 
-                SceneLoader.Instance.LoadScene(hubScene, Loki.Core.GameState.GameStateType.Hub);
+                SceneLoader.Instance.LoadScene(hubScene, GameStateType.Hub);
             }
             else
             {

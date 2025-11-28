@@ -1,14 +1,16 @@
-﻿using UnityEngine;
-using Loki.Core.SceneManagement;
-using Loki.Core.GameState;
+﻿using _Scripts.Audio.SFXManager;
+using _Scripts.Core.GameState;
+using _Scripts.Core.SceneManagement;
+using _Scripts.Player.Interaction;
+using UnityEngine;
 
-namespace Loki.Hub.Interactables
+namespace _Scripts.Hub.CombatPortal
 {
     /// <summary>
     /// Portail vers l'arene de combat dans le Hub.
     /// Charge la scene de combat quand le joueur interagit.
     /// </summary>
-    public class CombatPortal : MonoBehaviour, Interactions.IInteractable
+    public class CombatPortal : MonoBehaviour, IInteractable
     {
         [Header("Visual")]
         [SerializeField]
@@ -89,9 +91,9 @@ namespace Loki.Hub.Interactables
         /// </summary>
         private void PlayPortalSound()
         {
-            if (portalSound != null && Audio.SFX.SFXManager.Instance != null)
+            if (portalSound != null && SFXManager.Instance != null)
             {
-                Audio.SFX.SFXManager.Instance.PlaySound2D(portalSound);
+                SFXManager.Instance.PlaySound2D(portalSound);
             }
         }
 

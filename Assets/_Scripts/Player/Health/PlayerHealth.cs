@@ -1,8 +1,9 @@
-﻿using UnityEngine;
-using Loki.Player.Stats;
-using Loki.Core.Events;
+﻿using _Scripts.Core.Events;
+using _Scripts.Core.GameState;
+using _Scripts.Player.Stats;
+using UnityEngine;
 
-namespace Loki.Player.Health
+namespace _Scripts.Player.Health
 {
     public class PlayerHealth : MonoBehaviour
     {
@@ -121,9 +122,9 @@ namespace Loki.Player.Health
             
             onPlayerDeath?.Raise();
             
-            if (Loki.Core.GameManagement.GameOverManager.Instance != null)
+            if (GameOverManager.Instance != null)
             {
-                Loki.Core.GameManagement.GameOverManager.Instance.TriggerDefeat();
+                GameOverManager.Instance.TriggerDefeat();
             }
             else
             {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Core.Events
+namespace _Scripts.Core.Events
 {
     [CreateAssetMenu(fileName = "NewIntEvent", menuName = "Loki/Events/Int Event")]
     public class IntGameEvent : GameEvent<int> { }

@@ -1,8 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Audio;
-using System.Collections.Generic;
 
-namespace Loki.Audio.Manager
+namespace _Scripts.Audio.AudioManager
 {
     public class AudioManager : MonoBehaviour
     {

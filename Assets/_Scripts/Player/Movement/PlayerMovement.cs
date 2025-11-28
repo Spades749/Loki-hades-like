@@ -1,14 +1,16 @@
-﻿using UnityEngine;
-using Loki.Player.Controllers;
+﻿using _Scripts.Player.Controllers;
+using UnityEngine;
 
-namespace Loki.Player.Movement
+namespace _Scripts.Player.Movement
 {
     [RequireComponent(typeof(CharacterController))]
     [RequireComponent(typeof(PlayerInputHandler))]
     public class PlayerMovement : MonoBehaviour
     {
+        [Header("Animation")]
+        [SerializeField]
+        [Tooltip("Reference a l'Animator du joueur")]
         public Animator playerAnimator; 
-        
         
         [Header("References")]
         [SerializeField]
@@ -45,6 +47,7 @@ namespace Loki.Player.Movement
         public bool IsMoving => velocity.magnitude > 0.1f;
         public Vector3 Velocity => velocity;
         public float MoveSpeed => moveSpeed;
+        
         private void Awake()
         {
             characterController = GetComponent<CharacterController>();
@@ -63,16 +66,24 @@ namespace Loki.Player.Movement
             {
                 Debug.LogError("PlayerInputHandler manquant sur le Player");
             }
+
+            if (playerAnimator == null)
+            {
+                playerAnimator = GetComponentInChildren<Animator>();
+                if (playerAnimator == null)
+                {
+                    Debug.LogWarning("Animator non trouve sur le Player ou ses enfants");
+                }
+            }
         }
 
         private void Update()
         {
-            
-            playerAnimator.SetFloat("speed", velocity.sqrMagnitude);
-            
             HandleMovement();
             HandleRotation();
             ApplyGravity();
+            
+            UpdateAnimator();
         }
         
         private void HandleMovement()
@@ -83,10 +94,12 @@ namespace Loki.Player.Movement
             
             Vector3 moveDirection = new Vector3(inputData.moveInput.x, 0f, inputData.moveInput.y);
             moveDirection.Normalize();
-
-            Vector3 horizontalVelocity = moveDirection * moveSpeed;
-            Vector3 finalMove = new Vector3(horizontalVelocity.x, velocity.y, horizontalVelocity.z);
             
+            Vector3 horizontalVelocity = moveDirection * moveSpeed;
+            velocity.x = horizontalVelocity.x;
+            velocity.z = horizontalVelocity.z;
+            
+            Vector3 finalMove = velocity;
             characterController.Move(finalMove * Time.deltaTime);
         }
         
@@ -117,6 +130,21 @@ namespace Loki.Player.Movement
             {
                 velocity.y += gravity * Time.deltaTime;
                 velocity.y = Mathf.Max(velocity.y, maxFallSpeed);
+            }
+        }
+        
+        private void UpdateAnimator()
+        {
+            if (playerAnimator == null) return;
+            
+            Vector3 horizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
+            float speed = horizontalVelocity.magnitude;
+            
+            playerAnimator.SetFloat("speed", speed);
+            
+            if (debugGroundCheck && speed > 0.1f)
+            {
+                Debug.Log($"[ANIM] Speed: {speed:F2}, Velocity: {velocity}");
             }
         }
         

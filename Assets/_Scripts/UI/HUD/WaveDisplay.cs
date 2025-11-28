@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using TMPro;
+﻿using TMPro;
+using UnityEngine;
 
-namespace Loki.UI.HUD
+namespace _Scripts.UI.HUD
 {
     public class WaveDisplay : MonoBehaviour
     {

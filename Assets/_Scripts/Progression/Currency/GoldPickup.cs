@@ -1,7 +1,7 @@
-﻿using Loki.Audio.SFX;
+﻿using _Scripts.Audio.SFXManager;
 using UnityEngine;
 
-namespace Loki.Progression.Currency
+namespace _Scripts.Progression.Currency
 {
     public class GoldPickup : MonoBehaviour
     {

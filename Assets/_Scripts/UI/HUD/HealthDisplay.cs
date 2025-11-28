@@ -1,8 +1,8 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
-namespace Loki.UI.HUD
+namespace _Scripts.UI.HUD
 {
     public class HealthDisplay : MonoBehaviour
     {

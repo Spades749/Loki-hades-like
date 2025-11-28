@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Loki.Core.Events
+namespace _Scripts.Core.Events
 {
     [CreateAssetMenu(fileName = "NewGameEvent", menuName = "Loki/Events/Game Event")]
     public class GameEvent : ScriptableObject

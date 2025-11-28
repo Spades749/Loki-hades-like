@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Combat.Spawning
+namespace _Scripts.Enemies.Spawning
 {
     public class SpawnPoint : MonoBehaviour
     {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Loki.Player.Stats
+namespace _Scripts.Player.Stats
 {
     public static class DamageCalculator
     {

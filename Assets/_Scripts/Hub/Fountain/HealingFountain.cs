@@ -1,9 +1,11 @@
-﻿using UnityEngine;
-using Loki.Player.Health;
+﻿using _Scripts.Audio.SFXManager;
+using _Scripts.Player.Health;
+using _Scripts.Player.Interaction;
+using UnityEngine;
 
-namespace Loki.Hub.Interactables
+namespace _Scripts.Hub.Fountain
 {
-    public class HealingFountain : MonoBehaviour, Interactions.IInteractable
+    public class HealingFountain : MonoBehaviour, IInteractable
     {
         [Header("Visual Feedback")]
         [SerializeField]
@@ -72,9 +74,9 @@ namespace Loki.Hub.Interactables
         
         private void PlayHealSound()
         {
-            if (healSound != null && Audio.SFX.SFXManager.Instance != null)
+            if (healSound != null && SFXManager.Instance != null)
             {
-                Audio.SFX.SFXManager.Instance.PlaySound2D(healSound);
+                SFXManager.Instance.PlaySound2D(healSound);
             }
         }
 

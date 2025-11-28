@@ -1,9 +1,9 @@
+using _Scripts.SaveSystem.SaveData;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using Loki.SaveSystem.SaveData;
 
-namespace Loki.UI.SaveSystem
+namespace _Scripts.SaveSystem.SaveSlots
 {
     public class SaveSlotUI : MonoBehaviour
     {
@@ -94,7 +94,7 @@ namespace Loki.UI.SaveSystem
 
                     slotInfoText.text = $"Nuit {slotInfo.currentNight}\n" +
                                        $"{timeFormatted}\n" +
-                                       $"Or: {slotInfo.gold} | Upgrades: {slotInfo.totalUpgrades}\n" +
+                                       $"Or : {slotInfo.gold} | Upgrades : {slotInfo.totalUpgrades}\n" +
                                        $"{slotInfo.lastSaveTime:dd/MM/yyyy HH:mm}";
                 }
                 else

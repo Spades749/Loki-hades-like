@@ -1,8 +1,8 @@
-﻿using UnityEngine;
-using Loki.Player.Stats;
-using Loki.Core.Events;
+﻿using _Scripts.Core.Events;
+using _Scripts.Player.Stats;
+using UnityEngine;
 
-namespace Loki.Progression.Currency
+namespace _Scripts.Progression.Currency
 {
     public class GoldManager : MonoBehaviour
     {

@@ -1,7 +1,6 @@
+using _Scripts.Hub.CombatPortal;
 using UnityEngine;
 using UnityEditor;
-using Loki.Hub.Interactables;
-using Loki.Core.SceneManagement;
 
 public class FixCombatPortalEditor : EditorWindow
 {

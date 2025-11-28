@@ -1,4 +1,4 @@
-﻿namespace Loki.Core.GameState
+﻿namespace _Scripts.Core.GameState
 {
     public abstract class GameState
     {

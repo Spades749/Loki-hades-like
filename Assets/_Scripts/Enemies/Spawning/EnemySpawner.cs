@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
+using _Scripts.Enemies.Types;
 using UnityEngine;
-using Loki.Enemies.Types;
 
-namespace Loki.Enemies.Spawning
+namespace _Scripts.Enemies.Spawning
 {
     public class EnemySpawner : MonoBehaviour
     {

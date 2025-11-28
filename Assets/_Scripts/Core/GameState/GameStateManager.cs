@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
-namespace Loki.Core.GameState
+namespace _Scripts.Core.GameState
 {
     public class GameStateManager : MonoBehaviour
     {

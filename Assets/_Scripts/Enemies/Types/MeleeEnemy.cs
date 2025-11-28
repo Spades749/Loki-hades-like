@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using Loki.Player.Health;
+﻿using _Scripts.Player.Health;
+using UnityEngine;
 
-namespace Loki.Enemies.Types
+namespace _Scripts.Enemies.Types
 {
     public class MeleeEnemy : BaseEnemy
     {

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Loki.Utilities.ObjectPooling
+namespace _Scripts.Utilities.ObjectPooling
 {
     public class ObjectPool<T> where T : Component
     {

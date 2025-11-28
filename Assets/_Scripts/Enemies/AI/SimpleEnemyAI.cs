@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
-using UnityEngine.AI;
 
-namespace Loki.Enemies.AI
+namespace _Scripts.Enemies.AI
 {
     public class SimpleEnemyAI : MonoBehaviour
     {

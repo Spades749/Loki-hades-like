@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Loki.Audio.SFX
+namespace _Scripts.Audio.SFXManager
 {
     public class SFXManager : MonoBehaviour
     {

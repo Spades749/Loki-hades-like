@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
-using Loki.Enemies.Spawning;
+using _Scripts.Enemies.Spawning;
+using _Scripts.Enemies.Types;
 using UnityEngine;
-using Loki.Enemies.Types;
 
-namespace Loki.Enemies.Waves
+namespace _Scripts.Enemies.Waves
 {
     [CreateAssetMenu(fileName = "WaveConfiguration", menuName = "Loki/Enemies/Wave Configuration")]
     public class WaveConfiguration : ScriptableObject

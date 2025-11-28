@@ -1,8 +1,8 @@
-﻿using UnityEngine;
+﻿using _Scripts.Player.Stats;
 using TMPro;
-using Loki.Player.Stats;
+using UnityEngine;
 
-namespace Loki.UI.HUD
+namespace _Scripts.UI.HUD
 {
     public class StatsDisplay : MonoBehaviour
     {

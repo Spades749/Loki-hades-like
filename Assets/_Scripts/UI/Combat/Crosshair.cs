@@ -1,9 +1,9 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
+﻿using _Scripts.Player.Controllers;
+using UnityEngine;
 using UnityEngine.InputSystem;
-using Loki.Player.Controllers;
+using UnityEngine.UI;
 
-namespace Loki.UI.Combat
+namespace _Scripts.UI.Combat
 {
     /// <summary>
     /// Viseur dynamique compatible New Input System qui suit la souris ou le stick droit.

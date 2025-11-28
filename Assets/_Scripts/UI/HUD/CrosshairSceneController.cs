@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Loki.UI.Crosshair
+namespace _Scripts.UI.HUD
 {
     public class CrosshairSceneController : MonoBehaviour
     {
