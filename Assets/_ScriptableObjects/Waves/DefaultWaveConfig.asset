@@ -21,3 +21,4 @@ MonoBehaviour:
   maxDifficultyMultiplier: 3
   enemyTypes:
   - {fileID: 11400000, guid: 1013afe18aabb1c41909660a21aaca30, type: 2}
+  - {fileID: 11400000, guid: 363a5612e54082a44bd21578109e2da3, type: 2}
