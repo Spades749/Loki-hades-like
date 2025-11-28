@@ -16712,7 +16712,6 @@ GameObject:
   - component: {fileID: 681026863}
   - component: {fileID: 681026865}
   - component: {fileID: 681026864}
-  - component: {fileID: 681026866}
   m_Layer: 9
   m_Name: crypt-large-door
   m_TagString: Untagged
@@ -16771,22 +16770,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   portalEffect: {fileID: 0}
   portalSound: {fileID: 0}
-  combatScene: 3
---- !u!114 &681026866
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 681026862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd7778764fb841b5b060c93c6136c79e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  portalEffect: {fileID: 0}
-  portalSound: {fileID: 0}
-  combatScene: 3
+  combatScene: 4
 --- !u!1 &681649754
 GameObject:
   m_ObjectHideFlags: 0

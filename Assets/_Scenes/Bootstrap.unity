@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 604cdff8ffde4a2e95910fb5eadd4fb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  firstSceneToLoad: 2
+  firstSceneToLoad: 1
   verboseLogging: 1
 --- !u!4 &32491422
 Transform:

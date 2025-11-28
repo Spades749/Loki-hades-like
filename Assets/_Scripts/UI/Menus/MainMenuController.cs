@@ -2,23 +2,18 @@
 using UnityEngine.UI;
 using Loki.Core.SceneManagement;
 using Loki.Core.GameState;
-using Loki.SaveSystem.SaveManager;
 
-namespace Loki.UI.Menus
+namespace Loki.UI.MainMenu
 {
-    /// <summary>
-    /// Controleur du menu principal.
-    /// Gere la selection de slot de sauvegarde et la navigation.
-    /// </summary>
     public class MainMenuController : MonoBehaviour
     {
         [Header("UI Panels")]
         [SerializeField]
-        [Tooltip("Panel principal avec les boutons")]
+        [Tooltip("Panel principal du menu")]
         private GameObject mainPanel;
 
         [SerializeField]
-        [Tooltip("Panel de selection de sauvegarde")]
+        [Tooltip("Panel de selection des slots de sauvegarde")]
         private GameObject saveSelectionPanel;
 
         [SerializeField]
@@ -27,191 +22,98 @@ namespace Loki.UI.Menus
 
         [Header("Main Buttons")]
         [SerializeField]
-        private Button newGameButton;
+        [Tooltip("Bouton Jouer")]
+        private Button playButton;
 
         [SerializeField]
-        private Button continueButton;
-
-        [SerializeField]
+        [Tooltip("Bouton Options")]
         private Button optionsButton;
 
         [SerializeField]
+        [Tooltip("Bouton Quitter")]
         private Button quitButton;
 
-        [Header("Save Slot Buttons")]
+        [Header("Settings")]
         [SerializeField]
-        [Tooltip("Boutons de slots de sauvegarde (5)")]
-        private Button[] saveSlotButtons = new Button[5];
+        [Tooltip("Activer les logs de debug")]
+        private bool verboseLogging = false;
 
         private void Awake()
         {
-            SetupButtons();
-        }
-
-        private void Start()
-        {
-            ShowMainPanel();
-            UpdateContinueButton();
-        }
-
-        /// <summary>
-        /// Configure les listeners des boutons
-        /// </summary>
-        private void SetupButtons()
-        {
-            if (newGameButton != null)
+            if (playButton != null)
             {
-                newGameButton.onClick.AddListener(OnNewGameClicked);
+                playButton.onClick.AddListener(OnPlayButtonClicked);
             }
-
-            if (continueButton != null)
+            else
             {
-                continueButton.onClick.AddListener(OnContinueClicked);
+                Debug.LogError("PlayButton non assigne dans MainMenuController");
             }
 
             if (optionsButton != null)
             {
-                optionsButton.onClick.AddListener(OnOptionsClicked);
+                optionsButton.onClick.AddListener(OnOptionsButtonClicked);
             }
 
             if (quitButton != null)
             {
-                quitButton.onClick.AddListener(OnQuitClicked);
+                quitButton.onClick.AddListener(OnQuitButtonClicked);
             }
-
-            // Setup des boutons de slots
-            for (int i = 0; i < saveSlotButtons.Length; i++)
+            else
             {
-                int slotIndex = i; // Capture pour la closure
-                if (saveSlotButtons[i] != null)
-                {
-                    saveSlotButtons[i].onClick.AddListener(() => OnSaveSlotClicked(slotIndex));
-                }
+                Debug.LogError("QuitButton non assigne dans MainMenuController");
             }
         }
 
-        /// <summary>
-        /// Affiche le panel principal
-        /// </summary>
+        private void Start()
+        {
+            if (GameStateManager.Instance != null)
+            {
+                GameStateManager.Instance.ChangeState(GameStateType.MainMenu);
+            }
+
+            ShowMainPanel();
+
+            Log("Menu principal initialise");
+        }
+        
         private void ShowMainPanel()
         {
             if (mainPanel != null) mainPanel.SetActive(true);
             if (saveSelectionPanel != null) saveSelectionPanel.SetActive(false);
             if (optionsPanel != null) optionsPanel.SetActive(false);
         }
-
-        /// <summary>
-        /// Affiche le panel de selection de sauvegarde
-        /// </summary>
-        private void ShowSaveSelectionPanel()
+        
+        public void OnPlayButtonClicked()
         {
-            if (mainPanel != null) mainPanel.SetActive(false);
-            if (saveSelectionPanel != null) saveSelectionPanel.SetActive(true);
+            Log("Bouton JOUER clique - Chargement SaveSlotMenu");
 
-            UpdateSaveSlots();
-        }
-
-        /// <summary>
-        /// Met a jour les boutons de slots avec les infos de sauvegarde
-        /// </summary>
-        private void UpdateSaveSlots()
-        {
-            if (SaveManager.Instance == null) return;
-
-            for (int i = 0; i < saveSlotButtons.Length; i++)
+            if (SceneLoader.Instance != null)
             {
-                if (saveSlotButtons[i] == null) continue;
-
-                var slotInfo = SaveManager.Instance.GetSlotInfo(i);
-                var buttonText = saveSlotButtons[i].GetComponentInChildren<TMPro.TextMeshProUGUI>();
-
-                if (buttonText != null)
-                {
-                    if (slotInfo.isUsed)
-                    {
-                        buttonText.text = $"Slot {i + 1}\nNuit {slotInfo.currentNight}\nOr: {slotInfo.gold}";
-                    }
-                    else
-                    {
-                        buttonText.text = $"Slot {i + 1}\nVide";
-                    }
-                }
+                SceneLoader.Instance.LoadScene(SceneName.SaveSlotMenu, GameStateType.MainMenu);
+            }
+            else
+            {
+                Debug.LogError("SceneLoader.Instance est null");
             }
         }
-
-        /// <summary>
-        /// Active/desactive le bouton Continuer
-        /// </summary>
-        private void UpdateContinueButton()
+        
+        public void OnOptionsButtonClicked()
         {
-            if (continueButton == null || SaveManager.Instance == null) return;
+            Log("Bouton OPTIONS clique");
 
-            // Verifie s'il y a au moins une sauvegarde
-            bool hasSave = false;
-            for (int i = 0; i < 5; i++)
-            {
-                if (SaveManager.Instance.HasSaveInSlot(i))
-                {
-                    hasSave = true;
-                    break;
-                }
-            }
-
-            continueButton.interactable = hasSave;
-        }
-
-        #region Button Callbacks
-
-        /// <summary>
-        /// Clic sur Nouvelle Partie
-        /// </summary>
-        private void OnNewGameClicked()
-        {
-            ShowSaveSelectionPanel();
-        }
-
-        /// <summary>
-        /// Clic sur Continuer
-        /// </summary>
-        private void OnContinueClicked()
-        {
-            if (SaveManager.Instance == null) return;
-
-            // Trouve le dernier slot utilise
-            int lastSlot = -1;
-            System.DateTime lastSaveTime = System.DateTime.MinValue;
-
-            for (int i = 0; i < 5; i++)
-            {
-                var slotInfo = SaveManager.Instance.GetSlotInfo(i);
-                if (slotInfo.isUsed && slotInfo.lastSaveTime > lastSaveTime)
-                {
-                    lastSlot = i;
-                    lastSaveTime = slotInfo.lastSaveTime;
-                }
-            }
-
-            if (lastSlot >= 0)
-            {
-                LoadGameFromSlot(lastSlot);
-            }
-        }
-
-        /// <summary>
-        /// Clic sur Options
-        /// </summary>
-        private void OnOptionsClicked()
-        {
             if (mainPanel != null) mainPanel.SetActive(false);
             if (optionsPanel != null) optionsPanel.SetActive(true);
         }
-
-        /// <summary>
-        /// Clic sur Quitter
-        /// </summary>
-        private void OnQuitClicked()
+        
+        public void BackFromOptions()
         {
-            Debug.Log("Fermeture du jeu");
+            Log("Retour depuis Options");
+            ShowMainPanel();
+        }
+        
+        public void OnQuitButtonClicked()
+        {
+            Log("Bouton QUITTER clique - Fermeture de l'application");
 
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
@@ -220,64 +122,30 @@ namespace Loki.UI.Menus
 #endif
         }
 
-        /// <summary>
-        /// Clic sur un slot de sauvegarde
-        /// </summary>
-        private void OnSaveSlotClicked(int slotIndex)
+        private void Log(string message)
         {
-            if (SaveManager.Instance == null) return;
-
-            // Si le slot est vide, creer nouvelle partie
-            if (!SaveManager.Instance.HasSaveInSlot(slotIndex))
+            if (verboseLogging)
             {
-                SaveManager.Instance.NewGame(slotIndex);
-            }
-
-            // Charger la partie
-            LoadGameFromSlot(slotIndex);
-        }
-
-        #endregion
-
-        /// <summary>
-        /// Charge une partie depuis un slot
-        /// </summary>
-        private void LoadGameFromSlot(int slotIndex)
-        {
-            if (SaveManager.Instance == null) return;
-
-            bool success = SaveManager.Instance.LoadGame(slotIndex);
-
-            if (success)
-            {
-                Debug.Log($"Partie chargee depuis le slot {slotIndex}");
-
-                // Charger le Hub
-                if (SceneLoader.Instance != null)
-                {
-                    SceneLoader.Instance.LoadScene(SceneName.Hub_Midgard_Skined, GameStateType.Hub);
-                }
-            }
-            else
-            {
-                Debug.LogError($"Echec du chargement du slot {slotIndex}");
+                Debug.Log($"[MainMenu] {message}");
             }
         }
 
-        /// <summary>
-        /// Retour depuis les options
-        /// </summary>
-        public void BackFromOptions()
+        private void OnDestroy()
         {
-            ShowMainPanel();
-        }
+            if (playButton != null)
+            {
+                playButton.onClick.RemoveListener(OnPlayButtonClicked);
+            }
 
-        /// <summary>
-        /// Retour depuis la selection de sauvegarde
-        /// </summary>
-        public void BackFromSaveSelection()
-        {
-            ShowMainPanel();
+            if (optionsButton != null)
+            {
+                optionsButton.onClick.RemoveListener(OnOptionsButtonClicked);
+            }
+
+            if (quitButton != null)
+            {
+                quitButton.onClick.RemoveListener(OnQuitButtonClicked);
+            }
         }
     }
 }

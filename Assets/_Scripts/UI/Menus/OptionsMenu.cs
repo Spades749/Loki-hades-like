@@ -2,6 +2,7 @@
 using UnityEngine.UI;
 using TMPro;
 using Loki.Audio.Manager;
+using Loki.UI.MainMenu;
 
 namespace Loki.UI.Menus
 {
@@ -180,9 +181,9 @@ namespace Loki.UI.Menus
 
         #endregion
 
-        #region Button Callbacks
+        #region Button Callbacks - PUBLIC pour Unity Events
         
-        private void OnBackClicked()
+        public void OnBackClicked()
         {
             gameObject.SetActive(false);
             
@@ -199,7 +200,7 @@ namespace Loki.UI.Menus
             }
         }
         
-        private void OnResetDefaultsClicked()
+        public void OnResetDefaultsClicked()
         {
             if (AudioManager.Instance != null)
             {

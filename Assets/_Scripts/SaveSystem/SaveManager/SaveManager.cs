@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using Loki.Player.Stats;
 using Loki.Core.Events;
+using Loki.Progression.Upgrades;
 
 namespace Loki.SaveSystem.SaveManager
 {
@@ -15,6 +16,10 @@ namespace Loki.SaveSystem.SaveManager
         [SerializeField]
         [Tooltip("ScriptableObject des stats du joueur")]
         private PlayerStatsData playerStats;
+
+        [SerializeField]
+        [Tooltip("ScriptableObjects des upgrades (pour recuperer les increaseAmount)")]
+        private UpgradeDataCollection upgradeDataCollection;
 
         [Header("Events")]
         [SerializeField]
@@ -43,6 +48,11 @@ namespace Loki.SaveSystem.SaveManager
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            if (upgradeDataCollection == null)
+            {
+                Debug.LogWarning("UpgradeDataCollection non assigne - les valeurs par defaut seront utilisees");
+            }
         }
 
         private void Update()
@@ -145,6 +155,11 @@ namespace Loki.SaveSystem.SaveManager
                 Progression.NightCycle.NightCycleManager.Instance.SetNight(1);
             }
 
+            if (Progression.Upgrades.UpgradeManager.Instance != null)
+            {
+                Progression.Upgrades.UpgradeManager.Instance.ResetAllUpgrades();
+            }
+
             SaveGame();
 
             Debug.Log($"Nouvelle partie creee dans le slot {slotIndex}");
@@ -227,10 +242,10 @@ namespace Loki.SaveSystem.SaveManager
             currentSaveData.UpdatePlayTime(playTimeThisSession);
             playTimeThisSession = 0f;
             currentSaveData.lastSaveTime = System.DateTime.Now.ToString("o");
-
+            
             if (playerStats != null)
             {
-                currentSaveData.playerStats = playerStats.GetSnapshot();
+                currentSaveData.playerBaseStats = playerStats.GetSnapshot();
             }
             
             if (Progression.Currency.GoldManager.Instance != null)
@@ -242,6 +257,12 @@ namespace Loki.SaveSystem.SaveManager
             {
                 currentSaveData.currentNight = Progression.NightCycle.NightCycleManager.Instance.CurrentNight;
             }
+            
+            if (Progression.Upgrades.UpgradeManager.Instance != null)
+            {
+                var upgradeLevels = Progression.Upgrades.UpgradeManager.Instance.UpgradeLevels;
+                currentSaveData.upgradeLevels.FromDictionary(upgradeLevels);
+            }
         }
         
         private void ApplySaveDataToGame()
@@ -250,7 +271,40 @@ namespace Loki.SaveSystem.SaveManager
             
             if (playerStats != null)
             {
-                playerStats.LoadSnapshot(currentSaveData.playerStats);
+                playerStats.ResetToBase();
+            }
+            
+            if (Progression.Upgrades.UpgradeManager.Instance != null && playerStats != null)
+            {
+                var savedUpgradeLevels = currentSaveData.upgradeLevels.ToDictionary();
+
+                foreach (var kvp in savedUpgradeLevels)
+                {
+                    StatType statType = kvp.Key;
+                    int level = kvp.Value;
+
+                    if (level <= 0) continue;
+                    
+                    Progression.Upgrades.UpgradeManager.Instance.SetUpgradeLevel(statType, level);
+                    
+                    float increasePerLevel = GetUpgradeIncreaseAmount(statType);
+                    float totalIncrease = increasePerLevel * level;
+
+                    playerStats.IncreaseStat(statType, totalIncrease);
+
+                    Debug.Log($"Upgrade restaure: {statType} niveau {level} (+{totalIncrease})");
+                }
+            }
+            
+            if (playerStats != null)
+            {
+                float savedCurrentHealth = currentSaveData.playerBaseStats.currentHealth;
+                float healthDelta = savedCurrentHealth - playerStats.CurrentHealth;
+                
+                if (!Mathf.Approximately(healthDelta, 0f))
+                {
+                    playerStats.ModifyHealth(healthDelta);
+                }
             }
             
             if (Progression.Currency.GoldManager.Instance != null)
@@ -262,6 +316,44 @@ namespace Loki.SaveSystem.SaveManager
             {
                 Progression.NightCycle.NightCycleManager.Instance.SetNight(currentSaveData.currentNight);
             }
+
+            Debug.Log($"Progression chargee: Nuit {currentSaveData.currentNight}, " +
+                      $"Or {currentSaveData.gold}, " +
+                      $"Upgrades {currentSaveData.GetTotalUpgradesPurchased()}");
+        }
+        
+        private float GetUpgradeIncreaseAmount(StatType statType)
+        {
+            if (upgradeDataCollection != null)
+            {
+                UpgradeData upgradeData = upgradeDataCollection.GetUpgradeData(statType);
+                if (upgradeData != null)
+                {
+                    return upgradeData.IncreaseAmount;
+                }
+            }
+            
+            Debug.LogWarning($"UpgradeData non trouve pour {statType}, utilisation de la valeur par defaut");
+            return GetDefaultIncreaseAmount(statType);
+        }
+        
+        private float GetDefaultIncreaseAmount(StatType statType)
+        {
+            return statType switch
+            {
+                StatType.PhysicalAttack => 1f,
+                StatType.MagicalAttack => 1f,
+                StatType.Defense => 1f,
+                StatType.Luck => 1f,
+                StatType.MaxHealth => 10f,
+                _ => 1f
+            };
+        }
+        
+        public void AssignReferences(PlayerStatsData stats, UpgradeDataCollection upgrades)
+        {
+            playerStats = stats;
+            upgradeDataCollection = upgrades;
         }
         
         private string GetSaveKey(int slotIndex)

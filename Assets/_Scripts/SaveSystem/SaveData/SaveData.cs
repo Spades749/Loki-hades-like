@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Loki.Player.Stats;
 
@@ -14,20 +15,21 @@ namespace Loki.SaveSystem.SaveData
         public int currentNight;
         public float totalPlayTime;
         
-        public PlayerStatsSnapshot playerStats;
+        public PlayerStatsSnapshot playerBaseStats;
         
         public int gold;
+        public UpgradeLevelsData upgradeLevels;
         
         public SaveData(int slot)
         {
             slotIndex = slot;
             isUsed = true;
-            lastSaveTime = System.DateTime.Now.ToString("o"); // Format ISO 8601
+            lastSaveTime = System.DateTime.Now.ToString("o");
             currentNight = 1;
             totalPlayTime = 0f;
             gold = 0;
             
-            playerStats = new PlayerStatsSnapshot
+            playerBaseStats = new PlayerStatsSnapshot
             {
                 physicalAttack = 10f,
                 magicalAttack = 10f,
@@ -36,12 +38,15 @@ namespace Loki.SaveSystem.SaveData
                 maxHealth = 100f,
                 currentHealth = 100f
             };
+            
+            upgradeLevels = new UpgradeLevelsData();
         }
         
         public SaveData()
         {
             isUsed = false;
             lastSaveTime = System.DateTime.Now.ToString("o");
+            upgradeLevels = new UpgradeLevelsData();
         }
         
         public System.DateTime GetLastSaveDateTime()
@@ -82,6 +87,11 @@ namespace Loki.SaveSystem.SaveData
             }
             return false;
         }
+
+        public int GetTotalUpgradesPurchased()
+        {
+            return upgradeLevels.GetTotalLevels();
+        }
         
         public string GetSaveDescription()
         {
@@ -94,9 +104,10 @@ namespace Loki.SaveSystem.SaveData
             string timeFormatted = $"{playTime.Hours:D2}:{playTime.Minutes:D2}:{playTime.Seconds:D2}";
 
             System.DateTime saveDate = GetLastSaveDateTime();
+            int totalUpgrades = GetTotalUpgradesPurchased();
             
             return $"Nuit {currentNight} - {timeFormatted}\n" +
-                   $"Or: {gold}\n" +
+                   $"Or: {gold} | Ameliorations: {totalUpgrades}\n" +
                    $"Derniere sauvegarde: {saveDate:dd/MM/yyyy HH:mm}";
         }
         
@@ -126,6 +137,87 @@ namespace Loki.SaveSystem.SaveData
     }
     
     [System.Serializable]
+    public class UpgradeLevelsData
+    {
+        public int physicalAttackLevel;
+        public int magicalAttackLevel;
+        public int defenseLevel;
+        public int luckLevel;
+        public int maxHealthLevel;
+
+        public UpgradeLevelsData()
+        {
+            physicalAttackLevel = 0;
+            magicalAttackLevel = 0;
+            defenseLevel = 0;
+            luckLevel = 0;
+            maxHealthLevel = 0;
+        }
+
+        public int GetLevel(StatType statType)
+        {
+            return statType switch
+            {
+                StatType.PhysicalAttack => physicalAttackLevel,
+                StatType.MagicalAttack => magicalAttackLevel,
+                StatType.Defense => defenseLevel,
+                StatType.Luck => luckLevel,
+                StatType.MaxHealth => maxHealthLevel,
+                _ => 0
+            };
+        }
+
+        public void SetLevel(StatType statType, int level)
+        {
+            switch (statType)
+            {
+                case StatType.PhysicalAttack:
+                    physicalAttackLevel = level;
+                    break;
+                case StatType.MagicalAttack:
+                    magicalAttackLevel = level;
+                    break;
+                case StatType.Defense:
+                    defenseLevel = level;
+                    break;
+                case StatType.Luck:
+                    luckLevel = level;
+                    break;
+                case StatType.MaxHealth:
+                    maxHealthLevel = level;
+                    break;
+            }
+        }
+
+        public int GetTotalLevels()
+        {
+            return physicalAttackLevel + magicalAttackLevel + defenseLevel + luckLevel + maxHealthLevel;
+        }
+
+        public Dictionary<StatType, int> ToDictionary()
+        {
+            return new Dictionary<StatType, int>
+            {
+                { StatType.PhysicalAttack, physicalAttackLevel },
+                { StatType.MagicalAttack, magicalAttackLevel },
+                { StatType.Defense, defenseLevel },
+                { StatType.Luck, luckLevel },
+                { StatType.MaxHealth, maxHealthLevel }
+            };
+        }
+
+        public void FromDictionary(Dictionary<StatType, int> dict)
+        {
+            if (dict == null) return;
+
+            foreach (var kvp in dict)
+            {
+                SetLevel(kvp.Key, kvp.Value);
+            }
+        }
+    }
+    
+    [System.Serializable]
     public class SaveSlotInfo
     {
         public int slotIndex;
@@ -133,6 +225,7 @@ namespace Loki.SaveSystem.SaveData
         public int currentNight;
         public float totalPlayTime;
         public int gold;
+        public int totalUpgrades;
         public System.DateTime lastSaveTime;
 
         public SaveSlotInfo(SaveData saveData)
@@ -142,6 +235,7 @@ namespace Loki.SaveSystem.SaveData
             currentNight = saveData.currentNight;
             totalPlayTime = saveData.totalPlayTime;
             gold = saveData.gold;
+            totalUpgrades = saveData.GetTotalUpgradesPurchased();
             lastSaveTime = saveData.GetLastSaveDateTime();
         }
     }

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2edb67b84ae94fe2ae655013acd55f1c, type: 3}
+  m_Name: AllUpgrades
+  m_EditorClassIdentifier: 
+  physicalAttackUpgrade: {fileID: 11400000, guid: e3fb190dbca90124e9c38d2bb7a84dad, type: 2}
+  magicalAttackUpgrade: {fileID: 11400000, guid: 501e8eae6836a91458cd2137670a15a6, type: 2}
+  defenseUpgrade: {fileID: 11400000, guid: 14c5dad761add81418281bc8180ff9ab, type: 2}
+  luckUpgrade: {fileID: 11400000, guid: 9f9f1b6206ec40b46bdb875ca1e0a7df, type: 2}
+  maxHealthUpgrade: {fileID: 11400000, guid: 603aeb64d994567409f0e0493679c9aa, type: 2}

@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_Scenes/MainMenu.unity
     guid: 8078b4e7b9de1694785dda7bed3415ed
   - enabled: 1
+    path: Assets/_Scenes/SaveSlotMenu.unity
+    guid: 44884cda1ca9c4e439f2fac45d6b79de
+  - enabled: 1
     path: Assets/_Scenes/Hub_Midgard_skined.unity
     guid: 34dd852e6ce919547843a1ae0d14cf79
   - enabled: 1

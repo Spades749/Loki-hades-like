@@ -66,6 +66,13 @@ namespace Loki.Core.GameManagement
                 Debug.Log($"Or gagne: {victoryGoldReward}. Total: {GoldManager.Instance.CurrentGold}");
             }
             
+            if (SaveSystem.SaveManager.SaveManager.Instance != null && 
+                SaveSystem.SaveManager.SaveManager.Instance.HasActiveSave)
+            {
+                SaveSystem.SaveManager.SaveManager.Instance.SaveGame();
+                Debug.Log("Progression sauvegardee apres victoire");
+            }
+            
             if (victoryUI != null)
             {
                 victoryUI.SetActive(true);
@@ -76,8 +83,8 @@ namespace Loki.Core.GameManagement
                     victoryScript.ShowVictory(victoryGoldReward);
                 }
             }
+            
             Time.timeScale = 0f;
-
             StartCoroutine(ReturnToHubAfterDelay());
         }
 
@@ -88,7 +95,14 @@ namespace Loki.Core.GameManagement
             isGameOver = true;
 
             Debug.Log("DEFAITE ! Retour au Hub dans " + returnToHubDelay + "s");
-
+            
+            if (SaveSystem.SaveManager.SaveManager.Instance != null && 
+                SaveSystem.SaveManager.SaveManager.Instance.HasActiveSave)
+            {
+                SaveSystem.SaveManager.SaveManager.Instance.SaveGame();
+                Debug.Log("Progression sauvegardee apres defaite");
+            }
+            
             if (defeatUI != null)
             {
                 defeatUI.SetActive(true);
@@ -99,8 +113,8 @@ namespace Loki.Core.GameManagement
                     defeatScript.ShowDefeat();
                 }
             }
-            Time.timeScale = 0f;
             
+            Time.timeScale = 0f;
             StartCoroutine(ReturnToHubAfterDelay());
         }
 

@@ -4,7 +4,9 @@
     {
         Bootstrap,
         MainMenu,
+        SaveSlotMenu,
         Hub_Midgard_Skined,
         CombatArena_Skined
+        
     }
 }
