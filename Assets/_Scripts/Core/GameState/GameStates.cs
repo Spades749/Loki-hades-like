@@ -40,7 +40,7 @@ namespace _Scripts.Core.GameState
             }
             else
             {
-                Debug.Log("Pas de sauvegarde active - saut de la sauvegarde automatique");
+                Debug.Log("Pas de sauvegarde active, saut de la sauvegarde automatique");
             }
         }
 

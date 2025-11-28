@@ -79,15 +79,16 @@ namespace _Scripts.Enemies.Waves
             float difficultyMultiplier = CalculateDifficultyMultiplier(waveNumber);
 
             if (enemyTypes.Count == 0) return spawns;
-            
+    
             int enemiesPerType = Mathf.CeilToInt(totalEnemies / (float)enemyTypes.Count);
 
             foreach (EnemyData enemyType in enemyTypes)
             {
                 spawns.Add(new EnemySpawnInfo
                 {
-                    enemyData = enemyType.CreateScaledVersion(difficultyMultiplier),
-                    count = enemiesPerType
+                    enemyData = enemyType,
+                    count = enemiesPerType,
+                    difficultyMultiplier = difficultyMultiplier
                 });
             }
 
@@ -96,11 +97,11 @@ namespace _Scripts.Enemies.Waves
         
         public string GetConfigurationSummary()
         {
-            return $"Vagues: {(maxWaves > 0 ? maxWaves.ToString() : "Infinies")}\n" +
-                   $"Ennemis vague 1: {baseEnemyCount}\n" +
-                   $"Augmentation: +{enemyIncreasePerWave} par vague\n" +
-                   $"Difficulte: x{baseDifficultyMultiplier} -> x{maxDifficultyMultiplier}\n" +
-                   $"Types d'ennemis: {enemyTypes.Count}";
+            return $"Vagues : {(maxWaves > 0 ? maxWaves.ToString() : "Infinies")}\n" +
+                   $"Ennemis vague 1 : {baseEnemyCount}\n" +
+                   $"Augmentation : +{enemyIncreasePerWave} par vague\n" +
+                   $"Difficulte : x{baseDifficultyMultiplier} -> x{maxDifficultyMultiplier}\n" +
+                   $"Types d'ennemis : {enemyTypes.Count}";
         }
 
         private void OnValidate()

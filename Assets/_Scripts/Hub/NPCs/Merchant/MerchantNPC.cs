@@ -9,12 +9,10 @@ namespace _Scripts.Hub.NPCs.Merchant
     {
         [Header("UI Reference")]
         [SerializeField]
-        [Tooltip("UI du marchand")]
         private MerchantUI merchantUI;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Nom du marchand")]
         private string merchantName = "Brok le Forgeron";
         
         [Header("Player Stats Reference")]
@@ -48,7 +46,6 @@ namespace _Scripts.Hub.NPCs.Merchant
             if (merchantUI != null)
             {
                 merchantUI.OpenMerchant();
-                Debug.Log($"Interface du marchand ouverte");
             }
             else
             {

@@ -59,7 +59,7 @@ namespace _Scripts.Core.GameState
             if (GoldManager.Instance != null)
             {
                 GoldManager.Instance.AddGold(victoryGoldReward);
-                Debug.Log($"Or gagne: {victoryGoldReward}. Total: {GoldManager.Instance.CurrentGold}");
+                Debug.Log($"Or gagne : {victoryGoldReward}. Total : {GoldManager.Instance.CurrentGold}");
             }
             
             if (SaveSystem.SaveManager.SaveManager.Instance != null && 
@@ -127,8 +127,6 @@ namespace _Scripts.Core.GameState
             yield return new WaitForSecondsRealtime(returnToHubDelay);
             ResumeGame();
             
-            Debug.Log("Chargement du Hub...");
-            
             if (SceneLoader.Instance != null)
             {
                 float timeout = 5f;
@@ -142,7 +140,6 @@ namespace _Scripts.Core.GameState
                 
                 if (SceneLoader.Instance.IsLoading)
                 {
-                    Debug.LogWarning("Timeout: Force reset de SceneLoader");
                     SceneLoader.Instance.ForceResetLoadingState();
                 }
                 

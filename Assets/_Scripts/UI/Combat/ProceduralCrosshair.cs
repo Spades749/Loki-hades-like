@@ -9,33 +9,26 @@ namespace _Scripts.UI.Combat
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("PlayerInputHandler pour recuperer les inputs")]
         private PlayerInputHandler inputHandler;
 
         [Header("Crosshair Settings")]
         [SerializeField]
-        [Tooltip("Taille du crosshair")]
         private float crosshairSize = 20f;
 
         [SerializeField]
-        [Tooltip("Epaisseur des lignes")]
         private float lineThickness = 2f;
 
         [SerializeField]
-        [Tooltip("Espace au centre")]
         private float centerGap = 5f;
 
         [SerializeField]
-        [Tooltip("Couleur du crosshair")]
         private Color crosshairColor = Color.green;
 
         [Header("Gamepad Settings")]
         [SerializeField]
-        [Tooltip("Distance du viseur par rapport au centre (pour manette)")]
         private float gamepadCrosshairDistance = 150f;
 
         [SerializeField]
-        [Tooltip("Vitesse de deplacement du viseur (pour manette)")]
         private float smoothSpeed = 15f;
 
         private RectTransform rectTransform;

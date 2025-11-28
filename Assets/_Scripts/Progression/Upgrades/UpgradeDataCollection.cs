@@ -64,12 +64,12 @@ namespace _Scripts.Progression.Upgrades
 
         public string GetSummary()
         {
-            string summary = "Upgrade Data Collection:\n";
-            summary += $"PhysicalAttack: {(physicalAttackUpgrade != null ? physicalAttackUpgrade.UpgradeName : "Non assigne")}\n";
-            summary += $"MagicalAttack: {(magicalAttackUpgrade != null ? magicalAttackUpgrade.UpgradeName : "Non assigne")}\n";
-            summary += $"Defense: {(defenseUpgrade != null ? defenseUpgrade.UpgradeName : "Non assigne")}\n";
-            summary += $"Luck: {(luckUpgrade != null ? luckUpgrade.UpgradeName : "Non assigne")}\n";
-            summary += $"MaxHealth: {(maxHealthUpgrade != null ? maxHealthUpgrade.UpgradeName : "Non assigne")}\n";
+            string summary = "Upgrade Data Collection :\n";
+            summary += $"PhysicalAttack : {(physicalAttackUpgrade != null ? physicalAttackUpgrade.UpgradeName : "Non assigne")}\n";
+            summary += $"MagicalAttack : {(magicalAttackUpgrade != null ? magicalAttackUpgrade.UpgradeName : "Non assigne")}\n";
+            summary += $"Defense : {(defenseUpgrade != null ? defenseUpgrade.UpgradeName : "Non assigne")}\n";
+            summary += $"Luck : {(luckUpgrade != null ? luckUpgrade.UpgradeName : "Non assigne")}\n";
+            summary += $"MaxHealth : {(maxHealthUpgrade != null ? maxHealthUpgrade.UpgradeName : "Non assigne")}\n";
             return summary;
         }
 
@@ -86,8 +86,8 @@ namespace _Scripts.Progression.Upgrades
         {
             if (upgradeData != null && upgradeData.StatType != expectedType)
             {
-                Debug.LogWarning($"UpgradeDataCollection: {fieldName} a un mauvais StatType " +
-                                 $"(attendu: {expectedType}, trouve: {upgradeData.StatType})");
+                Debug.LogWarning($"UpgradeDataCollection : {fieldName} a un mauvais StatType " +
+                                 $"(attendu : {expectedType}, trouve : {upgradeData.StatType})");
             }
         }
     }

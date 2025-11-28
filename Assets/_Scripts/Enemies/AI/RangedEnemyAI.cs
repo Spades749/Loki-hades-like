@@ -6,21 +6,25 @@ namespace _Scripts.Enemies.AI
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Composant RangedEnemy")]
         private Types.RangedEnemy enemy;
 
         [Header("States")]
         [SerializeField]
-        [Tooltip("Etat actuel de l'IA (pour debug)")]
         private AIState currentState = AIState.Idle;
 
         [Header("Animation")]
         [SerializeField]
         private Animator enemyAnimator;
 
+        [Header("Combat Distances")]
+        [SerializeField]
+        private float optimalRange = 8f;
+
+        [SerializeField]
+        private float minRange = 4f;
+
         [Header("Debug")]
         [SerializeField]
-        [Tooltip("Active les logs de debug")]
         private bool debugMode = true;
 
         private Transform playerTransform;
@@ -54,14 +58,19 @@ namespace _Scripts.Enemies.AI
 
             if (playerTransform == null)
             {
-                Debug.LogError($"{gameObject.name}: Joueur non trouve, AI desactivee");
+                Debug.LogError($"{gameObject.name} : Joueur non trouve, AI desactivee");
                 enabled = false;
                 return;
+            }
+            
+            if (enemy.NavAgent != null)
+            {
+                enemy.NavAgent.stoppingDistance = (minRange + optimalRange) / 2f;
             }
 
             if (debugMode)
             {
-                Debug.Log($"{gameObject.name}: RangedAI initialisee, cible = {playerTransform.name}");
+                Debug.Log($"{gameObject.name} : RangedAI initialisee, cible = {playerTransform.name}");
             }
         }
 
@@ -104,7 +113,6 @@ namespace _Scripts.Enemies.AI
                 if (player != null)
                 {
                     playerTransform = player.transform;
-                    Debug.Log($"{gameObject.name}: Joueur trouve via tag");
                 }
             }
         }
@@ -118,9 +126,8 @@ namespace _Scripts.Enemies.AI
                 ChangeState(AIState.Approaching);
             }
 
-            if (debugMode && stateTimer > 1f)
+            if (debugMode && stateTimer > 2f)
             {
-                Debug.Log($"{gameObject.name}: Idle - Distance: {distanceToPlayer:F1}");
                 stateTimer = 0f;
             }
         }
@@ -128,21 +135,21 @@ namespace _Scripts.Enemies.AI
         private void UpdateApproachingState()
         {
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
-
-            if (distanceToPlayer <= 4f)
+            
+            if (distanceToPlayer < minRange)
             {
                 ChangeState(AIState.Retreating);
                 return;
             }
-
-            if (distanceToPlayer <= 8f && distanceToPlayer > 4f)
+            
+            if (distanceToPlayer >= minRange && distanceToPlayer <= optimalRange * 1.2f)
             {
                 ChangeState(AIState.Attacking);
                 return;
             }
-
+            
             enemy.MoveToPlayer();
-
+            
             if (distanceToPlayer > 20f)
             {
                 ChangeState(AIState.Idle);
@@ -150,7 +157,6 @@ namespace _Scripts.Enemies.AI
 
             if (debugMode && stateTimer > 1f)
             {
-                Debug.Log($"{gameObject.name}: Approaching - Distance: {distanceToPlayer:F1}");
                 stateTimer = 0f;
             }
         }
@@ -158,23 +164,23 @@ namespace _Scripts.Enemies.AI
         private void UpdateAttackingState()
         {
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
-
-            enemy.MaintainOptimalDistance();
-
-            enemy.AttackPlayer();
-
-            if (distanceToPlayer < 4f)
+            
+            if (distanceToPlayer < minRange)
             {
                 ChangeState(AIState.Retreating);
+                return;
             }
-            else if (distanceToPlayer > 12f)
+            else if (distanceToPlayer > optimalRange * 1.5f)
             {
                 ChangeState(AIState.Approaching);
+                return;
             }
+            
+            enemy.StopMovement();
+            enemy.AttackPlayer();
 
             if (debugMode && stateTimer > 1f)
             {
-                Debug.Log($"{gameObject.name}: Attacking - Distance: {distanceToPlayer:F1}");
                 stateTimer = 0f;
             }
         }
@@ -182,17 +188,16 @@ namespace _Scripts.Enemies.AI
         private void UpdateRetreatingState()
         {
             float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
-
+            
             enemy.MaintainOptimalDistance();
-
-            if (distanceToPlayer >= 6f)
+            
+            if (distanceToPlayer >= minRange * 1.2f && distanceToPlayer <= optimalRange)
             {
                 ChangeState(AIState.Attacking);
             }
 
             if (debugMode && stateTimer > 1f)
             {
-                Debug.Log($"{gameObject.name}: Retreating - Distance: {distanceToPlayer:F1}");
                 stateTimer = 0f;
             }
         }
@@ -225,7 +230,7 @@ namespace _Scripts.Enemies.AI
 
             if (debugMode)
             {
-                Debug.Log($"{enemy.name} change d'etat: {oldState} -> {newState}");
+                Debug.Log($"{enemy.name} change d'etat : {oldState} -> {newState}");
             }
 
             EnterState(newState);
@@ -247,6 +252,7 @@ namespace _Scripts.Enemies.AI
                     break;
 
                 case AIState.Attacking:
+                    enemy.StopMovement();
                     break;
 
                 case AIState.Retreating:
@@ -285,10 +291,10 @@ namespace _Scripts.Enemies.AI
             Gizmos.DrawWireSphere(transform.position, 15f);
 
             Gizmos.color = Color.cyan;
-            Gizmos.DrawWireSphere(transform.position, 8f);
+            Gizmos.DrawWireSphere(transform.position, optimalRange);
 
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, 4f);
+            Gizmos.DrawWireSphere(transform.position, minRange);
         }
     }
 }

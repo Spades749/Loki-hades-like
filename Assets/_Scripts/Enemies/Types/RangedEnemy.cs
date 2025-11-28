@@ -7,62 +7,59 @@ namespace _Scripts.Enemies.Types
     {
         [Header("Ranged Settings")]
         [SerializeField]
-        [Tooltip("Prefab du projectile")]
         private GameObject projectilePrefab;
 
         [SerializeField]
-        [Tooltip("Point de spawn du projectile (ex: main, arc)")]
         private Transform projectileSpawnPoint;
 
         [SerializeField]
-        [Tooltip("Vitesse du projectile")]
         private float projectileSpeed = 15f;
 
         [SerializeField]
-        [Tooltip("Duree de vie du projectile (secondes)")]
         private float projectileLifetime = 5f;
 
         [Header("Ranged Behavior")]
         [SerializeField]
-        [Tooltip("Distance ideale de combat")]
         private float optimalRange = 8f;
 
         [SerializeField]
-        [Tooltip("Distance minimale avant de reculer")]
         private float minRange = 4f;
 
+        [Header("Line of Sight - OPTIONNEL")]
         [SerializeField]
-        [Tooltip("Layer du joueur pour detection de ligne de vue")]
-        private LayerMask targetLayer;
+        private bool enableLineOfSightCheck = false;
 
         [SerializeField]
-        [Tooltip("Layer des obstacles pour ligne de vue")]
-        private LayerMask obstacleLayer;
+        private float maxLOSCheckDistance = 20f;
 
         protected override void PerformAttack()
         {
             if (playerTarget == null)
             {
-                Debug.LogWarning($"{gameObject.name}: playerTarget est null");
+                Debug.LogWarning($"{gameObject.name} : playerTarget est null");
+                return;
+            }
+
+            if (enemyData == null)
+            {
+                Debug.LogError($"{gameObject.name} : enemyData est null dans PerformAttack!");
                 return;
             }
 
             if (projectilePrefab == null)
             {
-                Debug.LogError($"{gameObject.name}: projectilePrefab non assigne");
+                Debug.LogError($"{gameObject.name} : projectilePrefab non assigne");
                 return;
             }
-
-            if (!HasLineOfSight())
+            
+            if (enableLineOfSightCheck && !HasLineOfSight())
             {
-                Debug.Log($"{gameObject.name}: Pas de ligne de vue vers le joueur");
+                Debug.Log($"{gameObject.name} : Pas de ligne de vue vers le joueur");
                 return;
             }
 
             RotateTowardsPlayer();
-            
             PlayAttackAnimation();
-            
             SpawnProjectile();
         }
 
@@ -71,9 +68,13 @@ namespace _Scripts.Enemies.Types
             Transform spawnPoint = projectileSpawnPoint != null ? projectileSpawnPoint : transform;
             
             Vector3 spawnPosition = spawnPoint.position;
-            Vector3 direction = GetDirectionToPlayer();
+            
+            Vector3 targetPosition = playerTarget.position + Vector3.up * 1f;
+            Vector3 direction = (targetPosition - spawnPosition).normalized;
 
             GameObject projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.LookRotation(direction));
+            
+            Debug.DrawRay(spawnPosition, direction * 20f, Color.red, 2f);
             
             EnemyProjectile projectileScript = projectile.GetComponent<EnemyProjectile>();
             if (projectileScript != null)
@@ -87,28 +88,36 @@ namespace _Scripts.Enemies.Types
                 {
                     rb.linearVelocity = direction * projectileSpeed;
                 }
+                else
+                {
+                    Debug.LogWarning($"{gameObject.name} : Projectile n'a ni EnemyProjectile ni Rigidbody !");
+                }
 
                 Destroy(projectile, projectileLifetime);
             }
-
-            Debug.Log($"{enemyData.EnemyName} tire un projectile vers le joueur");
         }
-
+        
         private bool HasLineOfSight()
         {
             if (playerTarget == null) return false;
 
-            Vector3 directionToPlayer = playerTarget.position - transform.position;
-            float distanceToPlayer = directionToPlayer.magnitude;
-
-            int combinedLayerMask = targetLayer | obstacleLayer;
-
-            if (Physics.Raycast(transform.position + Vector3.up * 1f, directionToPlayer, out RaycastHit hit, distanceToPlayer, combinedLayerMask))
+            Vector3 startPosition = transform.position + Vector3.up * 1.5f;
+            Vector3 directionToPlayer = (playerTarget.position - startPosition).normalized;
+            float distanceToPlayer = Vector3.Distance(startPosition, playerTarget.position);
+            
+            if (Physics.SphereCast(startPosition, 0.3f, directionToPlayer, out RaycastHit hit, 
+                Mathf.Min(distanceToPlayer, maxLOSCheckDistance)))
             {
-                return hit.transform == playerTarget;
+                bool isPlayer = hit.transform == playerTarget || hit.transform.CompareTag("Player");
+                
+                Color debugColor = isPlayer ? Color.green : Color.red;
+                Debug.DrawRay(startPosition, directionToPlayer * hit.distance, debugColor, 0.2f);
+                
+                return isPlayer;
             }
-
-            return false;
+            
+            Debug.DrawRay(startPosition, directionToPlayer * distanceToPlayer, Color.green, 0.2f);
+            return true;
         }
 
         private void RotateTowardsPlayer()
@@ -170,18 +179,17 @@ namespace _Scripts.Enemies.Types
         private void OnDrawGizmosSelected()
         {
             base.OnDrawGizmosSelected();
-
+            
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(transform.position, optimalRange);
-
+            
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireSphere(transform.position, minRange);
-
+            
             if (playerTarget != null && Application.isPlaying)
             {
-                bool hasLOS = HasLineOfSight();
-                Gizmos.color = hasLOS ? Color.green : Color.red;
-                Gizmos.DrawLine(transform.position + Vector3.up * 1f, playerTarget.position);
+                Gizmos.color = enableLineOfSightCheck && HasLineOfSight() ? Color.green : Color.yellow;
+                Gizmos.DrawLine(transform.position + Vector3.up * 1.5f, playerTarget.position);
             }
         }
     }

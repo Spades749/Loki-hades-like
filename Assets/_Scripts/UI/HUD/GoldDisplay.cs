@@ -7,28 +7,22 @@ namespace _Scripts.UI.HUD
     {
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("Texte affichant l'or")]
         private TextMeshProUGUI goldText;
 
         [SerializeField]
-        [Tooltip("Icone de l'or (optionnel)")]
         private UnityEngine.UI.Image goldIcon;
 
         [Header("Animation")]
         [SerializeField]
-        [Tooltip("Active l'animation de compteur")]
         private bool useCounterAnimation = true;
 
         [SerializeField]
-        [Tooltip("Vitesse de l'animation de compteur")]
         private float counterSpeed = 50f;
 
         [SerializeField]
-        [Tooltip("Prefixe du texte (ex: 'Or: ')")]
         private string textPrefix = "";
 
         [SerializeField]
-        [Tooltip("Suffixe du texte (ex: ' pieces')")]
         private string textSuffix = "";
 
         private int currentDisplayedGold;

@@ -7,12 +7,10 @@ namespace _Scripts.UI.HUD
     {
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("Texte affichant la vague")]
         private TextMeshProUGUI waveText;
 
         [Header("Format")]
         [SerializeField]
-        [Tooltip("Prefixe du texte (ex: 'Nuit ')")]
         private string textPrefix = "Nuit ";
 
         [SerializeField]

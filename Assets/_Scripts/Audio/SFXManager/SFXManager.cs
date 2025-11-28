@@ -173,8 +173,6 @@ namespace _Scripts.Audio.SFXManager
             {
                 ReturnAudioSource(source);
             }
-
-            Debug.Log("Tous les effets sonores arretes");
         }
         
         public int GetActiveSourceCount()

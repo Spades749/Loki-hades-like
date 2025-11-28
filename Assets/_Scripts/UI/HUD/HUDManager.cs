@@ -9,24 +9,19 @@ namespace _Scripts.UI.HUD
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Afficheur de vie")]
         private HealthDisplay healthDisplay;
 
         [SerializeField]
-        [Tooltip("Afficheur d'or")]
         private GoldDisplay goldDisplay;
 
         [SerializeField]
-        [Tooltip("Afficheur de stats")]
         private StatsDisplay statsDisplay;
 
         [SerializeField]
-        [Tooltip("Afficheur de vague")]
         private WaveDisplay waveDisplay;
 
         [Header("Player Data")]
         [SerializeField]
-        [Tooltip("ScriptableObject des stats du joueur")]
         private PlayerStatsData playerStats;
 
         private void Start()
@@ -57,8 +52,6 @@ namespace _Scripts.UI.HUD
             {
                 waveDisplay = GetComponentInChildren<WaveDisplay>();
             }
-
-            Debug.Log("HUD initialise");
         }
         
         private void SubscribeToEvents()
@@ -164,7 +157,6 @@ namespace _Scripts.UI.HUD
 
         private void Update()
         {
-            // Met a jour l'or en temps reel
             if (goldDisplay != null && GoldManager.Instance != null)
             {
                 goldDisplay.UpdateGold(GoldManager.Instance.CurrentGold);

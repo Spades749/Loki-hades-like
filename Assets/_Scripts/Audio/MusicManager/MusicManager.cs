@@ -64,8 +64,6 @@ namespace _Scripts.Audio.MusicManager
             musicSource.Play();
 
             currentClip = clip;
-
-            Debug.Log($"Musique jouee: {clip.name}");
         }
         
         public void PlayMusicWithFadeIn(AudioClip clip, bool loop = true, float? customFadeDuration = null)
@@ -114,8 +112,6 @@ namespace _Scripts.Audio.MusicManager
             }
 
             currentClip = null;
-
-            Debug.Log("Musique arretee");
         }
         
         public void PauseMusic()
@@ -123,7 +119,6 @@ namespace _Scripts.Audio.MusicManager
             if (musicSource != null && musicSource.isPlaying)
             {
                 musicSource.Pause();
-                Debug.Log("Musique en pause");
             }
         }
 
@@ -132,7 +127,6 @@ namespace _Scripts.Audio.MusicManager
             if (musicSource != null && !musicSource.isPlaying)
             {
                 musicSource.UnPause();
-                Debug.Log("Musique reprise");
             }
         }
 
@@ -156,8 +150,6 @@ namespace _Scripts.Audio.MusicManager
 
             musicSource.volume = 1f;
             fadeCoroutine = null;
-
-            Debug.Log($"Fade in complete: {clip.name}");
         }
         
         private IEnumerator FadeOutCoroutine(float duration)
@@ -176,8 +168,6 @@ namespace _Scripts.Audio.MusicManager
             musicSource.Stop();
             currentClip = null;
             fadeCoroutine = null;
-
-            Debug.Log("Fade out complete");
         }
 
         private IEnumerator CrossfadeCoroutine(AudioClip newClip, bool loop, float duration)
@@ -190,8 +180,7 @@ namespace _Scripts.Audio.MusicManager
             }
             
             yield return FadeInCoroutine(newClip, loop, halfDuration);
-
-            Debug.Log($"Crossfade complete vers: {newClip.name}");
+            
         }
 
         private void StopCurrentFade()

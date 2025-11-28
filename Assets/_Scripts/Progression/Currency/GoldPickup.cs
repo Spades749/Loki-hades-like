@@ -7,37 +7,29 @@ namespace _Scripts.Progression.Currency
     {
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Montant d'or que ce pickup donne")]
         private int goldAmount = 1;
 
         [SerializeField]
-        [Tooltip("Distance d'aimantation")]
         private float magnetRange = 5f;
 
         [SerializeField]
-        [Tooltip("Vitesse d'aimantation vers le joueur")]
         private float magnetSpeed = 10f;
 
         [SerializeField]
-        [Tooltip("Distance de collecte automatique")]
         private float collectRange = 1f;
 
         [Header("Visual")]
         [SerializeField]
-        [Tooltip("Rotation automatique du pickup")]
         private bool autoRotate = true;
 
         [SerializeField]
-        [Tooltip("Vitesse de rotation")]
         private float rotationSpeed = 90f;
 
         [SerializeField]
-        [Tooltip("Effet visuel lors de la collecte")]
         private GameObject collectVFX;
 
         [Header("Audio")]
         [SerializeField]
-        [Tooltip("Son de collecte")]
         private AudioClip collectSound;
 
         private Transform playerTransform;

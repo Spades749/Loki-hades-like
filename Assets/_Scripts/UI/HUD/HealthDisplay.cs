@@ -8,46 +8,36 @@ namespace _Scripts.UI.HUD
     {
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("Image de la barre de vie (fill)")]
         private Image healthBarFill;
 
         [SerializeField]
-        [Tooltip("Texte affichant la vie numerique")]
         private TextMeshProUGUI healthText;
 
         [SerializeField]
-        [Tooltip("Barre de vie secondaire (animation de perte)")]
         private Image healthBarBackground;
 
         [Header("Animation")]
         [SerializeField]
-        [Tooltip("Vitesse d'animation de la barre")]
         private float animationSpeed = 5f;
 
         [SerializeField]
-        [Tooltip("Delai avant l'animation de la barre secondaire")]
         private float backgroundAnimationDelay = 0.3f;
 
         [Header("Colors")]
         [SerializeField]
-        [Tooltip("Couleur quand la vie est haute")]
         private Color highHealthColor = Color.green;
 
         [SerializeField]
-        [Tooltip("Couleur quand la vie est moyenne")]
         private Color mediumHealthColor = Color.yellow;
 
         [SerializeField]
-        [Tooltip("Couleur quand la vie est basse")]
         private Color lowHealthColor = Color.red;
 
         [SerializeField]
-        [Tooltip("Seuil de vie basse (pourcentage)")]
         [Range(0f, 1f)]
         private float lowHealthThreshold = 0.25f;
 
         [SerializeField]
-        [Tooltip("Seuil de vie moyenne (pourcentage)")]
         [Range(0f, 1f)]
         private float mediumHealthThreshold = 0.5f;
 

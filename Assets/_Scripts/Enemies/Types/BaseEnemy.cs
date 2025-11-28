@@ -11,12 +11,10 @@ namespace _Scripts.Enemies.Types
     {
         [Header("Enemy Data")]
         [SerializeField]
-        [Tooltip("Donnees de configuration de cet ennemi")]
         protected EnemyData enemyData;
 
         [Header("References")]
         [SerializeField]
-        [Tooltip("Transform du joueur (cible)")]
         protected Transform playerTarget;
 
         protected NavMeshAgent navAgent;
@@ -68,8 +66,6 @@ namespace _Scripts.Enemies.Types
             
             float scaledMaxHealth = enemyData.MaxHealth * multiplier;
             currentHealth = scaledMaxHealth;
-
-            Debug.Log($"{gameObject.name}: Stats scalees x{multiplier:F2} (HP: {currentHealth:F0})");
         }
 
         protected virtual void FindPlayer()
@@ -94,8 +90,6 @@ namespace _Scripts.Enemies.Types
             
             float finalDamage = DamageCalculator.ApplyDefense(damage, enemyData.Defense);
             currentHealth -= finalDamage;
-
-            Debug.Log($"{enemyData.EnemyName} prend {finalDamage:F1} degats (reste: {currentHealth:F1} PV)");
             
             PlayHitAnimation();
             
@@ -110,8 +104,6 @@ namespace _Scripts.Enemies.Types
             if (isDead) return;
 
             isDead = true;
-
-            Debug.Log($"{enemyData.EnemyName} est mort");
             
             PlayDeathAnimation();
             
@@ -216,6 +208,21 @@ namespace _Scripts.Enemies.Types
             if (playerTarget == null) return Vector3.forward;
 
             return (playerTarget.position - transform.position).normalized;
+        }
+        
+        public virtual void SetEnemyData(EnemyData data)
+        {
+            if (data == null)
+            {
+                Debug.LogError($"Tentative d'assigner un EnemyData null à {gameObject.name}");
+                return;
+            }
+
+            enemyData = data;
+            
+            InitializeEnemy();
+    
+            Debug.Log($"{gameObject.name}: EnemyData '{data.EnemyName}' assigné avec succès");
         }
 
         protected virtual void OnDrawGizmosSelected()

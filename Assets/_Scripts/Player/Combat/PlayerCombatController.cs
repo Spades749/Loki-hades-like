@@ -14,59 +14,46 @@ namespace _Scripts.Player.Combat
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("ScriptableObject des stats du joueur")]
         private PlayerStatsData playerStats;
 
         [SerializeField]
-        [Tooltip("Visualiseur des zones d'attaque")]
         private AttackVisualizer attackVisualizer;
 
         [Header("Attacks")]
         [SerializeField]
-        [Tooltip("Donnees de l'attaque normale (physique)")]
         private AttackData normalAttack;
 
         [SerializeField]
-        [Tooltip("Donnees de l'attaque speciale (magique)")]
         private AttackData specialAttack;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Layer des ennemis")]
         private LayerMask enemyLayer;
 
         [Header("Visual Feedback - Particle Prefabs")]
         [SerializeField]
-        [Tooltip("Prefab de Particle System pour l'attaque normale")]
         private GameObject normalAttackParticlesPrefab;
 
         [SerializeField]
-        [Tooltip("Prefab de Particle System pour l'attaque speciale")]
         private GameObject specialAttackParticlesPrefab;
 
         [SerializeField]
-        [Tooltip("Distance devant le joueur pour spawner les particules")]
         private float particlesSpawnDistance = 1.5f;
 
         [SerializeField]
-        [Tooltip("Hauteur des particules par rapport au joueur")]
         private float particlesHeight = 1f;
 
         [SerializeField]
-        [Tooltip("Duree de vie des particules")]
         private float particlesLifetime = 2f;
 
         [Header("Screen Shake")]
         [SerializeField]
-        [Tooltip("Active le screen shake")]
         private bool enableScreenShake = true;
 
         [SerializeField]
-        [Tooltip("Duree du screen shake")]
         private float shakeDuration = 0.05f;
 
         [SerializeField]
-        [Tooltip("Intensite du screen shake")]
         private float shakeMagnitude = 0.1f;
 
         private PlayerInputHandler inputHandler;
@@ -186,8 +173,6 @@ namespace _Scripts.Player.Combat
                 {
                     float damage = attackData.CalculateDamage(attackStat, 0f);
                     damageable.TakeDamage(damage);
-                    
-                    Debug.Log($"Attaque {attackData.AttackName}: {damage:F1} degats infliges a {target.name}");
                 }
             }
             
@@ -211,8 +196,6 @@ namespace _Scripts.Player.Combat
             }
             
             Invoke(nameof(EndAttack), attackData.AnimationDuration);
-
-            Debug.Log($"{attackData.AttackName} executee - {targets.Count} cible(s) touchee(s)");
         }
 
         private void SpawnAttackParticles(GameObject particlesPrefab, Vector3 direction)

@@ -24,7 +24,7 @@ namespace _Scripts.Core.GameState.UI_GameOver
 
             if (rewardsText != null)
             {
-                rewardsText.text = $"Or gagne: {goldEarned}";
+                rewardsText.text = $"Or gagne : {goldEarned}";
             }
 
             if (infoText != null)

@@ -8,35 +8,28 @@ namespace _Scripts.Progression.Upgrades
     {
         [Header("Basic Info")]
         [SerializeField]
-        [Tooltip("Nom de l'amelioration")]
         private string upgradeName = "Nouvelle Amelioration";
 
         [SerializeField]
         [TextArea(2, 4)]
-        [Tooltip("Description de l'amelioration")]
         private string description = "Description de l'amelioration";
 
         [Header("Stat")]
         [SerializeField]
-        [Tooltip("Type de stat a ameliorer")]
         private StatType statType = StatType.PhysicalAttack;
 
         [SerializeField]
-        [Tooltip("Montant d'augmentation par niveau")]
         private float increaseAmount = 1f;
 
         [Header("Cost")]
         [SerializeField]
-        [Tooltip("Cout de base de la premiere amelioration")]
         private int baseCost = 10;
 
         [SerializeField]
-        [Tooltip("Multiplicateur de cout par niveau (exponentiel)")]
         private float costMultiplier = 1.5f;
 
         [Header("Visual")]
         [SerializeField]
-        [Tooltip("Icone de l'amelioration (pour l'UI)")]
         private Sprite icon;
         
         public string UpgradeName => upgradeName;

@@ -6,26 +6,18 @@ namespace _Scripts.Enemies.AI
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Composant BaseEnemy")]
         private Types.BaseEnemy enemy;
 
         [Header("States")]
         [SerializeField]
-        [Tooltip("Etat actuel de l'IA (pour debug)")]
         private AIState currentState = AIState.Idle;
-
         
         [Header("Animation")]
         [SerializeField]
-        
         private Animator enemieAnimator;
-        
-       
-        
         
         [Header("Debug")]
         [SerializeField]
-        [Tooltip("Active les logs de debug")]
         private bool debugMode = true;
 
         private Transform playerTransform;
@@ -58,14 +50,14 @@ namespace _Scripts.Enemies.AI
 
             if (playerTransform == null)
             {
-                Debug.LogError($"{gameObject.name}: Joueur non trouve, AI desactivee");
+                Debug.LogError($"{gameObject.name} : Joueur non trouve, AI desactivee");
                 enabled = false;
                 return;
             }
 
             if (debugMode)
             {
-                Debug.Log($"{gameObject.name}: AI initialisee, cible = {playerTransform.name}");
+                Debug.Log($"{gameObject.name} : AI initialisee, cible = {playerTransform.name}");
             }
         }
 
@@ -105,7 +97,6 @@ namespace _Scripts.Enemies.AI
                 if (player != null)
                 {
                     playerTransform = player.transform;
-                    Debug.Log($"{gameObject.name}: Joueur trouve via tag");
                 }
             }
         }
@@ -121,7 +112,6 @@ namespace _Scripts.Enemies.AI
             
             if (debugMode && stateTimer > 1f)
             {
-                Debug.Log($"{gameObject.name}: Idle - Distance to player: {distanceToPlayer:F1}");
                 stateTimer = 0f;
             }
         }
@@ -146,7 +136,6 @@ namespace _Scripts.Enemies.AI
             
             if (debugMode && stateTimer > 1f)
             {
-                Debug.Log($"{gameObject.name}: Chasing - Distance: {distanceToPlayer:F1}, NavAgent speed: {enemy.NavAgent.speed}");
                 stateTimer = 0f;
             }
         }
@@ -167,7 +156,6 @@ namespace _Scripts.Enemies.AI
             
             if (debugMode && stateTimer > 1f)
             {
-                Debug.Log($"{gameObject.name}: Attacking - Distance: {distanceToPlayer:F1}");
                 stateTimer = 0f;
             }
         }

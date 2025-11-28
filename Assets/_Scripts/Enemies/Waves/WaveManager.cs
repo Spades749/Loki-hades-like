@@ -85,8 +85,6 @@ namespace _Scripts.Enemies.Waves
 
             currentWaveNumber++;
             isWaveActive = true;
-
-            Debug.Log($"Vague {currentWaveNumber} commence");
             
             WaveData waveData = GenerateWaveData(currentWaveNumber);
             
@@ -132,9 +130,6 @@ namespace _Scripts.Enemies.Waves
             if (enemySpawner == null || waveData == null) return;
 
             enemySpawner.SpawnEnemyGroup(waveData.EnemySpawns);
-
-            Debug.Log($"Vague {waveData.WaveNumber}: {waveData.EnemyCount} ennemis spawnes " +
-                      $"(difficulte x{waveData.DifficultyMultiplier:F2})");
         }
 
         private void Update()
@@ -155,8 +150,6 @@ namespace _Scripts.Enemies.Waves
 
             isWaveActive = false;
 
-            Debug.Log($"Vague {currentWaveNumber} terminee");
-
             onWaveCompleted?.Raise(currentWaveNumber);
             
             if (waveConfig != null && currentWaveNumber >= waveConfig.MaxWaves)
@@ -172,9 +165,6 @@ namespace _Scripts.Enemies.Waves
         private void CompleteAllWaves()
         {
             allWavesCompleted = true;
-
-            Debug.Log("Toutes les vagues sont terminees - Victoire !");
-
             onAllWavesCompleted?.Raise();
             
             if (GameOverManager.Instance != null)
@@ -183,7 +173,7 @@ namespace _Scripts.Enemies.Waves
             }
             else
             {
-                Debug.LogError("GameOverManager.Instance est null - Victoire non declenchee !");
+                Debug.LogError("GameOverManager.Instance est null, Victoire non declenchee !");
             }
         }
         
@@ -196,8 +186,6 @@ namespace _Scripts.Enemies.Waves
             {
                 enemySpawner.ClearAllEnemies();
             }
-
-            Debug.Log("Systeme de vagues arrete");
         }
         
         public void ResetWaves()

@@ -12,12 +12,10 @@ namespace _Scripts.Progression.Upgrades
 
         [Header("References")]
         [SerializeField]
-        [Tooltip("ScriptableObject des stats du joueur")]
         private PlayerStatsData playerStats;
 
         [Header("Events")]
         [SerializeField]
-        [Tooltip("Déclenche quand une stat est améliorée")]
         private GameEvent onStatUpgraded;
 
         private Dictionary<StatType, int> upgradeLevels;
@@ -56,7 +54,7 @@ namespace _Scripts.Progression.Upgrades
             }
             else
             {
-                Debug.Log("✔ PlayerStatsData chargé automatiquement depuis Resources.");
+                Debug.Log("PlayerStatsData chargé automatiquement depuis Resources.");
             }
         }
 
@@ -91,7 +89,7 @@ namespace _Scripts.Progression.Upgrades
 
             if (GoldManager.Instance == null || !GoldManager.Instance.HasEnoughGold(cost))
             {
-                Debug.LogWarning($"Or insuffisant pour {upgradeData.UpgradeName}. Coût: {cost}");
+                Debug.LogWarning($"Or insuffisant pour {upgradeData.UpgradeName}. Coût : {cost}");
                 return false;
             }
 
@@ -146,7 +144,6 @@ namespace _Scripts.Progression.Upgrades
         public void ResetAllUpgrades()
         {
             InitializeUpgradeLevels();
-            Debug.Log("Tous les niveaux d'upgrades ont été réinitialisés");
         }
 
         public int GetTotalUpgradesPurchased()

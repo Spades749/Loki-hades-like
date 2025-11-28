@@ -48,7 +48,7 @@ namespace _Scripts.Core.GameState
         {
             if (currentStateType == newStateType)
             {
-                Debug.LogWarning($"Tentative de changement vers l'etat actuel: {newStateType}");
+                Debug.LogWarning($"Tentative de changement vers l'etat actuel : {newStateType}");
                 return;
             }
 
@@ -56,7 +56,7 @@ namespace _Scripts.Core.GameState
             currentStateType = newStateType;
             currentState = states[newStateType];
 
-            Debug.Log($"Changement d'etat: {newStateType}");
+            Debug.Log($"Changement d'etat : {newStateType}");
             
             currentState?.Enter();
         }

@@ -8,25 +8,20 @@ namespace _Scripts.Player.Controllers
     {
         [Header("Camera")]
         [SerializeField]
-        [Tooltip("Camera principale pour les calculs de visee")]
         private UnityEngine.Camera mainCamera;
 
         [Header("Aim Settings")]
         [SerializeField]
-        [Tooltip("Sensibilite de la visee pour la souris")]
         private float mouseSensitivity = 1f;
 
         [SerializeField]
-        [Tooltip("Sensibilite de la visee pour le stick droit")]
         private float stickSensitivity = 300f;
 
         [SerializeField]
-        [Tooltip("Distance de visee depuis le joueur")]
         private float aimDistance = 10f;
 
         [Header("Input State")]
         [SerializeField]
-        [Tooltip("Donnees d'input actuelles (debug)")]
         private PlayerInputData currentInputData;
 
         private PlayerInput playerInput;

@@ -9,19 +9,15 @@ namespace _Scripts.UI.Menus
     {
         [Header("Audio Sliders")]
         [SerializeField]
-        [Tooltip("Slider pour le volume master")]
         private Slider masterVolumeSlider;
 
         [SerializeField]
-        [Tooltip("Slider pour le volume musique")]
         private Slider musicVolumeSlider;
 
         [SerializeField]
-        [Tooltip("Slider pour le volume SFX")]
         private Slider sfxVolumeSlider;
 
         [SerializeField]
-        [Tooltip("Slider pour le volume ambience")]
         private Slider ambienceVolumeSlider;
 
         [Header("Audio Labels")]

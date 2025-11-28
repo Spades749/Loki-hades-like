@@ -5,19 +5,13 @@ using UnityEngine.UI;
 
 namespace _Scripts.UI.Menus
 {
-    /// <summary>
-    /// Menu de pause du jeu.
-    /// Gere la pause, les options et le retour au menu.
-    /// </summary>
     public class PauseMenu : MonoBehaviour
     {
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("Panel principal du menu pause")]
         private GameObject pauseMenuPanel;
 
         [SerializeField]
-        [Tooltip("Panel des options")]
         private GameObject optionsPanel;
 
         [Header("Buttons")]
@@ -49,16 +43,12 @@ namespace _Scripts.UI.Menus
 
         private void Start()
         {
-            // Cache le panel d'options au demarrage
             if (optionsPanel != null)
             {
                 optionsPanel.SetActive(false);
             }
         }
-
-        /// <summary>
-        /// Configure les listeners des boutons
-        /// </summary>
+        
         private void SetupButtons()
         {
             if (resumeButton != null)
@@ -89,8 +79,6 @@ namespace _Scripts.UI.Menus
 
         private void Update()
         {
-            // Toggle pause avec ESC ou Start
-            // L'input est gere par PlayerInputHandler, on ecoute juste l'etat du jeu
             if (GameStateManager.Instance != null)
             {
                 bool shouldBePaused = GameStateManager.Instance.CurrentStateType == GameStateType.Paused;
@@ -105,10 +93,7 @@ namespace _Scripts.UI.Menus
                 }
             }
         }
-
-        /// <summary>
-        /// Affiche le menu pause
-        /// </summary>
+        
         public void ShowPauseMenu()
         {
             if (pauseMenuPanel != null)
@@ -122,9 +107,6 @@ namespace _Scripts.UI.Menus
             Debug.Log("Jeu en pause");
         }
 
-        /// <summary>
-        /// Cache le menu pause
-        /// </summary>
         public void HidePauseMenu()
         {
             if (pauseMenuPanel != null)
@@ -132,7 +114,6 @@ namespace _Scripts.UI.Menus
                 pauseMenuPanel.SetActive(false);
             }
 
-            // Cache aussi le panel d'options
             if (optionsPanel != null)
             {
                 optionsPanel.SetActive(false);
@@ -143,10 +124,7 @@ namespace _Scripts.UI.Menus
 
             Debug.Log("Jeu repris");
         }
-
-        /// <summary>
-        /// Reprend le jeu
-        /// </summary>
+        
         public void Resume()
         {
             if (GameStateManager.Instance != null)
@@ -156,10 +134,7 @@ namespace _Scripts.UI.Menus
 
             HidePauseMenu();
         }
-
-        /// <summary>
-        /// Ouvre le menu des options
-        /// </summary>
+        
         public void OpenOptions()
         {
             if (optionsPanel != null)
@@ -171,13 +146,8 @@ namespace _Scripts.UI.Menus
             {
                 pauseMenuPanel.SetActive(false);
             }
-
-            Debug.Log("Options ouvertes");
         }
-
-        /// <summary>
-        /// Ferme le menu des options
-        /// </summary>
+        
         public void CloseOptions()
         {
             if (optionsPanel != null)
@@ -189,13 +159,8 @@ namespace _Scripts.UI.Menus
             {
                 pauseMenuPanel.SetActive(true);
             }
-
-            Debug.Log("Options fermees");
         }
-
-        /// <summary>
-        /// Retourne au Hub
-        /// </summary>
+        
         public void ReturnToHub()
         {
             Time.timeScale = 1f;
@@ -207,10 +172,7 @@ namespace _Scripts.UI.Menus
 
             Debug.Log("Retour au Hub");
         }
-
-        /// <summary>
-        /// Retourne au menu principal
-        /// </summary>
+        
         public void ReturnToMainMenu()
         {
             Time.timeScale = 1f;
@@ -222,10 +184,7 @@ namespace _Scripts.UI.Menus
 
             Debug.Log("Retour au menu principal");
         }
-
-        /// <summary>
-        /// Quitte le jeu
-        /// </summary>
+        
         public void QuitGame()
         {
             Debug.Log("Fermeture du jeu");
@@ -236,10 +195,7 @@ namespace _Scripts.UI.Menus
             Application.Quit();
 #endif
         }
-
-        /// <summary>
-        /// Toggle le menu pause
-        /// </summary>
+        
         public void TogglePause()
         {
             if (isPaused)

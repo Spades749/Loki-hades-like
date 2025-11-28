@@ -35,8 +35,6 @@ namespace _Scripts.Core.Bootstrap
             Application.targetFrameRate = 240;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             QualitySettings.vSyncCount = 1;
-
-            Log("Application configuree");
         }
         
         private void InitializeCoreSystems()
@@ -122,7 +120,7 @@ namespace _Scripts.Core.Bootstrap
         
         private void LoadFirstScene()
         {
-            Log($"Chargement de la scene: {firstSceneToLoad}");
+            Log($"Chargement de la scene : {firstSceneToLoad}");
 
             GameStateType targetState = firstSceneToLoad switch
             {

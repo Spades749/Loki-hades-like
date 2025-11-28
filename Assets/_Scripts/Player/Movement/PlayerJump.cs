@@ -10,37 +10,29 @@ namespace _Scripts.Player.Movement
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Reference au PlayerMovement")]
         private PlayerMovement playerMovement;
         [SerializeField]
-        [Tooltip("Reference au PlayerInputHandler")]
         private PlayerInputHandler inputHandler;
 
         [Header("Jump Settings")]
         [SerializeField]
-        [Tooltip("Force du saut")]
         private float jumpForce = 8f;
 
         [SerializeField]
-        [Tooltip("Nombre de sauts consecutifs autorises (1 = pas de double saut)")]
         private int maxJumpCount = 1;
 
         [SerializeField]
-        [Tooltip("Delai apres atterrissage avant de pouvoir sauter (coyote time)")]
         private float coyoteTime = 0.1f;
 
         [SerializeField]
-        [Tooltip("Temps pendant lequel on peut sauter avant de toucher le sol (jump buffer)")]
         private float jumpBufferTime = 0.1f;
 
         [Header("Audio")]
         [SerializeField]
-        [Tooltip("Son du saut")]
         private AudioClip jumpSound;
 
         [Header("Debug")]
         [SerializeField]
-        [Tooltip("Active les logs de debug")]
         private bool debugMode = true;
 
         private int currentJumpCount;
@@ -52,7 +44,6 @@ namespace _Scripts.Player.Movement
         public int CurrentJumpCount => currentJumpCount;
         
         [SerializeField]
-        [Tooltip("Reference a l'Animator du joueur")]
         private Animator playerAnimator;
 
         private void Awake()
@@ -86,7 +77,6 @@ namespace _Scripts.Player.Movement
                 {
                     currentJumpCount = 0;
                     playerAnimator.SetBool("jumpInAir", false);
-                    if (debugMode) Debug.Log("Jump count reset (atterrissage)");
                 }
             }
 
@@ -102,7 +92,7 @@ namespace _Scripts.Player.Movement
                 lastJumpPressTime = Time.time;
                 if (debugMode)
                 {
-                    Debug.Log($"Jump input enregistre (currentJumpCount: {currentJumpCount}/{maxJumpCount}, isGrounded: {playerMovement.IsGrounded})");
+                    Debug.Log($"Jump input enregistre (currentJumpCount : {currentJumpCount}/{maxJumpCount}, isGrounded : {playerMovement.IsGrounded})");
                 }
             }
             
@@ -125,7 +115,7 @@ namespace _Scripts.Player.Movement
                 }
                 else if (debugMode)
                 {
-                    Debug.Log($"Saut refuse: isGrounded={isGrounded}, withinCoyote={withinCoyoteTime}, count={currentJumpCount}, timeSinceGrounded={timeSinceGrounded:F2}");
+                    Debug.Log($"Saut refuse : isGrounded={isGrounded}, withinCoyote={withinCoyoteTime}, count={currentJumpCount}, timeSinceGrounded={timeSinceGrounded:F2}");
                 }
             }
         }
@@ -137,9 +127,6 @@ namespace _Scripts.Player.Movement
             playerMovement.SetVerticalVelocity(jumpForce);
 
             currentJumpCount++;
-
-            Debug.Log($"Saut effectue ({currentJumpCount}/{maxJumpCount})");
-
             PlayJumpSound();
         }
         
@@ -159,7 +146,6 @@ namespace _Scripts.Player.Movement
         public void ResetJumpCount()
         {
             currentJumpCount = 0;
-            if (debugMode) Debug.Log("Jump count reset manuel");
         }
     }
 }

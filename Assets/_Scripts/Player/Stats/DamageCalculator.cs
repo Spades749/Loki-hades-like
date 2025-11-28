@@ -50,11 +50,11 @@ namespace _Scripts.Player.Stats
             float reduction = CalculateDamageReduction(defense);
             float finalDamage = ApplyDefense(rawDamage, defense);
             
-            Debug.Log($"Calcul de degats:\n" +
-                      $"Degats bruts: {rawDamage:F1}\n" +
-                      $"Defense: {defense:F1}\n" +
-                      $"Reduction: {reduction * 100f:F1}%\n" +
-                      $"Degats finaux: {finalDamage:F1}");
+            Debug.Log($"Calcul de degats :\n" +
+                      $"Degats bruts : {rawDamage:F1}\n" +
+                      $"Defense : {defense:F1}\n" +
+                      $"Reduction : {reduction * 100f:F1}%\n" +
+                      $"Degats finaux : {finalDamage:F1}");
         }
     }
 }

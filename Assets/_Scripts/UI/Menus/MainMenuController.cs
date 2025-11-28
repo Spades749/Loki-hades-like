@@ -9,33 +9,26 @@ namespace _Scripts.UI.Menus
     {
         [Header("UI Panels")]
         [SerializeField]
-        [Tooltip("Panel principal du menu")]
         private GameObject mainPanel;
 
         [SerializeField]
-        [Tooltip("Panel de selection des slots de sauvegarde")]
         private GameObject saveSelectionPanel;
 
         [SerializeField]
-        [Tooltip("Panel des options")]
         private GameObject optionsPanel;
 
         [Header("Main Buttons")]
         [SerializeField]
-        [Tooltip("Bouton Jouer")]
         private Button playButton;
 
         [SerializeField]
-        [Tooltip("Bouton Options")]
         private Button optionsButton;
 
         [SerializeField]
-        [Tooltip("Bouton Quitter")]
         private Button quitButton;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Activer les logs de debug")]
         private bool verboseLogging = false;
 
         private void Awake()
@@ -72,8 +65,6 @@ namespace _Scripts.UI.Menus
             }
 
             ShowMainPanel();
-
-            Log("Menu principal initialise");
         }
         
         private void ShowMainPanel()
@@ -85,8 +76,6 @@ namespace _Scripts.UI.Menus
         
         public void OnPlayButtonClicked()
         {
-            Log("Bouton JOUER clique - Chargement SaveSlotMenu");
-
             if (SceneLoader.Instance != null)
             {
                 SceneLoader.Instance.LoadScene(SceneName.SaveSlotMenu, GameStateType.MainMenu);
@@ -99,21 +88,18 @@ namespace _Scripts.UI.Menus
         
         public void OnOptionsButtonClicked()
         {
-            Log("Bouton OPTIONS clique");
-
             if (mainPanel != null) mainPanel.SetActive(false);
             if (optionsPanel != null) optionsPanel.SetActive(true);
         }
         
         public void BackFromOptions()
         {
-            Log("Retour depuis Options");
             ShowMainPanel();
         }
         
         public void OnQuitButtonClicked()
         {
-            Log("Bouton QUITTER clique - Fermeture de l'application");
+            Log("Bouton QUITTER clique, Fermeture de l'application");
 
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

@@ -7,12 +7,10 @@ namespace _Scripts.UI.HUD
     {
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Scenes ou le crosshair doit etre cache")]
         private string[] hiddenInScenes = { "Hub_Midgard_Skined", "MainMenu" };
 
         [Header("References")]
         [SerializeField]
-        [Tooltip("Reference au GameObject du crosshair")]
         private GameObject crosshairObject;
 
         private void Start()
@@ -47,8 +45,6 @@ namespace _Scripts.UI.HUD
             bool shouldHide = System.Array.Exists(hiddenInScenes, s => s == currentScene);
 
             crosshairObject.SetActive(!shouldHide);
-
-            Debug.Log($"Crosshair {(shouldHide ? "cache" : "affiche")} dans la scene {currentScene}");
         }
 
         public void ShowCrosshair()

@@ -9,35 +9,28 @@ namespace _Scripts.Player.Movement
     {
         [Header("Animation")]
         [SerializeField]
-        [Tooltip("Reference a l'Animator du joueur")]
         private Animator playerAnimator; 
         
         [Header("References")]
         [SerializeField]
-        [Tooltip("Reference au PlayerInputHandler")]
         private PlayerInputHandler inputHandler;
 
         [Header("Movement Settings")]
         [SerializeField]
-        [Tooltip("Vitesse de deplacement du joueur")]
         private float moveSpeed = 5f;
 
         [SerializeField]
-        [Tooltip("Vitesse de rotation du joueur vers la direction de visee")]
         private float rotationSpeed = 720f;
 
         [Header("Gravity")]
         [SerializeField]
-        [Tooltip("Force de gravite appliquee")]
         private float gravity = -20f;
 
         [SerializeField]
-        [Tooltip("Vitesse verticale minimale")]
         private float maxFallSpeed = -40f;
 
         [Header("Debug")]
         [SerializeField]
-        [Tooltip("Active les logs de debug")]
         private bool debugGroundCheck = false;
 
         private CharacterController characterController;
@@ -144,7 +137,7 @@ namespace _Scripts.Player.Movement
             
             if (debugGroundCheck && speed > 0.1f)
             {
-                Debug.Log($"[ANIM] Speed: {speed:F2}, Velocity: {velocity}");
+                Debug.Log($"[ANIM] Speed : {speed:F2}, Velocity : {velocity}");
             }
         }
         
@@ -164,8 +157,6 @@ namespace _Scripts.Player.Movement
             transform.position = position;
             velocity = Vector3.zero;
             characterController.enabled = true;
-
-            Debug.Log($"Joueur teleporte a {position}");
         }
         
         public void SetMovementEnabled(bool enabled)

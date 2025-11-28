@@ -113,7 +113,7 @@ namespace _Scripts.Core.SceneManagement
             }
             else
             {
-                Debug.LogError($"Impossible de recharger la scene: {currentSceneName}");
+                Debug.LogError($"Impossible de recharger la scene : {currentSceneName}");
             }
         }
 

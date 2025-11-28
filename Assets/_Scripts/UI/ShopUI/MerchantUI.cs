@@ -11,33 +11,26 @@ namespace _Scripts.UI.ShopUI
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Donnees des stats du joueur")]
         private PlayerStatsData playerStats;
 
         [Header("UI Panel")]
         [SerializeField]
-        [Tooltip("Panel principal du marchand")]
         private GameObject merchantPanel;
 
         [Header("Upgrade Buttons")]
         [SerializeField]
-        [Tooltip("Bouton upgrade Attaque Physique")]
         private Button physicalAttackButton;
 
         [SerializeField]
-        [Tooltip("Bouton upgrade Attaque Magique")]
         private Button magicalAttackButton;
 
         [SerializeField]
-        [Tooltip("Bouton upgrade Defense")]
         private Button defenseButton;
 
         [SerializeField]
-        [Tooltip("Bouton upgrade Chance")]
         private Button luckButton;
 
         [SerializeField]
-        [Tooltip("Bouton upgrade PV Max")]
         private Button maxHealthButton;
 
         [Header("Stat Texts")]
@@ -82,23 +75,18 @@ namespace _Scripts.UI.ShopUI
 
         [Header("Upgrade Data")]
         [SerializeField]
-        [Tooltip("Donnees d'upgrade Attaque Physique")]
         private UpgradeData physicalAttackUpgrade;
 
         [SerializeField]
-        [Tooltip("Donnees d'upgrade Attaque Magique")]
         private UpgradeData magicalAttackUpgrade;
 
         [SerializeField]
-        [Tooltip("Donnees d'upgrade Defense")]
         private UpgradeData defenseUpgrade;
 
         [SerializeField]
-        [Tooltip("Donnees d'upgrade Chance")]
         private UpgradeData luckUpgrade;
 
         [SerializeField]
-        [Tooltip("Donnees d'upgrade PV Max")]
         private UpgradeData maxHealthUpgrade;
 
         private void Awake()
@@ -158,28 +146,28 @@ namespace _Scripts.UI.ShopUI
 
             if (physicalAttackText != null)
             {
-                physicalAttackText.text = $"ATK Physique: {playerStats.PhysicalAttack:F0}";
+                physicalAttackText.text = $"ATK Physique : {playerStats.PhysicalAttack:F0}";
             }
 
             if (magicalAttackText != null)
             {
-                magicalAttackText.text = $"ATK Magique: {playerStats.MagicalAttack:F0}";
+                magicalAttackText.text = $"ATK Magique : {playerStats.MagicalAttack:F0}";
             }
 
             if (defenseText != null)
             {
                 float reduction = DamageCalculator.CalculateDamageReduction(playerStats.Defense);
-                defenseText.text = $"Defense: {playerStats.Defense:F0} (-{reduction * 100f:F1}%)";
+                defenseText.text = $"Defense : {playerStats.Defense:F0} (-{reduction * 100f:F1}%)";
             }
 
             if (luckText != null)
             {
-                luckText.text = $"Chance: {playerStats.Luck:F0} (+{playerStats.Luck:F0}% or)";
+                luckText.text = $"Chance : {playerStats.Luck:F0} (+{playerStats.Luck:F0}% or)";
             }
 
             if (maxHealthText != null)
             {
-                maxHealthText.text = $"PV Max: {playerStats.MaxHealth:F0}";
+                maxHealthText.text = $"PV Max : {playerStats.MaxHealth:F0}";
             }
         }
         
@@ -198,13 +186,10 @@ namespace _Scripts.UI.ShopUI
         {
             if (costText == null || upgrade == null)
             {
-                Debug.Log ("Coût ou upgrade null");
                 return;
             }
-            Debug.Log ("passage 1");
             int cost = UpgradeManager.Instance.GetNextUpgradeCost(upgrade);
-            Debug.Log ("passage 2");
-            costText.text = $"Cout: {cost} or";
+            costText.text = $"Cout : {cost} or";
         }
 
         private void UpdateButtonsInteractability()
@@ -230,7 +215,7 @@ namespace _Scripts.UI.ShopUI
         {
             if (playerGoldText != null && GoldManager.Instance != null)
             {
-                playerGoldText.text = $"Or: {GoldManager.Instance.CurrentGold}";
+                playerGoldText.text = $"Or : {GoldManager.Instance.CurrentGold}";
             }
         }
         
@@ -242,15 +227,11 @@ namespace _Scripts.UI.ShopUI
 
             if (success)
             {
-                Debug.Log($"Amelioration {upgrade.UpgradeName} achetee");
                 UpdateUI();
-
-                // TODO: Jouer SFX d'achat
             }
             else
             {
                 Debug.Log($"Impossible d'acheter {upgrade.UpgradeName}");
-                // TODO: Jouer SFX d'erreur
             }
         }
         

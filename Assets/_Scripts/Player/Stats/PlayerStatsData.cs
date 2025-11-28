@@ -54,7 +54,7 @@ namespace _Scripts.Player.Stats
         public float CurrentHealth => currentHealth;
         
         public event Action<StatType, float> OnStatChanged;
-        public event Action<float, float> OnHealthChanged; // oldHealth, newHealth
+        public event Action<float, float> OnHealthChanged;
         
         public void ResetToBase()
         {

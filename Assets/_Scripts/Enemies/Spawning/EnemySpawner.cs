@@ -65,16 +65,23 @@ namespace _Scripts.Enemies.Spawning
             if (enemy != null)
             {
                 BaseEnemy baseEnemy = enemy.GetComponent<BaseEnemy>();
-                if (baseEnemy != null && difficultyMultiplier != 1f)
+                if (baseEnemy != null)
                 {
-                    baseEnemy.ApplyDifficultyScaling(difficultyMultiplier);
+                    baseEnemy.SetEnemyData(enemyData);
+                    
+                    if (difficultyMultiplier != 1f)
+                    {
+                        baseEnemy.ApplyDifficultyScaling(difficultyMultiplier);
+                    }
+                }
+                else
+                {
+                    Debug.LogError($"BaseEnemy component non trouve sur {enemy.name}");
                 }
 
                 activeEnemies.Add(enemy);
-                
                 SpawnVFX(position);
-
-                Debug.Log($"Ennemi {enemyData.EnemyName} spawn a {position} (difficulte x{difficultyMultiplier:F2})");
+                
             }
 
             return enemy;
@@ -145,7 +152,6 @@ namespace _Scripts.Enemies.Spawning
             }
 
             activeEnemies.Clear();
-            Debug.Log("Tous les ennemis ont ete detruits");
         }
         
         public bool HasActiveEnemies()

@@ -64,13 +64,13 @@ namespace _Scripts.Audio.AudioManager
         {
             if (mainMixer == null)
             {
-                Debug.LogError("Audio Mixer non assigne dans AudioManager");
+                Debug.LogWarning("Audio Mixer non assigné dans AudioManager - Les contrôles audio seront désactivés");
                 return;
             }
-            
+    
             LoadVolumeSettings();
 
-            Debug.Log("Audio Manager initialise");
+            Debug.Log("Audio Manager initialisé");
         }
 
         private void LoadVolumeSettings()
@@ -93,27 +93,35 @@ namespace _Scripts.Audio.AudioManager
 
         public void SetMasterVolume(float volume)
         {
+            if (mainMixer == null) return;
+    
             float dbValue = VolumeToDecibels(volume);
             mainMixer.SetFloat(masterVolumeParameter, dbValue);
             PlayerPrefs.SetFloat(MASTER_VOLUME_KEY, volume);
         }
-        
+
         public void SetMusicVolume(float volume)
         {
+            if (mainMixer == null) return;
+    
             float dbValue = VolumeToDecibels(volume);
             mainMixer.SetFloat(musicVolumeParameter, dbValue);
             PlayerPrefs.SetFloat(MUSIC_VOLUME_KEY, volume);
         }
-        
+
         public void SetSFXVolume(float volume)
         {
+            if (mainMixer == null) return;
+    
             float dbValue = VolumeToDecibels(volume);
             mainMixer.SetFloat(sfxVolumeParameter, dbValue);
             PlayerPrefs.SetFloat(SFX_VOLUME_KEY, volume);
         }
-        
+
         public void SetAmbienceVolume(float volume)
         {
+            if (mainMixer == null) return;
+    
             float dbValue = VolumeToDecibels(volume);
             mainMixer.SetFloat(ambienceVolumeParameter, dbValue);
             PlayerPrefs.SetFloat(AMBIENCE_VOLUME_KEY, volume);

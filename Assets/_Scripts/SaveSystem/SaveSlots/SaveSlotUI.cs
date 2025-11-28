@@ -9,28 +9,22 @@ namespace _Scripts.SaveSystem.SaveSlots
     {
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("Bouton principal du slot")]
         private Button slotButton;
 
         [SerializeField]
-        [Tooltip("Texte affichant le numero du slot")]
         private TextMeshProUGUI slotNumberText;
 
         [SerializeField]
-        [Tooltip("Texte affichant les infos de la sauvegarde")]
         private TextMeshProUGUI slotInfoText;
 
         [SerializeField]
-        [Tooltip("Bouton pour supprimer la sauvegarde")]
         private Button deleteButton;
 
         [Header("Visual States")]
         [SerializeField]
-        [Tooltip("Image de fond du slot vide")]
         private GameObject emptySlotVisual;
 
         [SerializeField]
-        [Tooltip("Image de fond du slot utilise")]
         private GameObject usedSlotVisual;
 
         private int slotIndex;

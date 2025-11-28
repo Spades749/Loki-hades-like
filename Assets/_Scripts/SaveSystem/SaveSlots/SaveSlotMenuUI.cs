@@ -10,36 +10,28 @@ namespace _Scripts.SaveSystem.SaveSlots
     {
         [Header("UI References")]
         [SerializeField]
-        [Tooltip("Prefab du SaveSlotUI")]
         private GameObject saveSlotPrefab;
 
         [SerializeField]
-        [Tooltip("Parent des slots (Layout Group)")]
         private Transform slotsContainer;
 
         [SerializeField]
-        [Tooltip("Panel de confirmation de suppression")]
         private GameObject deleteConfirmationPanel;
 
         [SerializeField]
-        [Tooltip("Texte de confirmation de suppression")]
         private TextMeshProUGUI deleteConfirmationText;
 
         [SerializeField]
-        [Tooltip("Bouton Confirmer suppression")]
         private Button confirmDeleteButton;
 
         [SerializeField]
-        [Tooltip("Bouton Annuler suppression")]
         private Button cancelDeleteButton;
 
         [SerializeField]
-        [Tooltip("Bouton Retour")]
         private Button backButton;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Scene a charger apres selection d'un slot")]
         private SceneName sceneToLoadAfterSelection = SceneName.Hub_Midgard_Skined;
 
         private SaveSlotUI[] slotUIs = new SaveSlotUI[5];
@@ -145,8 +137,6 @@ namespace _Scripts.SaveSystem.SaveSlots
 
         private void LoadGame(int slotIndex)
         {
-            Debug.Log($"Chargement de la sauvegarde du slot {slotIndex}");
-
             if (SaveManager.SaveManager.Instance.LoadGame(slotIndex))
             {
                 LoadGameScene();
@@ -159,8 +149,6 @@ namespace _Scripts.SaveSystem.SaveSlots
 
         private void CreateNewGame(int slotIndex)
         {
-            Debug.Log($"Creation d'une nouvelle partie dans le slot {slotIndex}");
-
             SaveManager.SaveManager.Instance.NewGame(slotIndex);
             LoadGameScene();
         }
@@ -197,8 +185,6 @@ namespace _Scripts.SaveSystem.SaveSlots
             if (slotToDelete >= 0 && SaveManager.SaveManager.Instance != null)
             {
                 SaveManager.SaveManager.Instance.DeleteSave(slotToDelete);
-                Debug.Log($"Sauvegarde du slot {slotToDelete} supprimee");
-
                 slotToDelete = -1;
 
                 if (deleteConfirmationPanel != null)

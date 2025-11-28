@@ -9,25 +9,20 @@ namespace _Scripts.Player.Health
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("ScriptableObject des stats du joueur")]
         private PlayerStatsData playerStats;
 
         [Header("Events")]
         [SerializeField]
-        [Tooltip("Declenche quand le joueur prend des degats")]
         private FloatGameEvent onPlayerDamaged;
 
         [SerializeField]
-        [Tooltip("Declenche quand le joueur est soigne")]
         private FloatGameEvent onPlayerHealed;
 
         [SerializeField]
-        [Tooltip("Declenche quand le joueur meurt")]
         private GameEvent onPlayerDeath;
 
         [Header("Invincibility")]
         [SerializeField]
-        [Tooltip("Duree d'invincibilite apres avoir pris des degats")]
         private float invincibilityDuration = 1f;
 
         private float lastDamageTime = -999f;
@@ -75,8 +70,6 @@ namespace _Scripts.Player.Health
             playerStats.ModifyHealth(-finalDamage);
 
             lastDamageTime = Time.time;
-
-            Debug.Log($"Joueur prend {finalDamage:F1} degats (bruts: {rawDamage:F1}, defense: {playerStats.Defense:F1})");
             
             onPlayerDamaged?.Raise(finalDamage);
             
@@ -99,7 +92,6 @@ namespace _Scripts.Player.Health
 
             if (actualHealing > 0)
             {
-                Debug.Log($"Joueur soigne de {actualHealing:F1} PV");
                 onPlayerHealed?.Raise(actualHealing);
             }
         }
@@ -117,8 +109,6 @@ namespace _Scripts.Player.Health
             }
 
             isDead = true;
-
-            Debug.Log("Joueur mort");
             
             onPlayerDeath?.Raise();
             
@@ -128,7 +118,7 @@ namespace _Scripts.Player.Health
             }
             else
             {
-                Debug.LogError("GameOverManager.Instance est null - Defaite non declenchee !");
+                Debug.LogError("GameOverManager.Instance est null, Defaite non declenchee !");
             }
         }
         
@@ -137,8 +127,6 @@ namespace _Scripts.Player.Health
             isDead = false;
             playerStats.SetHealthToOne();
             lastDamageTime = Time.time;
-
-            Debug.Log("Joueur ressuscite avec 1 PV");
         }
         
         private void OnHealthChanged(float oldHealth, float newHealth)

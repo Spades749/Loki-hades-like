@@ -68,7 +68,6 @@ namespace _Scripts.SaveSystem.SaveData
         public void IncrementNight()
         {
             currentNight++;
-            Debug.Log($"Nuit {currentNight} commencee");
         }
 
         public void AddGold(int amount)
@@ -123,7 +122,7 @@ namespace _Scripts.SaveSystem.SaveData
             }
             catch (System.Exception e)
             {
-                Debug.LogError($"Erreur lors de la deserialisation: {e.Message}");
+                Debug.LogError($"Erreur lors de la deserialisation : {e.Message}");
                 return null;
             }
         }

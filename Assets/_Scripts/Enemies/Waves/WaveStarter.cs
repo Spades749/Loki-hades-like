@@ -19,7 +19,6 @@ namespace _Scripts.Enemies.Waves
             if (WaveManager.Instance != null)
             {
                 WaveManager.Instance.StartWaves();
-                Debug.Log("Vagues demarrees");
             }
             else
             {

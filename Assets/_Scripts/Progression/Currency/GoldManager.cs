@@ -10,20 +10,16 @@ namespace _Scripts.Progression.Currency
 
         [Header("References")]
         [SerializeField]
-        [Tooltip("ScriptableObject des stats du joueur (pour le bonus de chance)")]
         private PlayerStatsData playerStats;
 
         [Header("Events")]
         [SerializeField]
-        [Tooltip("Declenche quand de l'or est collecte")]
         private IntGameEvent onGoldCollected;
 
         [SerializeField]
-        [Tooltip("Declenche quand de l'or est depense")]
         private IntGameEvent onGoldSpent;
 
         [SerializeField]
-        [Tooltip("Declenche quand le montant total d'or change")]
         private IntGameEvent onGoldChanged;
 
         private int currentGold = 0;
@@ -53,8 +49,6 @@ namespace _Scripts.Progression.Currency
             int finalAmount = ApplyLuckBonus(baseAmount);
 
             currentGold += finalAmount;
-
-            Debug.Log($"Or collecte: {finalAmount} (base: {baseAmount}, bonus luck: {finalAmount - baseAmount})");
             
             onGoldCollected?.Raise(finalAmount);
             onGoldChanged?.Raise(currentGold);
@@ -70,13 +64,10 @@ namespace _Scripts.Progression.Currency
 
             if (currentGold < amount)
             {
-                Debug.LogWarning($"Or insuffisant: {currentGold}/{amount}");
                 return false;
             }
 
             currentGold -= amount;
-
-            Debug.Log($"Or depense: {amount} (reste: {currentGold})");
             
             onGoldSpent?.Raise(amount);
             onGoldChanged?.Raise(currentGold);
@@ -119,7 +110,6 @@ namespace _Scripts.Progression.Currency
         public void ResetGold()
         {
             SetGold(0);
-            Debug.Log("Or reinitialise");
         }
         
         public string GetGoldFormatted()

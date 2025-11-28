@@ -7,21 +7,17 @@ namespace _Scripts.Player.Interaction
     {
         [Header("Detection")]
         [SerializeField]
-        [Tooltip("Rayon de detection des interactables")]
         private float interactionRadius = 2f;
 
         [SerializeField]
-        [Tooltip("Layers des objets interactables")]
         private LayerMask interactableLayer;
 
         [Header("References")]
         [SerializeField]
-        [Tooltip("Input handler du joueur")]
         private PlayerInputHandler inputHandler;
 
         [Header("UI")]
         [SerializeField]
-        [Tooltip("Prefab du prompt d'interaction")]
         private GameObject interactionPromptPrefab;
 
         private IInteractable currentInteractable;
@@ -92,10 +88,6 @@ namespace _Scripts.Player.Interaction
             if (currentInteractable != null && interactionPromptPrefab != null)
             {
                 currentPromptInstance = Instantiate(interactionPromptPrefab, transform);
-                
-                // TODO: Mettre a jour le texte du prompt avec currentInteractable.GetInteractionPrompt()
-                
-                Debug.Log($"Appuyez sur E pour: {currentInteractable.GetInteractionPrompt()}");
             }
         }
         

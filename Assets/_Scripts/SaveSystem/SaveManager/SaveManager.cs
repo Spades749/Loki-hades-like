@@ -14,20 +14,16 @@ namespace _Scripts.SaveSystem.SaveManager
 
         [Header("References")]
         [SerializeField]
-        [Tooltip("ScriptableObject des stats du joueur")]
         private PlayerStatsData playerStats;
 
         [SerializeField]
-        [Tooltip("ScriptableObjects des upgrades (pour recuperer les increaseAmount)")]
         private UpgradeDataCollection upgradeDataCollection;
 
         [Header("Events")]
         [SerializeField]
-        [Tooltip("Declenche quand une sauvegarde est effectuee")]
         private GameEvent onGameSaved;
 
         [SerializeField]
-        [Tooltip("Declenche quand une sauvegarde est chargee")]
         private GameEvent onGameLoaded;
         
         private SaveData.SaveData currentSaveData;
@@ -51,7 +47,7 @@ namespace _Scripts.SaveSystem.SaveManager
 
             if (upgradeDataCollection == null)
             {
-                Debug.LogWarning("UpgradeDataCollection non assigne - les valeurs par defaut seront utilisees");
+                Debug.LogWarning("UpgradeDataCollection non assigne, les valeurs par defaut seront utilisees");
             }
         }
 
@@ -75,7 +71,7 @@ namespace _Scripts.SaveSystem.SaveManager
         {
             if (!IsValidSlotIndex(slotIndex))
             {
-                Debug.LogError($"Index de slot invalide: {slotIndex}");
+                Debug.LogError($"Index de slot invalide : {slotIndex}");
                 return false;
             }
 
@@ -101,8 +97,7 @@ namespace _Scripts.SaveSystem.SaveManager
             playTimeThisSession = 0f;
 
             ApplySaveDataToGame();
-
-            Debug.Log($"Sauvegarde chargee depuis le slot {slotIndex}");
+            
             onGameLoaded?.Raise();
 
             return true;
@@ -123,8 +118,7 @@ namespace _Scripts.SaveSystem.SaveManager
 
             PlayerPrefs.SetString(saveKey, json);
             PlayerPrefs.Save();
-
-            Debug.Log($"Jeu sauvegarde dans le slot {currentSlotIndex}");
+            
             onGameSaved?.Raise();
         }
         

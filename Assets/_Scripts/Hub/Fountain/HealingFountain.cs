@@ -9,16 +9,13 @@ namespace _Scripts.Hub.Fountain
     {
         [Header("Visual Feedback")]
         [SerializeField]
-        [Tooltip("Particules jouees lors de la guerison")]
         private ParticleSystem healEffect;
 
         [SerializeField]
-        [Tooltip("Son joue lors de la guerison")]
         private AudioClip healSound;
 
         [Header("Settings")]
         [SerializeField]
-        [Tooltip("Cooldown entre utilisations (secondes)")]
         private float cooldownDuration = 5f;
 
         private float lastUseTime = -999f;
@@ -38,8 +35,6 @@ namespace _Scripts.Hub.Fountain
             if (playerHealth != null)
             {
                 playerHealth.HealToFull();
-                
-                Debug.Log("Fontaine utilisee - Vie restauree");
                 
                 PlayHealEffect();
                 PlayHealSound();
